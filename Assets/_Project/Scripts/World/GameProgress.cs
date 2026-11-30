@@ -66,6 +66,9 @@ namespace Woodcutter.World
         /// <summary>Bắn ra khi tiến trình đổi (đá, vật cản, mẩu giấy...). HUD/hồi màu nghe sự kiện này.</summary>
         public event Action OnProgressChanged;
 
+        /// <summary>Bắn ra khi nhận một viên đá mới (mã "red"/"yellow"/"green"). Hồi màu (FR-NAR-02) nghe sự kiện này.</summary>
+        public event Action<string> OnStoneAdded;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
@@ -185,6 +188,7 @@ namespace Woodcutter.World
         {
             if (!AddUnique(Data.stones, stoneId)) return false;
             SaveGame();
+            OnStoneAdded?.Invoke(stoneId);
             return true;
         }
 
