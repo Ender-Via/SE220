@@ -205,7 +205,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 275212804196492388, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_Name
-      value: PF_SpiderWeb_01
+      value: web_01
       objectReference: {fileID: 0}
     - target: {fileID: 1502659616143734981, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_LocalScale.x
@@ -275,7 +275,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 275212804196492388, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_Name
-      value: PF_SpiderWeb_02
+      value: web_02
       objectReference: {fileID: 0}
     - target: {fileID: 1502659616143734981, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_LocalScale.x
@@ -15489,7 +15489,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 275212804196492388, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_Name
-      value: PF_SpiderWeb_03
+      value: web_03
       objectReference: {fileID: 0}
     - target: {fileID: 1502659616143734981, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_LocalScale.x

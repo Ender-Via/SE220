@@ -95755,11 +95755,11 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1461450550}
     m_Modifications:
     - target: {fileID: 275212804196492388, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_Name
-      value: PF_SpiderWeb_01
+      value: web_01
       objectReference: {fileID: 0}
     - target: {fileID: 1502659616143734981, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_LocalScale.x
@@ -95771,11 +95771,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1502659616143734981, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 109.64
+      value: 75.367874
       objectReference: {fileID: 0}
     - target: {fileID: 1502659616143734981, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -37.45
+      value: -31.880001
       objectReference: {fileID: 0}
     - target: {fileID: 1502659616143734981, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -95814,6 +95814,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
+--- !u!4 &1088965236 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1502659616143734981, guid: 4fb4c713ffab2e5439b2ae54d8978baa, type: 3}
+  m_PrefabInstance: {fileID: 1088965235}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1123382893
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95989,6 +95994,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1088965236}
   - {fileID: 599331296}
   - {fileID: 1642386358}
   m_Father: {fileID: 0}
@@ -96087,4 +96093,3 @@ SceneRoots:
   - {fileID: 477983259}
   - {fileID: 304392510}
   - {fileID: 1461450550}
-  - {fileID: 1088965235}
