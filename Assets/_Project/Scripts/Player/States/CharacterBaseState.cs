@@ -29,5 +29,6 @@ namespace Woodcutter.Player.States
         public virtual void HandleAttackPressed() { }
         public virtual void HandleAttackReleased() { }
         public virtual void HandleDodgePressed() { }
+        public virtual void HandleFireAxePressed() { }
     }
 }

@@ -88,6 +88,14 @@ namespace Woodcutter.Player.States
             }
         }
 
+        public override void HandleFireAxePressed()
+        {
+            if (context.CanUseFireAxe())
+            {
+                stateMachine.ChangeState(context.FireAxeState);
+            }
+        }
+
         public override void Exit()
         {
             canCoyoteJump = false;

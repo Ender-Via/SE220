@@ -65,5 +65,13 @@ namespace Woodcutter.Player.States
                 stateMachine.ChangeState(context.AttackState);
             }
         }
+
+        public override void HandleFireAxePressed()
+        {
+            if (context.CanUseFireAxe())
+            {
+                stateMachine.ChangeState(context.FireAxeState);
+            }
+        }
     }
 }
