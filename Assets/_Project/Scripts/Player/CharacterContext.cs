@@ -77,6 +77,9 @@ namespace Woodcutter.Player
 
             if (ImpulseSource == null)
                 ImpulseSource = GetComponent<CinemachineImpulseSource>();
+            if (Animator == null)
+                Animator = GetComponentInChildren<Animator>();
+            afterimageTrail = GetComponentInChildren<Woodcutter.VFX.AfterimageTrail>();
 
             // Chốt chặn an toàn: Dừng component nếu thiếu SO
             if (stats == null || combatStats == null || abilitiesStats == null)
@@ -125,6 +128,7 @@ namespace Woodcutter.Player
             {
                 playerHealth.OnDied += EnterDeathState;
                 playerHealth.OnRevived += Revive;
+                playerHealth.OnDamaged += HandleDamagedVisual;
             }
         }
 
@@ -145,6 +149,7 @@ namespace Woodcutter.Player
             {
                 playerHealth.OnDied -= EnterDeathState;
                 playerHealth.OnRevived -= Revive;
+                playerHealth.OnDamaged -= HandleDamagedVisual;
             }
         }
 
@@ -172,6 +177,8 @@ namespace Woodcutter.Player
 
             // Ủy thác toàn bộ logic cho State hiện tại
             StateMachine.LogicUpdate();
+
+            ResumeVisualAfterHit();
         }
 
         private void FixedUpdate()
@@ -325,21 +332,99 @@ namespace Woodcutter.Player
             }
         }
 
+        [Header("Animation (FR-ART)")]
+        [Tooltip("Thời gian trộn tư thế khi đổi animation (giây). Đòn đánh nên trộn ngắn để ra đòn ngay.")]
+        [SerializeField] private float visualCrossFade = 0.08f;
+        [SerializeField] private float attackCrossFade = 0.03f;
+
+        [Tooltip("Thời gian animation Hit được ưu tiên, không bị chạy/nhảy/rơi ghi đè (giây)")]
+        [SerializeField] private float hitVisualDuration = 0.25f;
+
+        private string currentVisual;
+        private float hitVisualUntil;
+        private float attackVisualStartTime;
+        private Woodcutter.VFX.AfterimageTrail afterimageTrail;
+
+        /// <summary>
+        /// Phát animation có tên <paramref name="stateName"/> trên Animator của hình nhân vật (PF_WoodcutterV2_Pixel).
+        /// Tên state: Idle, Run, Jump, Fall, Attack1, Attack2, HeavyCharge, HeavyAttack, Dodge, Hit, Die.
+        /// <paramref name="color"/> chỉ còn dùng cho bản gray-box chưa có Animator.
+        /// </summary>
         public void SetVisualState(string stateName, Color color)
         {
-            if (Animator == null)
-                Animator = GetComponent<Animator>();
+            currentVisual = stateName;
 
-            if (Animator == null) return;
+            if (afterimageTrail != null) afterimageTrail.SetEmitting(stateName == "Dodge");
 
-            Animator.SetBool("isMoving", stateName == "Move");
+            if (Animator == null || Animator.runtimeAnimatorController == null)
+            {
+                if (SpriteRenderer != null) SpriteRenderer.color = color;
+                return;
+            }
 
             int stateHash = Animator.StringToHash(stateName);
-            if (Animator.HasState(0, stateHash) &&
-                Animator.GetCurrentAnimatorStateInfo(0).shortNameHash != stateHash)
+            if (!Animator.HasState(0, stateHash)) return;
+
+            // Đòn đánh luôn phát lại từ đầu; state khác chỉ đổi khi đang không phát đúng state đó
+            bool isAttack = IsAttackVisual(stateName);
+
+            // Đang phát Hit: chạy/nhảy/rơi/đứng chờ Hit xong mới phát (ResumeVisualAfterHit); đòn đánh, né, chết thì phát ngay
+            bool overridesHit = isAttack || stateName == "HeavyCharge" || stateName == "Dodge" || stateName == "Die";
+            if (Time.time < hitVisualUntil && !overridesHit) return;
+            if (overridesHit) hitVisualUntil = 0f;
+
+            if (!isAttack && Animator.GetCurrentAnimatorStateInfo(0).shortNameHash == stateHash) return;
+
+            if (isAttack) attackVisualStartTime = Time.time;
+            Animator.CrossFadeInFixedTime(stateHash, isAttack ? attackCrossFade : visualCrossFade, 0, 0f);
+        }
+
+        /// <summary>Độ dài clip có tên kết thúc bằng "_<paramref name="stateName"/>" (vd. AN_WoodcutterV2_Attack1).</summary>
+        private float GetClipLength(string stateName)
+        {
+            if (Animator == null || Animator.runtimeAnimatorController == null) return 0f;
+            foreach (AnimationClip clip in Animator.runtimeAnimatorController.animationClips)
+                if (clip != null && clip.name.EndsWith("_" + stateName)) return clip.length;
+            return 0f;
+        }
+
+        private static bool IsAttackVisual(string stateName) =>
+            stateName == "Attack1" || stateName == "Attack2" || stateName == "HeavyAttack";
+
+        private void HandleDamagedVisual(DamageData _)
+        {
+            if (playerHealth != null && playerHealth.IsDead) return;
+            if (Animator == null || !Animator.HasState(0, Animator.StringToHash("Hit"))) return;
+            hitVisualUntil = Time.time + hitVisualDuration;
+            Animator.CrossFadeInFixedTime("Hit", attackCrossFade, 0, 0f);
+        }
+
+        // Hết thời gian ưu tiên Hit: phát lại animation của state hiện tại (chạy, rơi, đứng...)
+        private void ResumeVisualAfterHit()
+        {
+            if (hitVisualUntil <= 0f || Time.time < hitVisualUntil) return;
+            hitVisualUntil = 0f;
+            if (currentVisual == null) return;
+
+            // Đòn đánh bị Hit chen ngang: phát tiếp từ đúng thời điểm của đòn, không chém lại từ khung đầu
+            // (hết clip thì Animator tự về Idle theo exit time)
+            if (IsAttackVisual(currentVisual) && Animator != null)
             {
-                Animator.Play(stateHash);
+                float elapsed = Time.time - attackVisualStartTime;
+                float length = GetClipLength(currentVisual);
+                // Đòn đã hết (hoặc sắp hết) trong lúc phát Hit: về Idle luôn,
+                // vì vào state khi đã qua exit time thì Animator không tự chuyển về Idle
+                if (length <= 0f || elapsed >= length - Time.deltaTime)
+                {
+                    currentVisual = "Idle";
+                    SetVisualState("Idle", Color.white);
+                    return;
+                }
+                // Play (không trộn) để exit time của đòn vẫn được Animator xét bình thường
+                Animator.Play(currentVisual, 0, elapsed / length);
+                return;
             }
+            SetVisualState(currentVisual, Color.white);
         }
 
         private void OnDrawGizmos()
