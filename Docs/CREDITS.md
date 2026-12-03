@@ -14,9 +14,11 @@ File duy nhất ghi nguồn, giấy phép và ghi công cho mọi asset không d
 | [2D Pixel Art Spider Sprites](#23-2d-pixel-art-spider-sprites) | Elthen | CC BY-NC 4.0 + quyền thương mại, cấm NFT | Không bắt buộc | Nhện băng |
 | [Crow Sprite](#24-crow-sprite) | Smithy Games | CC0 1.0 | Không cần | Quạ xám |
 | [Bat Pixel art (FREE)](#25-bat-pixel-art-free) | QuimeraGames | CC0 (theo nhóm) – tác giả xác nhận dùng tự do | Không cần | Dơi hang |
+| [Free Ice Forest Platformer Tileset](#26-free-ice-forest-platformer-tileset) | LudicArts.com (Franco Giachetti) | CC BY 4.0 | **Bắt buộc** | Tileset hầm băng – phương án B |
 | [Tinh linh sương](#31-tinh-linh-sương) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Quái khu 2–3 |
 | [Giáp băng](#32-giáp-băng) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Quái khu 2 |
 | [Dơi hang – khung vẽ thêm](#33-dơi-hang--khung-vẽ-thêm) | ChatGPT (AI) | Theo giấy phép `Bat.zip` | Theo `Bat.zip` | Quái khu 2 |
+| [Tileset hầm băng – phương án A](#34-tileset-hầm-băng--phương-án-a) | Gemini (AI) | Theo điều khoản Google Gemini | Không cần | Tileset hầm băng – phương án A |
 
 ## 2. Asset bên thứ ba
 
@@ -88,9 +90,22 @@ Quy tắc chung: không sửa file gốc trong `Assets/ThirdParty/`. Mọi chỉ
   - [ ] (Tùy chọn) Ghi tên vào credits trong game.
   - [ ] (Tùy chọn) Chụp lại bình luận xác nhận của tác giả để lưu, phòng khi trang thay đổi.
 
-## 3. Hình tạo bằng AI (ChatGPT, OpenAI)
+### 2.6. Free Ice Forest Platformer Tileset
 
-Không phải asset bên thứ ba: tạo theo prompt của LEAD, nhóm sở hữu nội dung theo điều khoản của OpenAI. Ghi lại để minh bạch.
+- **Tác giả:** Franco Giachetti, LudicArts.com
+- **Trang tải:** http://ludicarts.com/
+- **Ngày đưa vào:** 2026-12-04
+- **Thư mục:** `Assets/ThirdParty/IceForest_LudicArts/` (kèm `License.txt` gốc)
+- **Dùng cho:** tileset hầm băng – phương án B (xem `IceCave/README_IceCave.md`)
+- **Điều khoản:** Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/): dùng tự do kể cả thương mại, được sửa; **bắt buộc ghi công** "LudicArts.com".
+- **Nội dung đưa vào:** 56 tile 256×256 (`Tiles/1.png`–`56.png`, giữ tên gốc), 7 vật trang trí (`Objects/Obj01–05, 07, 12`: 2 cây, 4 bụi tuyết, gai), `Background.png`. Không đưa vào: trái cây, đồng xu, kim cương, thùng, rương, cây thông Noel, hai spritesheet trùng lặp.
+- **Việc cần làm:**
+  - [ ] Ghi tên vào credits trong game (nếu chọn phương án B).
+- **Kỹ thuật:** PPU 256 (1 tile = 1 ô), Bilinear; tile ở `Assets/_Project/Art/Environment/IceCave/OptionB_LudicArts/Tiles/` (`TILE_IceB_*`), palette `PAL_IceCave_B_LudicArts`.
+
+## 3. Hình tạo bằng AI
+
+Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm. Mục 3.1–3.3 tạo bằng ChatGPT (OpenAI) theo prompt của LEAD, nhóm sở hữu nội dung theo điều khoản của OpenAI. Mục 3.4 tạo bằng Gemini (Google) theo prompt của ARTE. Ghi lại để minh bạch.
 
 ### 3.1. Tinh linh sương
 
@@ -109,6 +124,13 @@ Không phải asset bên thứ ba: tạo theo prompt của LEAD, nhóm sở hữ
 - **Ngày tạo:** 2026-11-28. Vẽ dựa trên sprite dơi xám của `Bat.zip`, nên **giấy phép của `Bat.zip` vẫn áp dụng**.
 - **Trong game:** `Assets/_Project/Art/Characters/Enemies/CaveBat/ActionStrips/` gồm Wake, Telegraph, Dive_v2, Dead.
 
+### 3.4. Tileset hầm băng – phương án A
+
+- **Công cụ:** Gemini (Google, tạo ảnh "Nano Banana"). **Ngày tạo:** 2026-12-04. **Prompt:** ARTE giữ, bổ sung vào đây.
+- **Bản gốc:** `Docs/IceCave-Gemini-Sheet.png` (2000×1117, đã xóa logo Gemini ở góc; ảnh vẫn mang dấu ẩn SynthID của Google, không xóa).
+- **Trong game:** `Assets/_Project/Art/Environment/IceCave/OptionA_Gemini/` gồm 36 tile (`Tiles_Sprites/`, 128 px/ô), 34 vật trang trí (`Props/`) và 3 cảnh nền (`Backgrounds/`). Nền đã tách, mảnh đã cắt; bỏ rương, chìa khóa, cửa và cây xanh lá.
+- **Trạng thái:** một trong hai phương án cho LVL chọn (xem `IceCave/README_IceCave.md`).
+
 ## 4. Dòng credits đề xuất trong game
 
 ```
@@ -118,9 +140,11 @@ Asset bên ngoài
   Nhện băng – "2D Pixel Art Spider Sprites" – Elthen (elthen.itch.io)
   Quạ xám – "Crow Sprite" – Smithy Games (smithygames.itch.io)
   Dơi hang – "Bat Pixel art" – QuimeraGames (quimeragames.itch.io)
+  Tileset hầm băng – "Free Ice Forest Platformer Tileset" – LudicArts.com (CC BY 4.0)   [nếu chọn phương án B]
 ```
 
 ## 5. Việc còn mở
 
 - [ ] **Winter Forest:** ủng hộ tác giả nếu phát hành có thu tiền (mục 2.1).
+- [ ] **Hầm băng:** LVL chọn phương án A hoặc B; xóa bộ còn lại và mục credits tương ứng.
 - [ ] **Nhạc và SFX:** chưa có, thêm vào đây khi ARTE chọn nguồn (câu hỏi mở trong SRS).
