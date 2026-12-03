@@ -22376,11 +22376,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3011163606113114506, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.6
+      value: 5.54
       objectReference: {fileID: 0}
     - target: {fileID: 3011163606113114506, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.6
+      value: -3.52
       objectReference: {fileID: 0}
     - target: {fileID: 5428509042245804231, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: targetDoorId
@@ -22400,7 +22400,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7187551949384944480, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_Size.x
-      value: 105.86981
+      value: 105.17538
       objectReference: {fileID: 0}
     - target: {fileID: 7187551949384944480, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_Size.y
@@ -22408,7 +22408,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7187551949384944480, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_Offset.x
-      value: 27.116081
+      value: 26.768864
       objectReference: {fileID: 0}
     - target: {fileID: 7187551949384944480, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_Offset.y
