@@ -76,7 +76,7 @@ namespace Woodcutter.Data
                 inputActionName = "PlantSeed",
                 abilityNameKey = "ability.plant_seed",
                 fallbackAbilityName = "TRỒNG CÂY",
-                fallbackKeyHint = "K",
+                fallbackKeyHint = "I",
                 accentColor = new Color(0.3f, 0.82f, 0.42f, 1f)
             }
         };

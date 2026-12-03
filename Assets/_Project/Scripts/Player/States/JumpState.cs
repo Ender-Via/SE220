@@ -68,8 +68,10 @@ namespace Woodcutter.Player.States
 
         public override void HandleFireAxePressed()
         {
-            if (context.CanUseFireAxe())
+            // Dùng chung lượt đánh trên không với AttackState để không treo lơ lửng kéo dài
+            if (context.CanAirAttack && context.CanUseFireAxe())
             {
+                context.CanAirAttack = false;
                 stateMachine.ChangeState(context.FireAxeState);
             }
         }

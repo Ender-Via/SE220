@@ -42,6 +42,13 @@ namespace Woodcutter.Player.States
 
             int damage = context.AbilitiesStats != null ? context.AbilitiesStats.fireAxeDamage : 2;
             context.PerformAttackHitbox(damage, DamageType.Fire, FireAxeKnockback);
+
+            if (isAirCast)
+            {
+                context.CanAirAttack = false;
+                context.Rigidbody.gravityScale = 0f;
+                context.Rigidbody.linearVelocity = Vector2.zero;
+            }
         }
 
         public override void LogicUpdate()

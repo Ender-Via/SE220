@@ -81,7 +81,7 @@ namespace Woodcutter.World
             {
                 float k = t / duration;
                 CurrentRadius = radius * (curve != null ? curve.Evaluate(k) : k);
-                t += Time.deltaTime;
+                t += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
                 yield return null;
             }
             CurrentRadius = radius;
