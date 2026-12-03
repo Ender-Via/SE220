@@ -117,6 +117,7 @@ namespace Woodcutter.UI
             if (manager != null && manager.IsTransitioning) return false;
             if (respawnController != null && respawnController.IsRespawning) return false;
             if (playerHealth != null && playerHealth.IsDead) return false;
+            if (AbilityUnlockPopup.IsShowing) return false;
             return true;
         }
 

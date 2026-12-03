@@ -147,7 +147,7 @@ namespace Woodcutter.World
             while (t < duration)
             {
                 GlobalRestore = Mathf.SmoothStep(0f, 1f, t / duration);
-                t += Time.deltaTime;
+                t += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
                 yield return null;
             }
             GlobalRestore = 1f;

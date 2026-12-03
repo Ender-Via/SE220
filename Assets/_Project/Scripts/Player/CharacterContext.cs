@@ -5,6 +5,8 @@ using Woodcutter.Player.States;
 
 using System.Collections; 
 using Unity.Cinemachine;
+using System;
+using Woodcutter.World;
 
 namespace Woodcutter.Player
 {
@@ -62,6 +64,7 @@ namespace Woodcutter.Player
         public AttackState AttackState { get; private set; }
         public RollState RollState { get; private set; }
         public DeathState DeathState { get; private set; }
+        public FireAxeState FireAxeState { get; private set; }
 
         // Buffer kiểm tra va chạm mặt đất (Không sinh rác bộ nhớ)
         private readonly Collider2D[] groundHitBuffer = new Collider2D[8];
@@ -100,6 +103,7 @@ namespace Woodcutter.Player
             AttackState = new AttackState(this, StateMachine);
             RollState = new RollState(this, StateMachine);
             DeathState = new DeathState(this, StateMachine);
+            FireAxeState = new FireAxeState(this, StateMachine);
         }
 
         private void Start()
@@ -122,6 +126,7 @@ namespace Woodcutter.Player
                 inputBroker.OnAttackPressed += ForwardAttackPressedToCurrentState;
                 inputBroker.OnAttackReleased += ForwardAttackReleasedToCurrentState;
                 inputBroker.OnDodgePressed += ForwardRollPressedToCurrentState;
+                inputBroker.OnFireAxePressed += ForwardFireAxePressedToCurrentState;
             }
 
             if (playerHealth != null)
@@ -143,6 +148,7 @@ namespace Woodcutter.Player
                 inputBroker.OnAttackPressed -= ForwardAttackPressedToCurrentState;
                 inputBroker.OnAttackReleased -= ForwardAttackReleasedToCurrentState;
                 inputBroker.OnDodgePressed -= ForwardRollPressedToCurrentState;
+                inputBroker.OnFireAxePressed -= ForwardFireAxePressedToCurrentState;
             }
 
             if (playerHealth != null)
@@ -610,6 +616,51 @@ namespace Woodcutter.Player
                 StateMachine.ChangeState(IdleState);
             else
                 StateMachine.ChangeState(FallState);
+        }
+
+        private void ForwardFireAxePressedToCurrentState()
+        {
+            if (StateMachine.CurrentState is CharacterBaseState baseState)
+                baseState.HandleFireAxePressed();
+        }
+
+        public bool HasAnimatorState(string stateName)
+        {
+            if (Animator == null)
+                Animator = GetComponent<Animator>();
+
+            return Animator != null && Animator.HasState(0, Animator.StringToHash(stateName));
+        }
+
+        // ================================================================
+        // QUẢN LÝ KỸ NĂNG: ĐÁ ĐỎ - RÌU LỬA (FR-ABL-01)
+        // ================================================================
+        private float lastFireAxeTime = -100f;
+
+        /// <summary>Bắn ra khi tung Rìu Lửa (tham số: thời gian hồi chiêu) để HUD hiển thị cooldown.</summary>
+        public event Action<float> OnFireAxeUsed;
+
+        public float FireAxeCooldownRemaining =>
+            abilitiesStats != null ? Mathf.Max(0f, (lastFireAxeTime + abilitiesStats.fireAxeCooldown) - Time.time) : 0f;
+
+        public bool HasRedStone()
+        {
+            return GameProgress.Instance != null && GameProgress.Instance.HasStone(StoneId.Red);
+        }
+
+        public bool CanUseFireAxe()
+        {
+            if (abilitiesStats == null) return false;
+            return HasRedStone() && Time.time >= lastFireAxeTime + abilitiesStats.fireAxeCooldown;
+        }
+
+        public void MarkFireAxeUsed()
+        {
+            lastFireAxeTime = Time.time;
+            if (abilitiesStats != null)
+            {
+                OnFireAxeUsed?.Invoke(abilitiesStats.fireAxeCooldown);
+            }
         }
     }
 }
