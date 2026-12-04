@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e3408113e1d9c14fa90ee0e7a8faa4d, type: 3}
+  m_Name: Boss1Stats
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Data.Boss1StatsSO
+  maxHealth: 40
+  engageRange: 9
+  restBetweenAttacks: 1.1
+  hitFlashDuration: 0.18
+  slamDamage: 1
+  slamWindup: 0.6
+  slamImpact: 0.15
+  slamStuck: 0.8
+  slamRecover: 0.45
+  sweepDamage: 1
+  sweepWindup: 0.75
+  sweepActive: 0.2
+  sweepRecover: 0.95
+  icefallDamage: 1
+  roarDuration: 1.6
+  icefallStartDelay: 0.8
+  icefallCount: 4
+  icefallInterval: 0.45
+  icefallWarning: 0.7
+  icefallFallTime: 0.3
+  ceilingHeight: 10
+  roarChance: 0.3
+  phase2Threshold: 0.5
+  phase2SpeedMultiplier: 1.2
+  armorUpDuration: 1
+  armorFlashTime: 0.5
+  armorAppearDelay: 0.08
+  armorHits: 6
+  fireArmorHits: 2
+  crumbleDelay: 1.4
+  crumbleDuration: 1.3
+  crumbleSpread: 3
+  crumbleLift: 4
+  crumbleGravity: 14
