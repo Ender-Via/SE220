@@ -25,13 +25,45 @@ namespace Woodcutter.EditorTools
         const string Spine = "Spine", Head = "Spine/Head";
         const string ShL = "Spine/Shoulder_L", ElL = "Spine/Shoulder_L/Elbow_L";
         const string ShR = "Spine/Shoulder_R", ElR = "Spine/Shoulder_R/Elbow_R";
+        const string WrL = ElL + "/Wrist_L", WrR = ElR + "/Wrist_R";
+        const string ForearmL = ElL + "/SPR_Frontforearm", ForearmR = ElR + "/SPR_Backforearm";
         const string HipL = "Hip_L", HipR = "Hip_R";
 
-        // Tư thế nghỉ
-        static readonly Vector2 SpineRest = new Vector2(0f, 3.5f);
-        static readonly Vector2 ShoulderOffL = new Vector2(-1.61f, 0.87f);
-        const float ShLRest = -15f, ShRRest = 15f;
-        const float ArmLength = 1.93f; // vai → tâm nắm đấm
+        // Tư thế nghỉ: đọc từ prefab (sau khi ráp art) mỗi lần dựng clip
+        static Vector2 SpineRest = new Vector2(0f, 3.5f);
+        static float ShLRest = -15f, ShRRest = 15f;   // góc tay lúc nghỉ, 0 = chỉ thẳng xuống
+        static ArmGeometry ArmL, ArmR;
+
+        /// <summary>Đo lại hình học xương từ prefab: vị trí thân, vai, góc và chiều dài tay lúc nghỉ.</summary>
+        static void LoadGeometry()
+        {
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var t = root.transform;
+                var spine = t.Find(Spine);
+                SpineRest = spine.localPosition;
+                foreach (var side in new[] { "L", "R" })
+                {
+                    bool front = side == "L";
+                    var sh = t.Find(front ? ShL : ShR);
+                    var wrist = t.Find(front ? WrL : WrR);
+                    var box = wrist.Find("AttackHitbox")?.GetComponent<BoxCollider2D>();
+                    var fist = wrist.Find(front ? "SPR_Frontfist" : "SPR_Backfist")?.GetComponent<SpriteRenderer>();
+                    var forearm = t.Find(front ? ForearmL : ForearmR)?.GetComponent<SpriteRenderer>();
+                    Vector2 fistPos = box != null ? (Vector2)box.transform.position : (Vector2)wrist.position;
+                    Vector2 d = fistPos - (Vector2)sh.position;
+                    float rest = Mathf.Atan2(d.x, -d.y) * Mathf.Rad2Deg;
+                    float half = box != null ? box.size.y * 0.5f : 0.4f;
+                    float fistBottom = fist != null ? fist.bounds.min.y : fistPos.y - half;
+                    var arm = new ArmGeometry(sh.localPosition, wrist.parent.localPosition, wrist.localPosition,
+                        wrist.position.y - fistBottom, d.magnitude, half, rest, forearm, front ? 13f : 8f);
+                    if (front) { ShLRest = rest; ArmL = arm; }
+                    else { ShRRest = rest; ArmR = arm; }
+                }
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
 
         [MenuItem("Woodcutter/Bosses/Build Boss1 Rig + Animations")]
         public static void Build()
@@ -46,6 +78,7 @@ namespace Woodcutter.EditorTools
                 AssetDatabase.CreateAsset(stats, StatsPath);
             }
 
+            LoadGeometry();
             var clips = BuildClips(stats);
             var controller = BuildController(clips);
             RebuildPrefab(controller, stats);
@@ -114,8 +147,6 @@ namespace Woodcutter.EditorTools
                 var bodyBox = bodyHurt.GetComponent<BoxCollider2D>();
                 if (bodyBox == null) bodyBox = bodyHurt.gameObject.AddComponent<BoxCollider2D>();
                 bodyBox.isTrigger = true;
-                bodyBox.size = new Vector2(3.1f, 2.9f);
-                bodyBox.offset = Vector2.zero;
                 so.FindProperty("bodyHurtbox").objectReferenceValue = bodyBox;
                 var body = spine.Find("Body");
                 if (body != null) so.FindProperty("flashSprite").objectReferenceValue = body.GetComponent<SpriteRenderer>().sprite;
@@ -166,9 +197,9 @@ namespace Woodcutter.EditorTools
         {
             var spine = root.Find("Spine");
             var head = root.Find(Head);
-            var bodySr = spine.Find("Body").GetComponent<SpriteRenderer>();
-            var sprite = bodySr.sprite;
-            pieceMaterial = bodySr.sharedMaterial;
+            var refSr = spine.GetComponentInChildren<SpriteRenderer>(true);
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Characters/Bosses/Boss1/SPR_Boss1_Block.png");
+            pieceMaterial = refSr != null ? refSr.sharedMaterial : null;
             var pieces = new List<Object>();
 
             var armorGroup = spine.Find("Armor");
@@ -193,11 +224,9 @@ namespace Woodcutter.EditorTools
         static Transform Piece(Transform parent, string name, Vector2 pos, Vector2 scale, float rot, int order, Color color, Sprite sprite)
         {
             var t = parent.Find(name);
-            if (t == null)
-            {
-                t = new GameObject(name).transform;
-                t.SetParent(parent, false);
-            }
+            if (t != null) return t; // đã có: giữ nguyên vị trí/cỡ (có thể đã căn theo art)
+            t = new GameObject(name).transform;
+            t.SetParent(parent, false);
             t.localPosition = pos;
             t.localRotation = Quaternion.Euler(0f, 0f, rot);
             t.localScale = new Vector3(scale.x, scale.y, 1f);
@@ -251,7 +280,8 @@ namespace Woodcutter.EditorTools
         /// <summary>Một tư thế: vị trí + góc xoay của thân, góc đầu, vai, khuỷu, hông.</summary>
         struct Pose
         {
-            public Vector2 spine; public float spineRot, head, shL, elL, shR, elR, hipL, hipR;
+            public Vector2 spine, shoulderShiftL, shoulderShiftR, frontWristShift;
+            public float spineRot, head, shL, elL, wrL, shR, elR, wrR, hipL, hipR, brace;
             public static Pose Rest => new Pose { spine = SpineRest, shL = ShLRest, shR = ShRRest };
             public Pose With(System.Func<Pose, Pose> f) => f(this);
         }
@@ -260,80 +290,27 @@ namespace Woodcutter.EditorTools
         {
             var rest = Pose.Rest;
 
-            // Đập tay: ngả ra sau, giơ cả 2 tay; đập tay trước xuống sàn phía trước
-            var raised = new Pose { spine = SpineRest + new Vector2(0.25f, 0.05f), spineRot = -12f, head = -10f,
-                shL = -160f, elL = -15f, shR = -150f, elR = -15f };
-            var raisedHigh = raised; raisedHigh.shL = -170f; raisedHigh.shR = -160f; raisedHigh.spineRot = -15f;
-            var slamSpine = new Vector2(-0.6f, 1.7f); const float slamLean = 8f;
-            var impact = new Pose { spine = slamSpine, spineRot = slamLean, head = 12f,
-                shL = Aim(slamSpine, slamLean, ShoulderOffL, new Vector2(-2.9f, 0.45f)),
-                shR = Aim(slamSpine, slamLean, new Vector2(-ShoulderOffL.x, ShoulderOffL.y), new Vector2(-0.2f, 0.9f)),
-                hipL = -6f, hipR = 6f };
-            var stuckShake = impact; stuckShake.spine += new Vector2(0.04f, 0.03f); stuckShake.spineRot += 1.5f;
-
-            // Quét ngang: hạ thấp, kéo 2 tay ra sau rồi quét về phía trước sát sàn
-            var sweepBack = new Pose { spine = new Vector2(0.25f, 1.9f), spineRot = -6f, head = -5f,
-                shL = 45f, elL = 10f, shR = 55f, elR = 10f, hipL = -4f, hipR = 4f };
-            var sweepLow = sweepBack; sweepLow.spine = new Vector2(-0.1f, 1.85f); sweepLow.spineRot = 2f; sweepLow.shL = 0f; sweepLow.shR = 10f; sweepLow.elL = 0f; sweepLow.elR = 0f;
-            var sweepFwd = new Pose { spine = new Vector2(-0.45f, 1.8f), spineRot = 10f, head = 8f,
-                shL = -80f, elL = -10f, shR = -65f, elR = -10f, hipL = -4f, hipR = 4f };
-
-            // Gầm: đấm ngực rồi ngửa đầu, dang tay
-            var poundA = new Pose { spine = SpineRest + new Vector2(0f, -0.12f), shL = 70f, elL = 60f, shR = 15f };
-            var poundB = new Pose { spine = SpineRest + new Vector2(0f, -0.12f), shL = -15f, shR = -70f, elR = -60f };
-            var roar = new Pose { spine = SpineRest + new Vector2(0.1f, 0.1f), spineRot = -8f, head = -25f,
-                shL = -125f, elL = 20f, shR = 125f, elR = -20f };
-            var roarT1 = roar; roarT1.spine.x += 0.05f; roarT1.head -= 3f;
-            var roarT2 = roar; roarT2.spine.x -= 0.05f; roarT2.head += 2f;
+            var S = SpineRest;
+            // Góc tay: 0 = chỉ thẳng xuống (so với thân), âm = về phía trước (boss quay trái), dương = ra sau.
 
             // Khoác giáp: co người, chéo tay, rồi bung ra
-            var curl = new Pose { spine = SpineRest + new Vector2(0f, -0.6f), spineRot = 6f, head = 15f,
+            var curl = new Pose { spine = S + new Vector2(0f, -0.4f), spineRot = 6f, head = 15f,
                 shL = 55f, elL = 70f, shR = -55f, elR = -70f, hipL = -5f, hipR = 5f };
-            var burst = new Pose { spine = SpineRest + new Vector2(0f, 0.15f), spineRot = -4f, head = -15f,
+            var burst = new Pose { spine = S + new Vector2(0f, 0.15f), spineRot = -4f, head = -15f,
                 shL = -105f, elL = 0f, shR = 105f, elR = 0f };
 
-            // Chết: giật lùi, sụp xuống phía trước
-            var recoil = new Pose { spine = SpineRest + new Vector2(0.2f, 0.05f), spineRot = -10f, head = -15f, shL = 20f, shR = 40f };
-            var slump = new Pose { spine = new Vector2(-0.3f, 1.6f), spineRot = 25f, head = 35f,
-                shL = 40f, elL = 10f, shR = -10f, elR = 10f, hipL = -12f, hipR = 10f };
-
-            var idleLow = rest; idleLow.spine.y -= 0.06f; idleLow.shL -= 4f; idleLow.shR += 4f; idleLow.head = -2f;
+            // Chết: giật lùi, sụp xuống phía trước, 2 tay đổ ra trước
+            var recoil = new Pose { spine = S + new Vector2(0.2f, 0.05f), spineRot = -10f, head = -15f, shL = 20f, shR = 35f };
+            var slump = new Pose { spine = S + new Vector2(-0.3f, -0.9f), spineRot = 20f, head = 30f,
+                shL = -82f, elL = 10f, shR = -88f, elR = 10f, hipL = -12f, hipR = 10f };
 
             var clips = new Dictionary<string, AnimationClip>();
-            clips[Boss1Controller.StIdle] = MakeClip(Boss1Controller.StIdle, true, K(0f, rest), K(0.5f, idleLow), K(1f, rest));
+            clips[Boss1Controller.StIdle] = BuildIdleClip();
             clips[Boss1Controller.StSlamWindup] = MakeClip(Boss1Controller.StSlamWindup, false,
-                K(0f, rest), K(0.24f, raised), K(s.slamWindup, raisedHigh));
-            clips[Boss1Controller.StSlam] = MakeClip(Boss1Controller.StSlam, false,
-                K(0f, raisedHigh), K(0.08f, impact), K(s.slamImpact, impact));
-            clips[Boss1Controller.StSlamStuck] = MakeClip(Boss1Controller.StSlamStuck, false,
-                K(0f, impact), K(0.1f, stuckShake), K(0.2f, impact), K(s.slamStuck, impact));
-            clips[Boss1Controller.StSlamRecover] = MakeClip(Boss1Controller.StSlamRecover, false,
-                K(0f, impact), K(s.slamRecover, rest));
-            // Quét nặng nề: gồng chậm (kéo về sau, run vì sức nặng) → quét dứt khoát (tuyến tính, quá đà)
-            // → hồi lâu (khựng ở cuối, chùng xuống thở rồi mới đứng dậy)
-            var sweepHalf = Lerp(rest, sweepBack, 0.55f);
-            var sweepStrain = sweepBack; sweepStrain.spine += new Vector2(0.15f, -0.1f); sweepStrain.spineRot -= 4f;
-            sweepStrain.shL += 12f; sweepStrain.shR += 12f; sweepStrain.head -= 4f;
-            var sweepStrainB = sweepStrain; sweepStrainB.spine.x -= 0.04f; sweepStrainB.shL -= 2f;
-            var sweepOver = sweepFwd; sweepOver.spine += new Vector2(-0.15f, -0.05f); sweepOver.spineRot += 4f;
-            sweepOver.shL -= 12f; sweepOver.shR -= 10f;
-            var sweepSag = sweepFwd; sweepSag.spine.y -= 0.12f; sweepSag.spineRot += 6f; sweepSag.head += 10f;
-            sweepSag.shL = -25f; sweepSag.elL = 10f; sweepSag.shR = -15f; sweepSag.elR = 10f;
-            var sweepRise = Lerp(sweepSag, rest, 0.45f);
-
-            float w = s.sweepWindup, a = s.sweepActive, r = s.sweepRecover;
-            clips[Boss1Controller.StSweepWindup] = MakeClip(Boss1Controller.StSweepWindup, false,
-                K(0f, rest), K(w * 0.35f, sweepHalf), K(w * 0.75f, sweepStrain), K(w * 0.87f, sweepStrainB), K(w, sweepStrain));
-            linearKeys = true;
-            clips[Boss1Controller.StSweep] = MakeClip(Boss1Controller.StSweep, false,
-                K(0f, sweepStrain), K(a * 0.4f, sweepLow), K(a * 0.8f, sweepOver), K(a, sweepOver));
-            linearKeys = false;
-            clips[Boss1Controller.StSweepRecover] = MakeClip(Boss1Controller.StSweepRecover, false,
-                K(0f, sweepOver), K(r * 0.15f, sweepFwd), K(r * 0.45f, sweepSag), K(r * 0.75f, sweepRise), K(r, rest));
-            clips[Boss1Controller.StRoar] = MakeClip(Boss1Controller.StRoar, false,
-                K(0f, rest), K(0.15f, poundA), K(0.3f, poundB), K(0.45f, poundA), K(0.6f, poundB),
-                K(0.8f, roar), K(0.95f, roarT1), K(1.1f, roarT2), K(1.2f, roarT1),
-                K(s.roarDuration * 0.85f, Lerp(roar, rest, 0.6f)), K(s.roarDuration, rest)); // hạ tay về tư thế nghỉ
+                K(0f, rest), K(0.24f, SlamRaised(false)), K(s.slamWindup, SlamRaised(true)));
+            BuildSlamClips(s, clips);
+            BuildSweepClips(s, clips);
+            clips[Boss1Controller.StRoar] = BuildRoarClip(s.roarDuration);
             clips[Boss1Controller.StArmorUp] = MakeClip(Boss1Controller.StArmorUp, false,
                 K(0f, rest), K(0.4f, curl), K(0.55f, burst), K(s.armorUpDuration, rest));
             clips[Boss1Controller.StDeath] = MakeClip(Boss1Controller.StDeath, false,
@@ -341,14 +318,342 @@ namespace Woodcutter.EditorTools
             return clips;
         }
 
-        /// <summary>Góc vai (local so với thân) để nắm đấm chỉ về điểm target (toạ độ gốc boss).</summary>
-        static float Aim(Vector2 spinePos, float spineRot, Vector2 shoulderOffset, Vector2 target)
+        static void BuildSweepClips(Boss1StatsSO stats, Dictionary<string, AnimationClip> clips)
         {
-            Vector2 shoulder = spinePos + (Vector2)(Quaternion.Euler(0, 0, spineRot) * shoulderOffset);
-            Vector2 d = target - shoulder;
-            float world = Mathf.Atan2(d.x, -d.y) * Mathf.Rad2Deg; // 0 = chỉ thẳng xuống
-            return world - spineRot;
+            Pose PunchPose(Vector2 spineShift, float lean, float head, Vector2 fistShift)
+            {
+                var pose = Pose.Rest;
+                pose.spine += spineShift;
+                pose.spineRot = lean;
+                pose.head = head;
+                pose.frontWristShift = fistShift;
+                return pose;
+            }
+
+            // Tay gần camera lấy đà, lướt sát sàn rồi duỗi hết tầm. Tay xa tì sàn đỡ thân.
+            var rest = Pose.Rest;
+            var loaded = PunchPose(new Vector2(0.24f, -0.29f), -7f, 9f, new Vector2(2.60f, 0.82f));
+            var passing = PunchPose(new Vector2(-0.25f, -0.46f), 3f, 8f, new Vector2(0.90f, 0.18f));
+            var low = PunchPose(new Vector2(-0.56f, -0.67f), 8f, 4f, new Vector2(-0.95f, 0.12f));
+            var extended = PunchPose(new Vector2(-0.78f, -0.78f), 10f, 2f, new Vector2(-2.62f, 0.23f));
+            var retract = PunchPose(new Vector2(-0.32f, -0.38f), 5f, 4f, new Vector2(-1.40f, 0.67f));
+            var settle = PunchPose(new Vector2(-0.08f, -0.12f), 2f, 2f, new Vector2(-0.30f, 0.47f));
+
+            float windup = stats.sweepWindup, active = stats.sweepActive, recover = stats.sweepRecover;
+            clips[Boss1Controller.StSweepWindup] = MakeSweepClip(Boss1Controller.StSweepWindup,
+                K(0f, rest), K(0.08f * windup, rest), K(0.82f * windup, loaded), K(windup, loaded));
+            linearKeys = true;
+            try
+            {
+                clips[Boss1Controller.StSweep] = MakeSweepClip(Boss1Controller.StSweep,
+                    K(0f, loaded), K(0.30f * active, passing), K(0.56f * active, low),
+                    K(0.83f * active, extended), K(active, extended));
+            }
+            finally { linearKeys = false; }
+
+            // Giữ tư thế vươn tay trước khi phát đoạn thu tay về Idle.
+            float retractDuration = Mathf.Min(recover, 1.4f);
+            float hold = recover - retractDuration;
+            var recoverPoses = new List<Key> { K(0f, extended) };
+            if (hold > 0f) recoverPoses.Add(K(hold, extended));
+            recoverPoses.Add(K(hold + 0.18f * retractDuration, retract));
+            recoverPoses.Add(K(hold + 0.48f * retractDuration, settle));
+            recoverPoses.Add(K(recover, rest));
+            clips[Boss1Controller.StSweepRecover] = MakeSweepClip(Boss1Controller.StSweepRecover,
+                recoverPoses.ToArray());
         }
+
+        static AnimationClip MakeSweepClip(string name, params Key[] poses)
+        {
+            var clip = MakeClip(name, false, poses);
+            clip.frameRate = 30f;
+            var spineX = GetSpineCurve(clip, "m_LocalPosition.x");
+            var spineY = GetSpineCurve(clip, "m_LocalPosition.y");
+            var spineTilt = GetSpineCurve(clip, "localEulerAnglesRaw.z");
+
+            Key SolveAt(float time, Vector2 frontWristShift)
+            {
+                var pose = Pose.Rest;
+                pose.spine = new Vector2(spineX.Evaluate(time), spineY.Evaluate(time));
+                pose.spineRot = spineTilt.Evaluate(time);
+                pose.frontWristShift = frontWristShift;
+                return K(time, SolveSweepArms(pose));
+            }
+
+            var keys = new List<Key>();
+            var first = poses[0];
+            keys.Add(SolveAt(first.t, first.p.frontWristShift));
+            for (int i = 1; i < poses.Length; i++)
+            {
+                var from = poses[i - 1];
+                var to = poses[i];
+                int samples = Mathf.CeilToInt((to.t - from.t) * 60f);
+                for (int j = 1; j <= samples; j++)
+                {
+                    float t = j / (float)samples;
+                    float blend = linearKeys ? t : Mathf.SmoothStep(0f, 1f, t);
+                    float time = Mathf.Lerp(from.t, to.t, t);
+                    keys.Add(SolveAt(time, Vector2.Lerp(from.p.frontWristShift, to.p.frontWristShift, blend)));
+                }
+            }
+
+            var sampledKeys = keys.ToArray();
+            RotZ(clip, ShL, sampledKeys, p => p.shL - ShLRest);
+            RotZ(clip, ElL, sampledKeys, p => p.elL);
+            RotZ(clip, WrL, sampledKeys, p => p.wrL);
+            RotZ(clip, ShR, sampledKeys, p => p.shR - ShRRest);
+            RotZ(clip, ElR, sampledKeys, p => p.elR);
+            RotZ(clip, WrR, sampledKeys, p => p.wrR);
+            return clip;
+        }
+
+        static Pose SolveSweepArms(Pose pose)
+        {
+            ArmL.AimWrist(pose.spine, pose.spineRot, ArmL.WristAtRest + pose.frontWristShift,
+                out float frontShoulder, out pose.elL, out pose.wrL);
+            ArmR.AimWrist(pose.spine, pose.spineRot, ArmR.WristAtRest,
+                out float backShoulder, out pose.elR, out pose.wrR);
+            pose.shL = ShLRest + frontShoulder;
+            pose.shR = ShRRest + backShoulder;
+            return pose;
+        }
+
+        static AnimationClip BuildRoarClip(float duration)
+        {
+            var rest = Pose.Rest;
+            var lift = rest;
+            lift.shoulderShiftL.y = lift.shoulderShiftR.y = 0.45f;
+
+            var impact = rest;
+            impact.shoulderShiftL.y = -ArmL.FistBottomAtRest;
+            impact.shoulderShiftR.y = -ArmR.FistBottomAtRest;
+
+            var roar = rest;
+            roar.spine.y += 0.26f;
+            roar.spineRot = -12f;
+            roar.head = -36f;
+            var roarPulse = roar;
+            roarPulse.spine.y -= 0.04f;
+            roarPulse.head += 4f;
+
+            // Giữ nhịp đấm cũ khi kéo dài đoạn gầm.
+            float frame = Mathf.Min(duration, 1.6f) / 48f;
+            float lastImpactHold = 21f * frame;
+            float roarStart = 25f * frame;
+            float roarEnd = duration - 12f * frame;
+            var punches = new[]
+            {
+                K(0f, rest), K(2f * frame, rest),
+                K(4f * frame, lift), K(6f * frame, impact), K(7f * frame, impact),
+                K(11f * frame, lift), K(13f * frame, impact), K(14f * frame, impact),
+                K(18f * frame, lift), K(20f * frame, impact), K(lastImpactHold, impact),
+            };
+            var keys = new List<Key>(punches)
+            {
+                K(roarStart, roar),
+                K(Mathf.Lerp(roarStart, roarEnd, 0.25f), roarPulse),
+                K(Mathf.Lerp(roarStart, roarEnd, 0.50f), roar),
+                K(Mathf.Lerp(roarStart, roarEnd, 0.75f), roarPulse),
+                K(roarEnd, roar), K(duration - 6f * frame, Lerp(roar, rest, 0.6f)), K(duration, rest),
+            };
+            var bodyKeys = keys.ToArray();
+            var clip = MakeClip(Boss1Controller.StRoar, false, bodyKeys);
+            clip.frameRate = 30f;
+
+            // Bù cả chuyển động và góc thân ở vai để giữ nguyên hai tay trên sàn khi gầm.
+            var spineX = GetSpineCurve(clip, "m_LocalPosition.x");
+            var spineY = GetSpineCurve(clip, "m_LocalPosition.y");
+            var spineTilt = GetSpineCurve(clip, "localEulerAnglesRaw.z");
+            const float plantSampleRate = 60f;
+            int samples = Mathf.CeilToInt((duration - lastImpactHold) * plantSampleRate);
+            var armKeys = new List<Key>(punches);
+            for (int i = 1; i <= samples; i++)
+            {
+                float time = Mathf.Lerp(lastImpactHold, duration, i / (float)samples);
+                var pose = rest;
+                pose.spineRot = spineTilt.Evaluate(time);
+                var spineShift = new Vector2(spineX.Evaluate(time), spineY.Evaluate(time)) - SpineRest;
+                pose.shoulderShiftL = ArmL.PlantedShoulderShift(spineShift, pose.spineRot);
+                pose.shoulderShiftR = ArmR.PlantedShoulderShift(spineShift, pose.spineRot);
+                armKeys.Add(K(time, pose));
+            }
+            var plantedKeys = armKeys.ToArray();
+            Move(clip, ShL, plantedKeys, p => ArmL.ShoulderRest + p.shoulderShiftL);
+            Move(clip, ShR, plantedKeys, p => ArmR.ShoulderRest + p.shoulderShiftR);
+            Curve(clip, ShL, typeof(Transform), "localEulerAnglesRaw.z", plantedKeys, p => -p.spineRot);
+            Curve(clip, ShR, typeof(Transform), "localEulerAnglesRaw.z", plantedKeys, p => -p.spineRot);
+            Rot(clip, WrL, bodyKeys, p => p.wrL);
+            Rot(clip, WrR, bodyKeys, p => p.wrR);
+            return clip;
+        }
+
+        static Pose SlamRaised(bool high) => new Pose
+        {
+            spine = SpineRest + new Vector2(0.25f, 0.1f),
+            spineRot = high ? -14f : -10f, head = -10f,
+            shL = high ? -175f : -165f, elL = -10f,
+            shR = high ? -160f : -150f, elR = -10f,
+        };
+
+        static void BuildSlamClips(Boss1StatsSO stats, Dictionary<string, AnimationClip> clips)
+        {
+            var impact = new Pose { spine = SpineRest + new Vector2(-0.5f, -1.5f), spineRot = 24f, head = 4f, brace = 1f };
+            ArmL.Level(impact.spine, impact.spineRot, out impact.shoulderShiftL, out float shoulderL, out impact.elL, out impact.wrL);
+            ArmR.Level(impact.spine, impact.spineRot, out impact.shoulderShiftR, out float shoulderR, out impact.elR, out impact.wrR);
+            impact.shL = ShLRest + shoulderL;
+            impact.shR = ShRRest + shoulderR;
+
+            var stuckShake = impact;
+            stuckShake.head += 2f;
+            var lifted = Lerp(impact, Pose.Rest, 0.5f);
+            lifted.spine.y += 0.5f; // nhấc tay khỏi sàn trước khi rút khuỷu về
+
+            clips[Boss1Controller.StSlam] = MakeSlamClip(Boss1Controller.StSlam,
+                K(0f, SlamRaised(true)), K(0.08f, impact), K(stats.slamImpact, impact));
+            clips[Boss1Controller.StSlamStuck] = MakeSlamClip(Boss1Controller.StSlamStuck,
+                K(0f, impact), K(0.1f, stuckShake), K(0.2f, impact), K(stats.slamStuck, impact));
+            clips[Boss1Controller.StSlamRecover] = MakeSlamClip(Boss1Controller.StSlamRecover,
+                K(0f, impact), K(stats.slamRecover * 0.48f, lifted), K(stats.slamRecover, Pose.Rest));
+        }
+
+        static AnimationClip MakeSlamClip(string name, params Key[] keys)
+        {
+            var clip = MakeClip(name, false, keys);
+            Move(clip, ShL, keys, p => ArmL.ShoulderRest + p.shoulderShiftL);
+            Move(clip, ShR, keys, p => ArmR.ShoulderRest + p.shoulderShiftR);
+            Rot(clip, WrL, keys, p => p.wrL);
+            Rot(clip, WrR, keys, p => p.wrR);
+            if (ArmL.HasForearmSprite)
+                Move(clip, ForearmL, keys, p => ArmL.ForearmPosition(p.brace));
+            if (ArmR.HasForearmSprite)
+                Move(clip, ForearmR, keys, p => ArmR.ForearmPosition(p.brace));
+            return clip;
+        }
+
+        static AnimationClip BuildIdleClip()
+        {
+            const int samplesPerSecond = 12;
+            const float dipDepth = 0.06f;
+            var rest = Pose.Rest;
+            var idleLow = rest;
+            idleLow.spine.y -= dipDepth;
+            idleLow.head = -2f;
+            var clip = MakeClip(Boss1Controller.StIdle, true, K(0f, rest), K(0.5f, idleLow), K(1f, rest));
+
+            var keys = new Key[samplesPerSecond + 1];
+            for (int sample = 0; sample < keys.Length; sample++)
+            {
+                float time = sample / (float)samplesPerSecond;
+                float breath = Mathf.SmoothStep(0f, 1f, 1f - Mathf.Abs(2f * time - 1f));
+                var pose = rest;
+                ArmL.Plant(dipDepth * breath, out float shoulderL, out pose.elL, out pose.wrL);
+                ArmR.Plant(dipDepth * breath, out float shoulderR, out pose.elR, out pose.wrR);
+                pose.shL += shoulderL;
+                pose.shR += shoulderR;
+                keys[sample] = K(time, pose);
+            }
+
+            Curve(clip, ShL, typeof(Transform), "localEulerAnglesRaw.z", keys, p => p.shL - ShLRest);
+            Curve(clip, ElL, typeof(Transform), "localEulerAnglesRaw.z", keys, p => p.elL);
+            Curve(clip, ShR, typeof(Transform), "localEulerAnglesRaw.z", keys, p => p.shR - ShRRest);
+            Curve(clip, ElR, typeof(Transform), "localEulerAnglesRaw.z", keys, p => p.elR);
+            Rot(clip, WrL, keys, p => p.wrL);
+            Rot(clip, WrR, keys, p => p.wrR);
+            return clip;
+        }
+
+        // Các xương ở tư thế ráp sprite có cùng hệ trục với thân.
+        readonly struct ArmGeometry
+        {
+            readonly Vector2 upper, forearm;
+            readonly float wristHeight, reachX, levelAngle;
+            readonly Vector2 visualRest, visualLift;
+            public readonly Vector2 ShoulderRest;
+            public readonly bool HasForearmSprite;
+
+            public ArmGeometry(Vector2 shoulder, Vector2 upper, Vector2 forearm, float wristHeight,
+                float armLen, float fistHalf, float restAngle, SpriteRenderer forearmSprite, float liftPixels)
+            {
+                ShoulderRest = shoulder;
+                this.upper = upper;
+                this.forearm = forearm;
+                this.wristHeight = wristHeight;
+                levelAngle = Vector2.SignedAngle(forearm, Vector2.left);
+
+                // Giữ tầm với ngang của cú đập khi chuyển sang cẳng tay nằm ngang.
+                const float referenceLean = 10f;
+                Vector2 referenceShoulder = SpineRest + new Vector2(-0.5f, -0.8f) + Rotate(shoulder, referenceLean);
+                float down = (referenceShoulder.y - fistHalf) / armLen;
+                float referenceAngle = -Mathf.Acos(Mathf.Clamp(down, -1f, 1f)) * Mathf.Rad2Deg;
+                reachX = referenceShoulder.x + Rotate(upper + forearm, referenceAngle - restAngle).x;
+
+                // Ốp băng bè qua trục xương; nhấc sprite theo pixel để mép băng nằm trên sàn.
+                HasForearmSprite = forearmSprite != null && forearmSprite.sprite != null;
+                visualRest = HasForearmSprite ? (Vector2)forearmSprite.transform.localPosition : Vector2.zero;
+                visualLift = HasForearmSprite
+                    ? Rotate(Vector2.up * (liftPixels / forearmSprite.sprite.pixelsPerUnit), -levelAngle)
+                    : Vector2.zero;
+            }
+
+            public Vector2 ForearmPosition(float brace) => visualRest + brace * visualLift;
+
+            public Vector2 WristAtRest => SpineRest + ShoulderRest + upper + forearm;
+            public float FistBottomAtRest => WristAtRest.y - wristHeight;
+
+            public Vector2 PlantedShoulderShift(Vector2 spineShift, float spineTilt)
+            {
+                Vector2 plantedShoulder = ShoulderRest + Vector2.down * FistBottomAtRest;
+                return Rotate(plantedShoulder - spineShift, -spineTilt) - ShoulderRest;
+            }
+
+            public void Level(Vector2 spine, float lean, out Vector2 shift,
+                out float shoulder, out float elbow, out float wrist)
+            {
+                Vector2 joint = spine + Rotate(ShoulderRest, lean);
+                float dx = Mathf.Clamp(reachX + forearm.magnitude - joint.x, -upper.magnitude, upper.magnitude);
+                float dy = -Mathf.Sqrt(Mathf.Max(0f, upper.sqrMagnitude - dx * dx));
+                float shoulderY = wristHeight + 0.001f - dy;
+                shift = Rotate(Vector2.up * (shoulderY - joint.y), -lean);
+
+                float upperAngle = Vector2.SignedAngle(upper, new Vector2(dx, dy));
+                shoulder = upperAngle - lean;
+                elbow = levelAngle - upperAngle;
+                wrist = -levelAngle;
+            }
+
+            public void Plant(float spineDip, out float shoulder, out float elbow, out float wrist)
+            {
+                const float clearance = 0.001f; // giữ mép nắm đấm trên sàn cả giữa các key
+                SolveWrist(upper + forearm + Vector2.up * (spineDip + clearance), out shoulder, out elbow, out float forearmAngle);
+                wrist = -forearmAngle;
+            }
+
+            public void AimWrist(Vector2 spine, float lean, Vector2 target, out float shoulder, out float elbow, out float wrist)
+            {
+                Vector2 localTarget = Rotate(target - spine, -lean) - ShoulderRest;
+                SolveWrist(localTarget, out shoulder, out elbow, out float forearmAngle);
+                wrist = -lean - forearmAngle;
+            }
+
+            void SolveWrist(Vector2 target, out float shoulder, out float elbow, out float forearmAngle)
+            {
+                Vector2 rest = upper + forearm;
+                Vector2 axis = target.normalized;
+                float minReach = Mathf.Max(0.0001f, Mathf.Abs(upper.magnitude - forearm.magnitude));
+                float distance = Mathf.Clamp(target.magnitude, minReach, upper.magnitude + forearm.magnitude);
+                if (target == Vector2.zero) axis = rest.normalized;
+                float along = (upper.sqrMagnitude - forearm.sqrMagnitude + distance * distance) / (2f * distance);
+                float height = Mathf.Sqrt(Mathf.Max(0f, upper.sqrMagnitude - along * along));
+                float bend = Mathf.Sign(rest.x * upper.y - rest.y * upper.x);
+                Vector2 upperPlanted = along * axis + bend * height * new Vector2(-axis.y, axis.x);
+                forearmAngle = Vector2.SignedAngle(forearm, distance * axis - upperPlanted);
+
+                shoulder = Vector2.SignedAngle(upper, upperPlanted);
+                elbow = forearmAngle - shoulder;
+            }
+        }
+
+        static Vector2 Rotate(Vector2 v, float angle) => Quaternion.Euler(0f, 0f, angle) * v;
 
         static bool linearKeys;
 
@@ -357,7 +662,11 @@ namespace Woodcutter.EditorTools
             spine = Vector2.Lerp(a.spine, b.spine, t), spineRot = Mathf.Lerp(a.spineRot, b.spineRot, t),
             head = Mathf.Lerp(a.head, b.head, t), shL = Mathf.Lerp(a.shL, b.shL, t), elL = Mathf.Lerp(a.elL, b.elL, t),
             shR = Mathf.Lerp(a.shR, b.shR, t), elR = Mathf.Lerp(a.elR, b.elR, t),
-            hipL = Mathf.Lerp(a.hipL, b.hipL, t), hipR = Mathf.Lerp(a.hipR, b.hipR, t)
+            wrL = Mathf.Lerp(a.wrL, b.wrL, t), wrR = Mathf.Lerp(a.wrR, b.wrR, t),
+            shoulderShiftL = Vector2.Lerp(a.shoulderShiftL, b.shoulderShiftL, t),
+            shoulderShiftR = Vector2.Lerp(a.shoulderShiftR, b.shoulderShiftR, t),
+            hipL = Mathf.Lerp(a.hipL, b.hipL, t), hipR = Mathf.Lerp(a.hipR, b.hipR, t),
+            brace = Mathf.Lerp(a.brace, b.brace, t),
         };
 
         struct Key { public float t; public Pose p; }
@@ -379,9 +688,9 @@ namespace Woodcutter.EditorTools
             Curve(clip, Spine, typeof(Transform), "m_LocalPosition.y", keys, p => p.spine.y);
             Rot(clip, Spine, keys, p => p.spineRot);
             Rot(clip, Head, keys, p => p.head);
-            Rot(clip, ShL, keys, p => p.shL);
+            Rot(clip, ShL, keys, p => p.shL - ShLRest); // xương tay lúc nghỉ đã nằm sẵn ở góc của art
             Rot(clip, ElL, keys, p => p.elL);
-            Rot(clip, ShR, keys, p => p.shR);
+            Rot(clip, ShR, keys, p => p.shR - ShRRest);
             Rot(clip, ElR, keys, p => p.elR);
             Rot(clip, HipL, keys, p => p.hipL);
             Rot(clip, HipR, keys, p => p.hipR);
@@ -397,7 +706,19 @@ namespace Woodcutter.EditorTools
         {
             Curve(clip, path, typeof(Transform), "localEulerAnglesRaw.x", keys, p => 0f);
             Curve(clip, path, typeof(Transform), "localEulerAnglesRaw.y", keys, p => 0f);
+            RotZ(clip, path, keys, get);
+        }
+
+        static void RotZ(AnimationClip clip, string path, Key[] keys, System.Func<Pose, float> get) =>
             Curve(clip, path, typeof(Transform), "localEulerAnglesRaw.z", keys, get);
+
+        static AnimationCurve GetSpineCurve(AnimationClip clip, string property) =>
+            AnimationUtility.GetEditorCurve(clip, EditorCurveBinding.FloatCurve(Spine, typeof(Transform), property));
+
+        static void Move(AnimationClip clip, string path, Key[] keys, System.Func<Pose, Vector2> get)
+        {
+            Curve(clip, path, typeof(Transform), "m_LocalPosition.x", keys, p => get(p).x);
+            Curve(clip, path, typeof(Transform), "m_LocalPosition.y", keys, p => get(p).y);
         }
 
         static void Curve(AnimationClip clip, string path, System.Type type, string prop, Key[] keys, System.Func<Pose, float> get)

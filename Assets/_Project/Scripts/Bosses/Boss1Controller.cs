@@ -146,7 +146,7 @@ namespace Woodcutter.Bosses
             playerHitThisAttack = false;
 
             yield return PlayState(StSweepWindup, stats.sweepWindup);
-            SetHitboxes(true);
+            SetHitboxes(true, frontHandOnly: true);
             yield return PlayState(StSweep, stats.sweepActive);
             SetHitboxes(false);
             yield return PlayState(StSweepRecover, stats.sweepRecover);
@@ -547,10 +547,15 @@ namespace Woodcutter.Bosses
             onDefeated?.Invoke();
         }
 
-        private void SetHitboxes(bool on)
+        private void SetHitboxes(bool on, bool frontHandOnly = false)
         {
             if (attackHitboxes == null) return;
-            foreach (var b in attackHitboxes) if (b != null) b.enabled = on;
+            // Boss1RigBuilder gán hitbox tay gần camera ở phần tử đầu tiên.
+            for (int i = 0; i < attackHitboxes.Length; i++)
+            {
+                var box = attackHitboxes[i];
+                if (box != null) box.enabled = on && (!frontHandOnly || i == 0);
+            }
         }
 
         private void SetHurtboxes(bool on)

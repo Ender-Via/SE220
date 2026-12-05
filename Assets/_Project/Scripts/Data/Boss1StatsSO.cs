@@ -31,12 +31,12 @@ namespace Woodcutter.Data
         public int sweepDamage = 1;
         public float sweepWindup = 0.75f;
         public float sweepActive = 0.2f;
-        public float sweepRecover = 0.95f;
+        public float sweepRecover = 2.2f;
 
         [Header("Gầm + mưa băng từ trần")]
         public int icefallDamage = 1;
         [Tooltip("Thời lượng clip gầm (giây)")]
-        public float roarDuration = 1.6f;
+        public float roarDuration = 2f;
         [Tooltip("Băng đầu tiên xuất hiện sau khi bắt đầu gầm bao lâu (giây)")]
         public float icefallStartDelay = 0.8f;
         [Tooltip("Số cột băng mỗi lần gầm")]

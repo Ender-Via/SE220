@@ -24,9 +24,9 @@ MonoBehaviour:
   sweepDamage: 1
   sweepWindup: 0.75
   sweepActive: 0.2
-  sweepRecover: 0.95
+  sweepRecover: 2.2
   icefallDamage: 1
-  roarDuration: 1.6
+  roarDuration: 2
   icefallStartDelay: 0.8
   icefallCount: 4
   icefallInterval: 0.45
