@@ -1,0 +1,777 @@
+fileFormatVersion: 2
+guid: 2f54a4edbd031fb42b5517cdb7946c17
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8620121751458133508
+    second: TS_IceCave_Terrain_0
+  - first:
+      213: 5649641984940592332
+    second: TS_IceCave_Terrain_1
+  - first:
+      213: 1783066936763801578
+    second: SPR_IceCave_Top_01
+  - first:
+      213: 307727587197461372
+    second: SPR_IceCave_Top_02
+  - first:
+      213: 2974047113524209972
+    second: SPR_IceCave_Top_03
+  - first:
+      213: 7396459876685802895
+    second: SPR_IceCave_Corner_TL
+  - first:
+      213: -187326200249660945
+    second: SPR_IceCave_Corner_TR
+  - first:
+      213: 9080455408984338811
+    second: SPR_IceCave_Fill_Rock
+  - first:
+      213: 3076703196723231786
+    second: SPR_IceCave_Fill_Ice
+  - first:
+      213: -8687183034842535916
+    second: SPR_IceCave_Edge_L
+  - first:
+      213: -996813811076160308
+    second: SPR_IceCave_Edge_R
+  - first:
+      213: -1498248588309700164
+    second: SPR_IceCave_Ceiling_01
+  - first:
+      213: 1454114129327196996
+    second: SPR_IceCave_Corner_BL
+  - first:
+      213: -7799451957295785839
+    second: SPR_IceCave_Corner_BR
+  - first:
+      213: 7023974453372918120
+    second: SPR_IceCave_Notch_A
+  - first:
+      213: 8195636318010582800
+    second: SPR_IceCave_Notch_B
+  - first:
+      213: -2095829732866441233
+    second: SPR_IceCave_Notch_C
+  - first:
+      213: 5210864151899715699
+    second: SPR_IceCave_Notch_D
+  - first:
+      213: 726842375593114675
+    second: SPR_IceCave_Slope45_UpRight
+  - first:
+      213: -354050332475732566
+    second: SPR_IceCave_Slope45_UpLeft
+  - first:
+      213: -947397846876159934
+    second: SPR_IceCave_Slope26_UpRight
+  - first:
+      213: 590916266996342451
+    second: SPR_IceCave_Slope26_UpLeft
+  - first:
+      213: -8449115155343829639
+    second: SPR_IceCave_Ceiling_02
+  - first:
+      213: 6622455336366808644
+    second: SPR_IceCave_Ceiling_03
+  - first:
+      213: -4646674322170448259
+    second: SPR_IceCave_Ledge_L
+  - first:
+      213: -1656679359704250486
+    second: SPR_IceCave_Ledge_M
+  - first:
+      213: 5075420099515388948
+    second: SPR_IceCave_Ledge_R
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPR_IceCave_Top_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aefdc809ee9beb810800000000000000
+      internalID: 1783066936763801578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Top_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c732e723c94454400800000000000000
+      internalID: 307727587197461372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Top_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439e2e2b710f54920800000000000000
+      internalID: 2974047113524209972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Corner_TL
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d6949d11185a660800000000000000
+      internalID: 7396459876685802895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Corner_TR
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9cef830db766df0800000000000000
+      internalID: -187326200249660945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Fill_Rock
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71394b8512440e70800000000000000
+      internalID: 9080455408984338811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Fill_Ice
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c3fff9145a2ba20800000000000000
+      internalID: 3076703196723231786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Edge_L
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41829657e0de07780800000000000000
+      internalID: -8687183034842535916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Edge_R
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc42a93ce1b9a22f0800000000000000
+      internalID: -996813811076160308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Ceiling_01
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1e194d8d6253be0800000000000000
+      internalID: -1498248588309700164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Corner_BL
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b8c6da81d0e2410800000000000000
+      internalID: 1454114129327196996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Corner_BR
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 198d8a2a4c7c2c390800000000000000
+      internalID: -7799451957295785839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Notch_A
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86916bcfc8b2a7160800000000000000
+      internalID: 7023974453372918120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Notch_B
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017af431fcfbcb170800000000000000
+      internalID: 8195636318010582800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Notch_C
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef3bce46fd1ae2e0800000000000000
+      internalID: -2095829732866441233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Notch_D
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378bcca7655b05840800000000000000
+      internalID: 5210864151899715699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Slope45_UpRight
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33cbde42a43461a00800000000000000
+      internalID: 726842375593114675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Slope45_UpLeft
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aadcc243919261bf0800000000000000
+      internalID: -354050332475732566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Slope26_UpRight
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 32
+        height: 16
+      alignment: 9
+      pivot: {x: 0.25, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2400af38daa2ad2f0800000000000000
+      internalID: -947397846876159934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Slope26_UpLeft
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 32
+        height: 16
+      alignment: 9
+      pivot: {x: 0.25, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be115ac63b533800800000000000000
+      internalID: 590916266996342451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Ceiling_02
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 29
+        width: 16
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5, y: 0.57894737}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9759c531886beba80800000000000000
+      internalID: -8449115155343829639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Ceiling_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 27
+        width: 16
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0.61904764}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e98098a00b7eb50800000000000000
+      internalID: 6622455336366808644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Ledge_L
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5
+        width: 32
+        height: 11
+      alignment: 9
+      pivot: {x: 0.25, y: 0.27272728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76f918b252b38fb0800000000000000
+      internalID: -4646674322170448259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Ledge_M
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 5
+        width: 64
+        height: 11
+      alignment: 9
+      pivot: {x: 0.125, y: 0.27272728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a874b1a56ea4209e0800000000000000
+      internalID: -1656679359704250486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_IceCave_Ledge_R
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 5
+        width: 32
+        height: 11
+      alignment: 9
+      pivot: {x: 0.25, y: 0.27272728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4141e7590b38f6640800000000000000
+      internalID: 5075420099515388948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SPR_IceCave_Ceiling_01: -1498248588309700164
+      SPR_IceCave_Ceiling_02: -8449115155343829639
+      SPR_IceCave_Ceiling_03: 6622455336366808644
+      SPR_IceCave_Corner_BL: 1454114129327196996
+      SPR_IceCave_Corner_BR: -7799451957295785839
+      SPR_IceCave_Corner_TL: 7396459876685802895
+      SPR_IceCave_Corner_TR: -187326200249660945
+      SPR_IceCave_Edge_L: -8687183034842535916
+      SPR_IceCave_Edge_R: -996813811076160308
+      SPR_IceCave_Fill_Ice: 3076703196723231786
+      SPR_IceCave_Fill_Rock: 9080455408984338811
+      SPR_IceCave_Ledge_L: -4646674322170448259
+      SPR_IceCave_Ledge_M: -1656679359704250486
+      SPR_IceCave_Ledge_R: 5075420099515388948
+      SPR_IceCave_Notch_A: 7023974453372918120
+      SPR_IceCave_Notch_B: 8195636318010582800
+      SPR_IceCave_Notch_C: -2095829732866441233
+      SPR_IceCave_Notch_D: 5210864151899715699
+      SPR_IceCave_Slope26_UpLeft: 590916266996342451
+      SPR_IceCave_Slope26_UpRight: -947397846876159934
+      SPR_IceCave_Slope45_UpLeft: -354050332475732566
+      SPR_IceCave_Slope45_UpRight: 726842375593114675
+      SPR_IceCave_Top_01: 1783066936763801578
+      SPR_IceCave_Top_02: 307727587197461372
+      SPR_IceCave_Top_03: 2974047113524209972
+      TS_IceCave_Terrain_0: -8620121751458133508
+      TS_IceCave_Terrain_1: 5649641984940592332
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
