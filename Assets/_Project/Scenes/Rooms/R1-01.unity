@@ -509,6 +509,25 @@ Transform:
   - {fileID: 1638996472}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &870010001 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2693494199137737644, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
+  m_PrefabInstance: {fileID: 1353712463}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &870010002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870010001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a2e7db43cd4404ca4f882d9615fe875, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.World.ShortcutDoor
+  shortcutId: shortcut_r2_07_r1_01
+  canUnlockShortcut: 0
 --- !u!1 &961947231
 GameObject:
   m_ObjectHideFlags: 0
@@ -27261,6 +27280,10 @@ PrefabInstance:
       value: 9.53
       objectReference: {fileID: 0}
     - target: {fileID: 5428509042245804231, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5428509042245804231, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: targetDoorId
       value: Right
       objectReference: {fileID: 0}
@@ -27350,11 +27373,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8865003564541959930, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.82
+      value: 1.63
       objectReference: {fileID: 0}
     - target: {fileID: 8865003564541959930, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.39
+      value: -2.02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -27362,7 +27385,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7601015250841734691, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 387257314}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2693494199137737644, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 870010002}
   m_SourcePrefab: {fileID: 100100000, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
 --- !u!4 &1353712464 stripped
 Transform:
