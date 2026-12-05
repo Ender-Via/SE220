@@ -24,6 +24,10 @@ namespace Woodcutter.Bosses
         [SerializeField] private Boss1StatsSO stats;
         [SerializeField] private Animator animator;
 
+        [Header("Xem thử chiêu")]
+        [Tooltip("Tự lặp Đập tay, Đấm ngang và Gầm theo thứ tự trong Sandbox.")]
+        [SerializeField] private bool cycleAttacksWithoutPlayer;
+
         [Header("Hitbox (gắn ở cổ tay)")]
         [SerializeField] private BoxCollider2D[] attackHitboxes;
         [SerializeField] private BoxCollider2D[] handHurtboxes;
@@ -55,6 +59,7 @@ namespace Woodcutter.Bosses
         private bool playerHitThisAttack;
         private bool busy;
         private bool nextIsSweep;
+        private int nextPreviewAttack;
         private bool phase2;
         private bool armored;
         private float flashUntil;
@@ -75,7 +80,7 @@ namespace Woodcutter.Bosses
         private void Awake()
         {
             if (animator == null) animator = GetComponent<Animator>();
-            player = FindAnyObjectByType<PlayerHealth>();
+            if (!cycleAttacksWithoutPlayer) player = FindAnyObjectByType<PlayerHealth>();
             CurrentHp = MaxHp;
             flashBaseColors = new Color[flashRenderers.Length];
             for (int i = 0; i < flashRenderers.Length; i++)
@@ -100,6 +105,18 @@ namespace Woodcutter.Bosses
         {
             UpdateFlash();
             if (busy || IsDead || stats == null || Time.time < readyAt) return;
+            if (cycleAttacksWithoutPlayer)
+            {
+                var attack = nextPreviewAttack switch
+                {
+                    0 => SlamRoutine(),
+                    1 => SweepRoutine(),
+                    _ => RoarRoutine(),
+                };
+                nextPreviewAttack = (nextPreviewAttack + 1) % 3;
+                StartCoroutine(attack);
+                return;
+            }
             if (player == null) player = FindAnyObjectByType<PlayerHealth>();
             if (player == null || player.IsDead) return;
             if (Mathf.Abs(player.transform.position.x - transform.position.x) > stats.engageRange) return;
@@ -162,7 +179,12 @@ namespace Woodcutter.Bosses
             for (int i = 0; i < stats.icefallCount; i++)
             {
                 if (IsDead) yield break;
-                if (player != null) StartCoroutine(IcefallRoutine(player.transform.position.x));
+                if (cycleAttacksWithoutPlayer)
+                {
+                    float previewX = transform.position.x - 2.5f * Mathf.Sign(transform.localScale.x);
+                    StartCoroutine(IcefallRoutine(previewX));
+                }
+                else if (player != null) StartCoroutine(IcefallRoutine(player.transform.position.x));
                 yield return new WaitForSeconds(stats.icefallInterval / Speed);
             }
             float rest = stats.roarDuration / Speed - delay - stats.icefallCount * stats.icefallInterval / Speed;
