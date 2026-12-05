@@ -568,7 +568,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6760414910789016023, guid: dfc07e7617f74e3489772e418d14405f, type: 3}
       propertyPath: m_Name
-      value: PF_IceBarrier_Ice
+      value: IceBarrier_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
