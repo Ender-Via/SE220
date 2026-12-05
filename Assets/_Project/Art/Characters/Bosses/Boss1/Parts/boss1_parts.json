@@ -1,0 +1,288 @@
+{
+ "width": 256,
+ "height": 256,
+ "layers": [
+  {
+   "key": "Backfoot",
+   "file": "SPR_Boss1_Backfoot.png",
+   "x0": 104,
+   "y0": 227,
+   "x1": 157,
+   "y1": 256
+  },
+  {
+   "key": "Backleg",
+   "file": "SPR_Boss1_Backleg.png",
+   "x0": 116,
+   "y0": 180,
+   "x1": 156,
+   "y1": 245
+  },
+  {
+   "key": "Backfist",
+   "file": "SPR_Boss1_Backfist.png",
+   "x0": 50,
+   "y0": 224,
+   "x1": 95,
+   "y1": 256
+  },
+  {
+   "key": "Backforearm",
+   "file": "SPR_Boss1_Backforearm.png",
+   "x0": 51,
+   "y0": 155,
+   "x1": 118,
+   "y1": 248
+  },
+  {
+   "key": "Backupperarm",
+   "file": "SPR_Boss1_Backupperarm.png",
+   "x0": 85,
+   "y0": 134,
+   "x1": 132,
+   "y1": 180
+  },
+  {
+   "key": "Backshoulder",
+   "file": "SPR_Boss1_Backshoulder.png",
+   "x0": 80,
+   "y0": 94,
+   "x1": 151,
+   "y1": 155
+  },
+  {
+   "key": "Frontfoot",
+   "file": "SPR_Boss1_Frontfoot.png",
+   "x0": 147,
+   "y0": 227,
+   "x1": 201,
+   "y1": 256
+  },
+  {
+   "key": "Pelvis",
+   "file": "SPR_Boss1_Pelvis.png",
+   "x0": 141,
+   "y0": 174,
+   "x1": 191,
+   "y1": 211
+  },
+  {
+   "key": "Frontleg",
+   "file": "SPR_Boss1_Frontleg.png",
+   "x0": 155,
+   "y0": 186,
+   "x1": 193,
+   "y1": 251
+  },
+  {
+   "key": "Backspikes",
+   "file": "SPR_Boss1_Backspikes.png",
+   "x0": 100,
+   "y0": 66,
+   "x1": 182,
+   "y1": 109
+  },
+  {
+   "key": "Torso",
+   "file": "SPR_Boss1_Torso.png",
+   "x0": 82,
+   "y0": 102,
+   "x1": 194,
+   "y1": 197
+  },
+  {
+   "key": "Gem",
+   "file": "SPR_Boss1_Gem.png",
+   "x0": 83,
+   "y0": 138,
+   "x1": 90,
+   "y1": 152
+  },
+  {
+   "key": "Head",
+   "file": "SPR_Boss1_Head.png",
+   "x0": 69,
+   "y0": 92,
+   "x1": 103,
+   "y1": 140
+  },
+  {
+   "key": "Frontupperarm",
+   "file": "SPR_Boss1_Frontupperarm.png",
+   "x0": 105,
+   "y0": 126,
+   "x1": 152,
+   "y1": 174
+  },
+  {
+   "key": "Frontfist",
+   "file": "SPR_Boss1_Frontfist.png",
+   "x0": 76,
+   "y0": 222,
+   "x1": 126,
+   "y1": 256
+  },
+  {
+   "key": "Frontforearm",
+   "file": "SPR_Boss1_Frontforearm.png",
+   "x0": 82,
+   "y0": 152,
+   "x1": 153,
+   "y1": 243
+  },
+  {
+   "key": "Frontshoulder",
+   "file": "SPR_Boss1_Frontshoulder.png",
+   "x0": 91,
+   "y0": 95,
+   "x1": 162,
+   "y1": 156
+  }
+ ],
+ "order": [
+  "Backfoot",
+  "Backleg",
+  "Backfist",
+  "Backforearm",
+  "Backupperarm",
+  "Backshoulder",
+  "Frontfoot",
+  "Pelvis",
+  "Frontleg",
+  "Backspikes",
+  "Torso",
+  "Gem",
+  "Head",
+  "Frontupperarm",
+  "Frontfist",
+  "Frontforearm",
+  "Frontshoulder"
+ ],
+ "joints": {
+  "Neck": [
+   96.09022556390977,
+   127.29323308270676,
+   133
+  ],
+  "Shoulder_F": [
+   128.13978494623655,
+   125.25398591027067,
+   2697
+  ],
+  "Elbow_F": [
+   127.52449567723343,
+   162.26801152737752,
+   347
+  ],
+  "Wrist_F": [
+   101.92324561403508,
+   231.51315789473685,
+   456
+  ],
+  "Shoulder_B": [
+   120.56951061065396,
+   125.81333910783889,
+   2309
+  ],
+  "Elbow_B": [
+   98.0670859538784,
+   167.54926624737945,
+   477
+  ],
+  "Wrist_B": [
+   69.81993006993007,
+   235.04195804195805,
+   572
+  ],
+  "Hip_F": [
+   173.58744394618833,
+   198.347533632287,
+   446
+  ],
+  "Ankle_F": [
+   180.15617128463475,
+   238.0125944584383,
+   397
+  ],
+  "Hip_B": [
+   145.68367346938774,
+   197.0408163265306,
+   98
+  ],
+  "Ankle_B": [
+   136.15668202764977,
+   234.63594470046084,
+   217
+  ]
+ },
+ "centroids": {
+  "Backfoot": [
+   131.85877466251299,
+   244.38006230529595
+  ],
+  "Backleg": [
+   135.52518891687657,
+   212.3243073047859
+  ],
+  "Backfist": [
+   72.89965986394557,
+   241.31207482993196
+  ],
+  "Backforearm": [
+   84.58916849015317,
+   202.66849015317285
+  ],
+  "Backupperarm": [
+   105.86695589298627,
+   156.38394793926247
+  ],
+  "Backshoulder": [
+   115.63527851458886,
+   122.07990716180372
+  ],
+  "Frontfoot": [
+   175.84309623430963,
+   244.44246861924685
+  ],
+  "Pelvis": [
+   166.16799363057325,
+   192.42595541401275
+  ],
+  "Frontleg": [
+   173.7100199071002,
+   218.39747843397478
+  ],
+  "Backspikes": [
+   136.5844901866922,
+   93.92340832934418
+  ],
+  "Torso": [
+   139.3698919061429,
+   144.91972053783286
+  ],
+  "Gem": [
+   85.96428571428571,
+   145.0
+  ],
+  "Head": [
+   85.05248091603053,
+   114.89217557251908
+  ],
+  "Frontupperarm": [
+   126.65238764044943,
+   149.01615168539325
+  ],
+  "Frontfist": [
+   101.91997063142438,
+   240.58516886930983
+  ],
+  "Frontforearm": [
+   119.3234677841802,
+   198.31927710843374
+  ],
+  "Frontshoulder": [
+   126.49719379333114,
+   123.10696599537802
+  ]
+ }
+}
