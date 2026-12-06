@@ -17,6 +17,8 @@ File duy nhất ghi nguồn, giấy phép và ghi công cho mọi asset không d
 | [Tinh linh sương](#31-tinh-linh-sương) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Quái khu 2–3 |
 | [Giáp băng](#32-giáp-băng) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Quái khu 2 |
 | [Dơi hang – khung vẽ thêm](#33-dơi-hang--khung-vẽ-thêm) | ChatGPT (AI) | Theo giấy phép `Bat.zip` | Theo `Bat.zip` | Quái khu 2 |
+| [Boss 1 – giáp giai đoạn 2](#34-boss-1--giáp-giai-đoạn-2) | AI (hình do nhóm cung cấp) | Nhóm sở hữu | Không cần | Boss 1 |
+| [Boss 1 – gai băng, sóng băng, thanh máu boss](#35-boss-1--gai-băng-sóng-băng-thanh-máu-boss) | Claude Code (AI, vẽ bằng script) | Nhóm sở hữu | Không cần | Boss 1, HUD |
 
 ## 2. Asset bên thứ ba
 
@@ -108,6 +110,16 @@ Không phải asset bên thứ ba: tạo theo prompt của LEAD, nhóm sở hữ
 
 - **Ngày tạo:** 2026-11-28. Vẽ dựa trên sprite dơi xám của `Bat.zip`, nên **giấy phép của `Bat.zip` vẫn áp dụng**.
 - **Trong game:** `Assets/_Project/Art/Characters/Enemies/CaveBat/ActionStrips/` gồm Wake, Telegraph, Dive_v2, Dead.
+
+### 3.4. Boss 1 – giáp giai đoạn 2
+
+- **Ngày đưa vào:** 2026-12-06. Hình gốc tạo bằng AI, do nhóm cung cấp (một ảnh gồm 4 mảnh giáp).
+- **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss1/Armor/` gồm `SPR_Boss1Armor_Torso`, `_Forearm`, `_Shoulder`, `_Head` (tách nền, thu nhỏ về pixel PPU 32). Gắn vào prefab bằng menu `Woodcutter/Bosses/Apply Boss1 Phase2 Armor Art`.
+
+### 3.5. Boss 1 – gai băng, sóng băng, thanh máu boss
+
+- **Ngày tạo:** 2026-12-06. Claude Code (Anthropic) vẽ bằng script Python (PIL), dựa trên bảng màu của sprite Boss 1. Nhóm sở hữu nội dung.
+- **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss1/SPR_Boss1_Icicle.png`, `SPR_Boss1_IceWave.png`; `Assets/_Project/Art/UI/HUD/SPR_UI_BossBar_Frame.png`, `_Fill.png`, `_Solid.png`.
 
 ## 4. Dòng credits đề xuất trong game
 
