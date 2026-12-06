@@ -1212,6 +1212,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2089178662}
   m_CullTransparentMesh: 1
+--- !u!1001 &1100200300
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2639235416582722056, guid: d5675dba8736e804d8ca80ea746f9054, type: 3}
+      propertyPath: m_Name
+      value: PF_HUD
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d5675dba8736e804d8ca80ea746f9054, type: 3}
+--- !u!224 &1100200301 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 119749752719723852, guid: d5675dba8736e804d8ca80ea746f9054, type: 3}
+  m_PrefabInstance: {fileID: 1100200300}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1226,3 +1248,4 @@ SceneRoots:
   - {fileID: 1007188795}
   - {fileID: 1488200156}
   - {fileID: 1494295365}
+  - {fileID: 1100200301}
