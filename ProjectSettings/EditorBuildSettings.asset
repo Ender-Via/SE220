@@ -38,8 +38,26 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Rooms/R1-06.unity
     guid: 2dadee778f10f8a4888a86689933adb8
-  - enabled: 0
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/_Project/Scenes/Rooms/R2-01.unity
+    guid: 63e9bc0a7cb8b344094d4f1fdcc18b99
+  - enabled: 1
+    path: Assets/_Project/Scenes/Rooms/R2-02.unity
+    guid: 8f944c549f5dd954abb62f03005de38e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Rooms/R2-03.unity
+    guid: b29021608ed17d249ad006d18331f6fd
+  - enabled: 1
+    path: Assets/_Project/Scenes/Rooms/R2-04.unity
+    guid: 601295910d05b1049804fa34100b8535
+  - enabled: 1
+    path: Assets/_Project/Scenes/Rooms/R2-05.unity
+    guid: 55e40125102c09f489c8ec7b74510ea4
+  - enabled: 1
+    path: Assets/_Project/Scenes/Rooms/R2-06.unity
+    guid: 57061358be9db594b92b5e061b832bb2
+  - enabled: 1
+    path: Assets/_Project/Scenes/Rooms/R2-07.unity
+    guid: 8a4b015287782f9478e17d18e63b4f2d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
