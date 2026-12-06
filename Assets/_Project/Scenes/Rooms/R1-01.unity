@@ -528,6 +528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.World.ShortcutDoor
   shortcutId: shortcut_r2_07_r1_01
   canUnlockShortcut: 0
+  requiredBossId: boss_1
 --- !u!1 &961947231
 GameObject:
   m_ObjectHideFlags: 0

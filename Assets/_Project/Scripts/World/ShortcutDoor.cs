@@ -12,6 +12,9 @@ namespace Woodcutter.World
         [SerializeField]
         private bool canUnlockShortcut;
 
+        [SerializeField]
+        private string requiredBossId = "boss_1";
+
         private RoomDoor door;
         private BoxCollider2D originalCollider;
         private GameObject triggerObject;
@@ -61,6 +64,11 @@ namespace Woodcutter.World
                       $"id={shortcutId}, đã mở={progress.IsShortcutOpened(shortcutId)}, " +
                       $"được mở tại đây={canUnlockShortcut}.", this);
 
+            // Kể cả save cũ đã đánh dấu lối tắt, cửa vẫn khóa đến khi Boss 1 bị hạ.
+            if (string.IsNullOrWhiteSpace(requiredBossId) ||
+                !progress.IsBossDefeated(requiredBossId))
+                return;
+
             // Lối tắt đã mở: chạm cửa để chuyển phòng.
             if (progress.IsShortcutOpened(shortcutId))
             {
@@ -94,6 +102,8 @@ namespace Woodcutter.World
 
             if (progress == null ||
                 progress.IsPaused ||
+                string.IsNullOrWhiteSpace(requiredBossId) ||
+                !progress.IsBossDefeated(requiredBossId) ||
                 manager == null ||
                 manager.IsTransitioning ||
                 player == null ||
