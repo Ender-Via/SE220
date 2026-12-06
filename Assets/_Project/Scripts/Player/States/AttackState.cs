@@ -87,6 +87,13 @@ namespace Woodcutter.Player.States
                         return;
                     }
 
+                    // Đang chờ nhịp 2 mà người chơi bấm đi hoặc nhảy -> thoát đòn luôn, không đứng chờ hết cửa sổ
+                    if (Mathf.Abs(context.CurrentInputVector.x) > 0.05f || context.HasBufferedJump())
+                    {
+                        FinishAttackSequence();
+                        return;
+                    }
+
                     // Chờ người chơi bấm bồi trong cửa sổ combo
                     comboWindowTimer -= dt;
                     if (comboWindowTimer <= 0f)
@@ -113,6 +120,16 @@ namespace Woodcutter.Player.States
         public override void HandleJumpPressed()
         {
             context.RegisterJumpBuffer();
+        }
+
+        /// <summary>
+        /// Lăn huỷ đòn: dưới đất bấm lăn lúc nào cũng lăn ngay (đang nạp đòn nặng, sau nhát chém, lúc chờ nhịp 2).
+        /// Đòn trên không không huỷ được: nhớ phím, chạm đất là lăn.
+        /// </summary>
+        public override void HandleDodgePressed()
+        {
+            if (isAirAttack) context.RegisterRollBuffer();
+            else context.RequestRoll();
         }
 
         public override void HandleAttackPressed()
