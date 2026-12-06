@@ -53,6 +53,12 @@ namespace Woodcutter.Player.States
 
         public override void LogicUpdate()
         {
+            // Phím lăn được nhớ lúc còn hồi lăn: hết hồi giữa đòn (dưới đất) là lăn ngay
+            if (!isAirCast && context.TryConsumeBufferedRoll())
+            {
+                return;
+            }
+
             castTimer -= Time.deltaTime;
             if (castTimer <= 0f)
             {

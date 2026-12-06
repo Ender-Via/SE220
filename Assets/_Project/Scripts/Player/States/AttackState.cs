@@ -62,6 +62,12 @@ namespace Woodcutter.Player.States
         {
             float dt = Time.deltaTime;
 
+            // 0. Bấm lăn lúc còn hồi lăn thì phím được nhớ: hết hồi giữa đòn (dưới đất) là lăn ngay, không để phím hết hạn
+            if (!isAirAttack && context.TryConsumeBufferedRoll())
+            {
+                return;
+            }
+
             // 1. Xử lý sạc đòn nặng
             if (isCharging)
             {
