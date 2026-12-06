@@ -92,9 +92,13 @@ namespace Woodcutter.Bosses
         private bool busy;
         private Attack lastAttack = Attack.None;
         private int repeatCount;
-        private GameObject lastHitSource;
-        private int lastHitFrame = -1;
-        private bool lastHitLanded;
+        // Nhát rìu đang chờ tính: gom mọi vùng nó trúng trong cùng frame, giữ vùng ưu tiên nhất, trừ máu một lần ở LateUpdate
+        private bool pendingHit;
+        private GameObject pendingHitSource;
+        private int pendingHitFrame = -1;
+        private Boss1HitZone.Kind pendingHitZone;
+        private DamageData pendingHitData;
+        private bool pendingHitLanded;
         private readonly float[] attackScores = new float[3];
         // Toàn bộ hitbox đòn (nắm đấm + cánh tay) và tay nào (0 = tay gần camera, dùng cho đấm ngang)
         private readonly List<BoxCollider2D> attackBoxes = new List<BoxCollider2D>();
@@ -744,13 +748,49 @@ namespace Woodcutter.Bosses
         {
             if (IsDead || damageData.Amount <= 0) return false;
 
-            // Một nhát rìu trúng nhiều vùng cùng lúc (hai tay, tay + thân) chỉ tính một lần
-            if (damageData.Source != null && damageData.Source == lastHitSource && Time.frameCount == lastHitFrame) return lastHitLanded;
-            lastHitSource = damageData.Source;
-            lastHitFrame = Time.frameCount;
-            lastHitLanded = ApplyZoneDamage(zone, damageData);
-            return lastHitLanded;
+            // Một nhát rìu trúng nhiều vùng cùng lúc (hai tay, tay + thân) chỉ tính một lần, theo vùng ưu tiên nhất
+            // (tay cắm đất x2 thắng thân), không phụ thuộc thứ tự collider trả về.
+            bool sameSwing = pendingHit && damageData.Source != null
+                && damageData.Source == pendingHitSource && Time.frameCount == pendingHitFrame;
+            if (sameSwing)
+            {
+                if (ZoneMultiplier(zone) > ZoneMultiplier(pendingHitZone))
+                {
+                    pendingHitZone = zone;
+                    pendingHitData = damageData;
+                }
+                return pendingHitLanded;
+            }
+
+            ResolvePendingHit(); // nhát trước (nguồn/frame khác) chưa tính thì tính luôn
+            pendingHit = true;
+            pendingHitSource = damageData.Source;
+            pendingHitFrame = Time.frameCount;
+            pendingHitZone = zone;
+            pendingHitData = damageData;
+            // Có giáp thì chỉ rìu lửa trúng (ApplyZoneDamage), vùng nào cũng vậy nên biết trước được kết quả
+            pendingHitLanded = !armored || damageData.DamageType == DamageType.Fire;
+
+            // Không có nguồn thì không gộp được với vùng khác: tính ngay
+            if (damageData.Source == null) ResolvePendingHit();
+            return pendingHitLanded;
         }
+
+        /// <summary>
+        /// Trừ máu cho nhát rìu đang chờ (một lần, theo vùng ưu tiên nhất). Tự gọi ở LateUpdate cùng frame trúng đòn;
+        /// test gọi thẳng để không phải chờ frame.
+        /// </summary>
+        public void ResolvePendingHit()
+        {
+            if (!pendingHit) return;
+            pendingHit = false;
+            pendingHitSource = null;
+            if (!IsDead) ApplyZoneDamage(pendingHitZone, pendingHitData);
+        }
+
+        /// <summary>Hệ số sát thương theo vùng (chưa tính lửa): tay cắm đất là điểm yếu.</summary>
+        private float ZoneMultiplier(Boss1HitZone.Kind zone) =>
+            zone == Boss1HitZone.Kind.Hand && handsStuck && stats != null ? stats.stuckHandDamageMultiplier : 1f;
 
         private bool ApplyZoneDamage(Boss1HitZone.Kind zone, DamageData damageData)
         {
@@ -771,8 +811,7 @@ namespace Woodcutter.Bosses
                 return true;
             }
 
-            float mult = fire ? stats.fireDamageMultiplier : 1f;
-            if (zone == Boss1HitZone.Kind.Hand && handsStuck) mult *= stats.stuckHandDamageMultiplier; // điểm yếu
+            float mult = (fire ? stats.fireDamageMultiplier : 1f) * ZoneMultiplier(zone); // tay cắm đất: điểm yếu
             int amount = Mathf.Max(1, Mathf.RoundToInt(damageData.Amount * mult));
             CurrentHp = Mathf.Max(0, CurrentHp - amount);
             Flash();
@@ -1016,6 +1055,8 @@ namespace Woodcutter.Bosses
         /// <summary>Rung dự phòng: dời Main Camera lệch ngẫu nhiên, giảm dần về 0, mỗi khung trả lại vị trí cũ trước.</summary>
         private void LateUpdate()
         {
+            ResolvePendingHit(); // sau khi mọi vùng của nhát rìu trong frame này đã báo trúng
+
             if (fallbackShakeCamera != null) fallbackShakeCamera.localPosition -= fallbackShakeOffset;
             fallbackShakeOffset = Vector3.zero;
             if (Time.time >= fallbackShakeEnd) return;
@@ -1048,6 +1089,7 @@ namespace Woodcutter.Bosses
 
         private void OnDisable()
         {
+            pendingHit = false; // tắt boss giữa frame: bỏ nhát đang chờ
             StopAllCoroutines();
             ClearIcefall();
             busy = false;
