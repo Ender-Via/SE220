@@ -46,6 +46,8 @@ namespace Woodcutter.Player
 
         // Quản lý tấn công trên không: Trong không trung chỉ được tấn công 1 lần duy nhất
         public bool CanAirAttack { get; set; } = true;
+        // Quản lý Dash trên không (SRS FR-ABL-02): 1 lần mỗi lần rời đất, nạp lại khi chạm đất
+        public bool CanAirDash { get; set; } = true;
 
         // Quản lý Jump Buffer (SRS FR-MOV-03: Bộ đệm lệnh nhảy 0.1s)
         public float JumpBufferTimer { get; private set; }
@@ -65,6 +67,7 @@ namespace Woodcutter.Player
         public RollState RollState { get; private set; }
         public DeathState DeathState { get; private set; }
         public FireAxeState FireAxeState { get; private set; }
+        public DashState DashState { get; private set; }
 
         // Buffer kiểm tra va chạm mặt đất (Không sinh rác bộ nhớ)
         private readonly Collider2D[] groundHitBuffer = new Collider2D[8];
@@ -104,6 +107,7 @@ namespace Woodcutter.Player
             RollState = new RollState(this, StateMachine);
             DeathState = new DeathState(this, StateMachine);
             FireAxeState = new FireAxeState(this, StateMachine);
+            DashState = new DashState(this, StateMachine);
         }
 
         private void Start()
@@ -127,6 +131,7 @@ namespace Woodcutter.Player
                 inputBroker.OnAttackReleased += ForwardAttackReleasedToCurrentState;
                 inputBroker.OnDodgePressed += ForwardRollPressedToCurrentState;
                 inputBroker.OnFireAxePressed += ForwardFireAxePressedToCurrentState;
+                inputBroker.OnDashPressed += ForwardDashPressedToCurrentState;
             }
 
             if (playerHealth != null)
@@ -149,6 +154,7 @@ namespace Woodcutter.Player
                 inputBroker.OnAttackReleased -= ForwardAttackReleasedToCurrentState;
                 inputBroker.OnDodgePressed -= ForwardRollPressedToCurrentState;
                 inputBroker.OnFireAxePressed -= ForwardFireAxePressedToCurrentState;
+                inputBroker.OnDashPressed -= ForwardDashPressedToCurrentState;
             }
 
             if (playerHealth != null)
@@ -179,6 +185,8 @@ namespace Woodcutter.Player
             if (CheckGrounded())
             {
                 CanAirAttack = true;
+                if (StateMachine.CurrentState != DashState)
+                    CanAirDash = true;
             }
 
             // Ủy thác toàn bộ logic cho State hiện tại
@@ -254,7 +262,7 @@ namespace Woodcutter.Player
         private void HandleMoveInputReceived(Vector2 input)
         {
             CurrentInputVector = input;
-            if (StateMachine != null && StateMachine.CurrentState == DeathState)
+            if (StateMachine != null && (StateMachine.CurrentState == DeathState || StateMachine.CurrentState == DashState))
                 return;
             OrientFacingDirection(input.x);
         }
@@ -360,7 +368,8 @@ namespace Woodcutter.Player
         {
             currentVisual = stateName;
 
-            if (afterimageTrail != null) afterimageTrail.SetEmitting(stateName == "Dodge");
+            if (afterimageTrail != null)
+                afterimageTrail.SetEmitting(stateName == "Dodge" || stateName == "Dash");
 
             if (Animator == null || Animator.runtimeAnimatorController == null)
             {
@@ -375,7 +384,7 @@ namespace Woodcutter.Player
             bool isAttack = IsAttackVisual(stateName);
 
             // Đang phát Hit: chạy/nhảy/rơi/đứng chờ Hit xong mới phát (ResumeVisualAfterHit); đòn đánh, né, chết thì phát ngay
-            bool overridesHit = isAttack || stateName == "HeavyCharge" || stateName == "Dodge" || stateName == "Die";
+            bool overridesHit = isAttack || stateName == "HeavyCharge" || stateName == "Dodge" || stateName == "Dash" || stateName == "Die";
             if (Time.time < hitVisualUntil && !overridesHit) return;
             if (overridesHit) hitVisualUntil = 0f;
 
@@ -611,6 +620,7 @@ namespace Woodcutter.Player
             }
 
             CanAirAttack = true;
+            CanAirDash = true;
 
             if (CheckGrounded())
                 StateMachine.ChangeState(IdleState);
@@ -662,5 +672,55 @@ namespace Woodcutter.Player
                 OnFireAxeUsed?.Invoke(abilitiesStats.fireAxeCooldown);
             }
         }
+
+        private void ForwardDashPressedToCurrentState()
+        {
+            if (StateMachine.CurrentState is CharacterBaseState baseState)
+                baseState.HandleDashPressed();
+        }
+
+        public void SetFacingDirection(bool faceRight)
+        {
+            if (IsFacingRight == faceRight) return;
+            IsFacingRight = faceRight;
+            Vector3 currentScale = transform.localScale;
+            currentScale.x *= -1f;
+            transform.localScale = currentScale;
+        }
+
+        public void SyncFacingWithInput()
+        {
+            if (StateMachine != null && StateMachine.CurrentState == DeathState) return;
+            OrientFacingDirection(CurrentInputVector.x);
+        }
+
+        // ================================================================
+        // QUẢN LÝ KỸ NĂNG: ĐÁ VÀNG - DASH (FR-ABL-02)
+        // ================================================================
+        public bool HasYellowStone()
+        {
+            return GameProgress.Instance != null && GameProgress.Instance.HasStone(StoneId.Yellow);
+        }
+
+        public bool CanUseGroundDash()
+        {
+            return abilitiesStats != null && HasYellowStone() && CanRoll();
+        }
+
+        public bool CanUseAirDash()
+        {
+            return abilitiesStats != null && HasYellowStone() && CanAirDash;
+        }
+
+#if UNITY_EDITOR
+        [ContextMenu("Test: Cấp Đá Vàng (Yellow Stone)")]
+        private void DebugGrantYellowStone()
+        {
+            if (GameProgress.Instance != null)
+                GameProgress.Instance.AddStone(StoneId.Yellow);
+            else
+                Debug.LogWarning("[CharacterContext] Scene hiện tại chưa có GameProgress.", this);
+        }
+#endif
     }
 }

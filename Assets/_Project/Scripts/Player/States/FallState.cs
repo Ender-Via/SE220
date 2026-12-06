@@ -98,6 +98,22 @@ namespace Woodcutter.Player.States
             }
         }
 
+        public override void HandleDodgePressed()
+        {
+            if (context.CanUseAirDash())
+            {
+                stateMachine.ChangeState(context.DashState);
+            }
+        }
+
+        public override void HandleDashPressed()
+        {
+            if (context.CanUseAirDash())
+            {
+                stateMachine.ChangeState(context.DashState);
+            }
+        }
+
         public override void Exit()
         {
             canCoyoteJump = false;
