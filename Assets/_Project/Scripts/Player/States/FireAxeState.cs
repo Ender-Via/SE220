@@ -77,6 +77,13 @@ namespace Woodcutter.Player.States
             context.RegisterJumpBuffer();
         }
 
+        /// <summary>Lăn huỷ đòn rìu lửa (dưới đất). Sát thương đã gây lúc vào state nên không mất đòn.</summary>
+        public override void HandleDodgePressed()
+        {
+            if (isAirCast) context.RegisterRollBuffer();
+            else context.RequestRoll();
+        }
+
         public override void Exit()
         {
             if (isAirCast && context.Rigidbody != null)

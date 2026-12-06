@@ -49,6 +49,7 @@ namespace Woodcutter.Player
 
         // Quản lý Jump Buffer (SRS FR-MOV-03: Bộ đệm lệnh nhảy 0.1s)
         public float JumpBufferTimer { get; private set; }
+        public float RollBufferTimer { get; private set; }
 
         // Khóa can thiệp vận tốc ngang tạm thời (dùng khi qua cửa có Arrival Velocity)
         private float horizontalControlOverrideTimer;
@@ -169,6 +170,12 @@ namespace Woodcutter.Player
                 JumpBufferTimer -= Time.deltaTime;
             }
 
+            // Đếm ngược Roll Buffer
+            if (RollBufferTimer > 0f)
+            {
+                RollBufferTimer -= Time.deltaTime;
+            }
+
             // Đếm ngược thời gian bỏ qua điều khiển ngang (sau khi chuyển phòng có Arrival Velocity)
             if (horizontalControlOverrideTimer > 0f)
             {
@@ -209,6 +216,45 @@ namespace Woodcutter.Player
         public void ConsumeJumpBuffer()
         {
             JumpBufferTimer = 0f;
+        }
+
+        // ================================================================
+        // QUẢN LÝ ROLL BUFFER
+        // ================================================================
+        public void RegisterRollBuffer()
+        {
+            RollBufferTimer = stats.rollBufferTime;
+        }
+
+        public bool HasBufferedRoll()
+        {
+            return RollBufferTimer > 0f;
+        }
+
+        /// <summary>
+        /// Lăn ngay nếu được (đứng trên đất, hết hồi), nếu chưa được thì nhớ phím.
+        /// Dùng cho mọi state nhận phím lăn.
+        /// </summary>
+        public void RequestRoll()
+        {
+            if (CheckGrounded() && CanRoll())
+            {
+                RollBufferTimer = 0f;
+                StateMachine.ChangeState(RollState);
+            }
+            else
+            {
+                RegisterRollBuffer();
+            }
+        }
+
+        /// <summary>Lăn nếu phím lăn đang được nhớ và đã lăn được. Trả về true nếu đã chuyển sang RollState.</summary>
+        public bool TryConsumeBufferedRoll()
+        {
+            if (!HasBufferedRoll() || !CanRoll() || !CheckGrounded()) return false;
+            RollBufferTimer = 0f;
+            StateMachine.ChangeState(RollState);
+            return true;
         }
 
         // ================================================================
@@ -327,6 +373,9 @@ namespace Woodcutter.Player
             return false;
         }
 
+        /// <summary>Quay mặt theo hướng ngang (bỏ qua nếu gần 0).</summary>
+        public void FaceTowards(float horizontalInput) => OrientFacingDirection(horizontalInput);
+
         private void OrientFacingDirection(float horizontalInput)
         {
             if ((horizontalInput > 0.05f && !IsFacingRight) || (horizontalInput < -0.05f && IsFacingRight))
@@ -444,6 +493,11 @@ namespace Woodcutter.Player
 
         public void HandleLandingTransition()
         {
+            if (TryConsumeBufferedRoll())
+            {
+                return;
+            }
+
             if (HasBufferedJump())
             {
                 ConsumeJumpBuffer();
