@@ -1191,8 +1191,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9093782170220277050, guid: ef3beb81120acc9439360d81d12e5078, type: 3}
-      propertyPath: cycleAttacksWithoutPlayer
+      propertyPath: logAttackScores
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9093782170220277050, guid: ef3beb81120acc9439360d81d12e5078, type: 3}
+      propertyPath: cycleAttacksWithoutPlayer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

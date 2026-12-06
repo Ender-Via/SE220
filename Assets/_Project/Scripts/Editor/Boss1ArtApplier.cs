@@ -141,6 +141,17 @@ namespace Woodcutter.EditorTools
                     box.size = Size(layers["Torso"]) * 0.85f;
                 }
 
+                // Vùng chạm thân gây sát thương: nhỏ hơn vùng chém thân một chút để chạm mép không bị trừ máu
+                var touch = t.Find("Spine/BodyTouchbox");
+                if (touch != null)
+                {
+                    var box = touch.GetComponent<BoxCollider2D>();
+                    touch.localScale = Vector3.one; touch.localRotation = Quaternion.identity;
+                    touch.position = ToWorld(Center(layers["Torso"]));
+                    box.offset = Vector2.zero;
+                    box.size = Size(layers["Torso"]) * 0.75f;
+                }
+
                 PlaceArmor(t, layers);
 
                 // Danh sách nháy trắng = mọi SpriteRenderer
