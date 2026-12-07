@@ -103,5 +103,11 @@ namespace Woodcutter.Player.States
             canCoyoteJump = false;
             context.Rigidbody.gravityScale = context.Stats.ascendingGravity;
         }
+
+        // Bấm lăn trên không: nhớ phím, chạm đất là lăn (HandleLandingTransition)
+        public override void HandleDodgePressed()
+        {
+            context.RegisterRollBuffer();
+        }
     }
 }
