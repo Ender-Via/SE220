@@ -90,6 +90,13 @@ namespace Woodcutter.Player.States
             else context.RequestRoll();
         }
 
+        public override void HandleDashPressed()
+        {
+            if (!context.HasYellowStone()) return;
+            if (isAirCast) context.RegisterRollBuffer();
+            else context.RequestDash();
+        }
+
         public override void Exit()
         {
             if (isAirCast && context.Rigidbody != null)

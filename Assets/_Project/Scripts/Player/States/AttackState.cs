@@ -138,6 +138,13 @@ namespace Woodcutter.Player.States
             else context.RequestRoll();
         }
 
+        public override void HandleDashPressed()
+        {
+            if (!context.HasYellowStone()) return;
+            if (isAirAttack) context.RegisterRollBuffer();
+            else context.RequestDash();
+        }
+
         public override void HandleAttackPressed()
         {
             // Cho phép buffer Combo 2 nếu đang chém nhịp 1

@@ -98,16 +98,20 @@ namespace Woodcutter.Player.States
             }
         }
 
+        public override void HandleDodgePressed()
+        {
+            context.RequestAirDodgeOrDash();
+        }
+
+        public override void HandleDashPressed()
+        {
+            context.RequestAirDash();
+        }
+
         public override void Exit()
         {
             canCoyoteJump = false;
             context.Rigidbody.gravityScale = context.Stats.ascendingGravity;
-        }
-
-        // Bấm lăn trên không: nhớ phím, chạm đất là lăn (HandleLandingTransition)
-        public override void HandleDodgePressed()
-        {
-            context.RegisterRollBuffer();
         }
     }
 }

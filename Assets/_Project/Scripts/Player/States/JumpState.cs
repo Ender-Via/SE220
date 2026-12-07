@@ -76,10 +76,14 @@ namespace Woodcutter.Player.States
             }
         }
 
-        // Bấm lăn trên không: nhớ phím, chạm đất là lăn (HandleLandingTransition)
         public override void HandleDodgePressed()
         {
-            context.RegisterRollBuffer();
+            context.RequestAirDodgeOrDash();
+        }
+
+        public override void HandleDashPressed()
+        {
+            context.RequestAirDash();
         }
     }
 }

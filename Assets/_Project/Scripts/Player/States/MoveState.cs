@@ -62,6 +62,11 @@ namespace Woodcutter.Player.States
             context.RequestRoll();
         }
 
+        public override void HandleDashPressed()
+        {
+            context.RequestDash();
+        }
+
         public override void HandleFireAxePressed()
         {
             if (context.CanUseFireAxe())
