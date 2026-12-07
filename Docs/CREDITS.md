@@ -17,8 +17,9 @@ File duy nhất ghi nguồn, giấy phép và ghi công cho mọi asset không d
 | [Tinh linh sương](#31-tinh-linh-sương) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Quái khu 2–3 |
 | [Giáp băng](#32-giáp-băng) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Quái khu 2 |
 | [Dơi hang – khung vẽ thêm](#33-dơi-hang--khung-vẽ-thêm) | ChatGPT (AI) | Theo giấy phép `Bat.zip` | Theo `Bat.zip` | Quái khu 2 |
-| [Boss 1 – giáp giai đoạn 2](#34-boss-1--giáp-giai-đoạn-2) | AI (hình do nhóm cung cấp) | Nhóm sở hữu | Không cần | Boss 1 |
-| [Boss 1 – gai băng, sóng băng, thanh máu boss](#35-boss-1--gai-băng-sóng-băng-thanh-máu-boss) | Claude Code (AI, vẽ bằng script) | Nhóm sở hữu | Không cần | Boss 1, HUD |
+| [Tileset hầm băng](#34-tileset-hầm-băng) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Tileset khu 2 |
+| [Boss 1 – giáp giai đoạn 2](#35-boss-1--giáp-giai-đoạn-2) | AI (hình do nhóm cung cấp) | Nhóm sở hữu | Không cần | Boss 1 |
+| [Boss 1 – gai băng, sóng băng, thanh máu boss](#36-boss-1--gai-băng-sóng-băng-thanh-máu-boss) | Claude Code (AI, vẽ bằng script) | Nhóm sở hữu | Không cần | Boss 1, HUD |
 
 ## 2. Asset bên thứ ba
 
@@ -92,7 +93,7 @@ Quy tắc chung: không sửa file gốc trong `Assets/ThirdParty/`. Mọi chỉ
 
 ## 3. Hình tạo bằng AI (ChatGPT, OpenAI)
 
-Không phải asset bên thứ ba: tạo theo prompt của LEAD, nhóm sở hữu nội dung theo điều khoản của OpenAI. Ghi lại để minh bạch.
+Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (mục 3.1–3.3: LEAD; mục 3.4: ARTE), nhóm sở hữu nội dung theo điều khoản của OpenAI. Ghi lại để minh bạch.
 
 ### 3.1. Tinh linh sương
 
@@ -111,12 +112,18 @@ Không phải asset bên thứ ba: tạo theo prompt của LEAD, nhóm sở hữ
 - **Ngày tạo:** 2026-11-28. Vẽ dựa trên sprite dơi xám của `Bat.zip`, nên **giấy phép của `Bat.zip` vẫn áp dụng**.
 - **Trong game:** `Assets/_Project/Art/Characters/Enemies/CaveBat/ActionStrips/` gồm Wake, Telegraph, Dive_v2, Dead.
 
-### 3.4. Boss 1 – giáp giai đoạn 2
+### 3.4. Tileset hầm băng
+
+- **Ngày tạo:** 2026-12-06. **Prompt:** 3 prompt pixel art (ô nền, vật trang trí, nền gần) do ARTE soạn; ARTE bổ sung bản cuối vào đây.
+- **Bản gốc:** 3 ảnh PNG/WebP do ChatGPT xuất (ô nền 1536×1024, vật trang trí 1536×1024, nền 1672×941), **giữ ngoài repo** (máy ARTE) để không làm nặng LFS.
+- **Xử lý:** tách nền magenta, thu về lưới pixel chuẩn (ô 16×16, vật trang trí cùng mật độ, nền 320×180 phóng ×2 lên 640×360), giữ màu gốc (chưa ép bảng màu khu 1). Mép trái/phải và 4 góc ngoài của khối được tạo bằng cách xoay mép tuyết phía trên.
+- **Trong game:** `Assets/_Project/Art/Environment/IceCave/` gồm `TS_IceCave_Terrain.png` (25 sprite), `Props/` (18 vật trang trí, có đống củi tắt/cháy đen không có ngọn lửa), `Backgrounds/BG_IceCave_Near.png`, palette `PAL_IceCave`.
+### 3.5. Boss 1 – giáp giai đoạn 2
 
 - **Ngày đưa vào:** 2026-12-06. Hình gốc tạo bằng AI, do nhóm cung cấp (một ảnh gồm 4 mảnh giáp).
 - **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss1/Armor/` gồm `SPR_Boss1Armor_Torso`, `_Forearm`, `_Shoulder`, `_Head` (tách nền, thu nhỏ về pixel PPU 32). Gắn vào prefab bằng menu `Woodcutter/Bosses/Apply Boss1 Phase2 Armor Art`.
 
-### 3.5. Boss 1 – gai băng, sóng băng, thanh máu boss
+### 3.6. Boss 1 – gai băng, sóng băng, thanh máu boss
 
 - **Ngày tạo:** 2026-12-06. Claude Code (Anthropic) vẽ bằng script Python (PIL), dựa trên bảng màu của sprite Boss 1. Nhóm sở hữu nội dung.
 - **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss1/SPR_Boss1_Icicle.png`, `SPR_Boss1_IceWave.png`; `Assets/_Project/Art/UI/HUD/SPR_UI_BossBar_Frame.png`, `_Fill.png`, `_Solid.png`.

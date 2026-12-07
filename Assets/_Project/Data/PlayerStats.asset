@@ -26,3 +26,4 @@ MonoBehaviour:
   rollDuration: 0.35
   rollIframeDuration: 0.25
   rollCooldown: 0.5
+  rollBufferTime: 0.1
