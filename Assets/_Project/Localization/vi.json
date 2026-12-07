@@ -22,6 +22,8 @@
 
     { "key": "ability.fire_axe", "value": "RÌU LỬA" },
     { "key": "ability.dash", "value": "LƯỚT" },
-    { "key": "ability.plant_seed", "value": "TRỒNG CÂY" }
+    { "key": "ability.plant_seed", "value": "TRỒNG CÂY" },
+
+    { "key": "boss.boss1.name", "value": "Người gác vách băng" }
   ]
 }

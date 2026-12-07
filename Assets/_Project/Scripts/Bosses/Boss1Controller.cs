@@ -1,10 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Rendering;
 using Woodcutter.Core;
 using Woodcutter.Data;
 using Woodcutter.Player;
+using Woodcutter.UI;
 
 namespace Woodcutter.Bosses
 {
@@ -12,9 +15,11 @@ namespace Woodcutter.Bosses
     /// Boss 1 – Người gác vách băng (SRS 6.2), bản khối.
     /// Tư thế do Animator (AC_Boss1_IceWarden) phát; script chỉ chọn chiêu, bật/tắt hitbox theo thời gian
     /// và tạo mưa băng. Boss mặc định quay mặt sang trái (scale X dương), quay phải bằng scale X âm.
-    /// Chỉ nhận sát thương qua HandHurtbox khi tay kẹt trên sàn sau cú đập.
+    /// Chém được thân, chân và cánh tay bất cứ lúc nào (qua Boss1HitZone); chém tay lúc kẹt sàn sau cú đập
+    /// ăn thêm sát thương (điểm yếu). Khi có giáp (giai đoạn 2) chỉ rìu lửa trừ được lần đỡ của giáp, đòn khác 0 sát thương.
+    /// Chọn chiêu bằng cách chấm điểm từng chiêu rồi bốc ngẫu nhiên theo trọng số (xem Boss1StatsSO).
     /// </summary>
-    public sealed class Boss1Controller : MonoBehaviour, IDamageable
+    public sealed class Boss1Controller : MonoBehaviour, IDamageable, IBossHealthSource
     {
         // Tên state trong Animator, trùng tên clip AN_Boss1_<tên>
         public const string StIdle = "Idle", StSlamWindup = "SlamWindup", StSlam = "Slam", StSlamStuck = "SlamStuck",
@@ -27,10 +32,20 @@ namespace Woodcutter.Bosses
         [Header("Xem thử chiêu")]
         [Tooltip("Tự lặp Đập tay, Đấm ngang và Gầm theo thứ tự trong Sandbox.")]
         [SerializeField] private bool cycleAttacksWithoutPlayer;
+        [Tooltip("In điểm từng chiêu ra Console mỗi lần chọn chiêu (để cân bằng)")]
+        [SerializeField] private bool logAttackScores;
+        [Tooltip("Vẽ hitbox lên màn (bật nút Gizmos ở Game view) và hiện máu boss/người chơi góc trên trái")]
+        [SerializeField] private bool showDebug;
 
         [Header("Hitbox (gắn ở cổ tay)")]
         [SerializeField] private BoxCollider2D[] attackHitboxes;
         [SerializeField] private BoxCollider2D[] handHurtboxes;
+        [Tooltip("Tự tạo thêm hitbox + vùng chém theo hình cẳng tay và bắp tay (lúc Play), để cả cánh tay gây sát thương và chém được, không chỉ nắm đấm")]
+        [SerializeField] private bool coverWholeArm = true;
+        [Tooltip("Hitbox cánh tay nhỏ hơn hình bao nhiêu (0–1)")]
+        [Range(0.5f, 1f)] [SerializeField] private float armBoxScale = 0.9f;
+        [Tooltip("Vùng thân gây sát thương khi người chơi chạm vào (luôn bật khi boss còn sống)")]
+        [SerializeField] private BoxCollider2D bodyTouchbox;
 
         [Header("Hình")]
         [Tooltip("Các mảnh nháy trắng khi bị chém")]
@@ -39,18 +54,35 @@ namespace Woodcutter.Bosses
         [SerializeField] private Transform[] armorPieces;
         [Tooltip("Viên đá vàng: khi chết rơi xuống sàn và giữ lại, không tan")]
         [SerializeField] private Transform goldStone;
-        [Tooltip("Vùng bị chém ở thân, chỉ bật khi đang có giáp")]
+        [Tooltip("Vùng bị chém ở thân. Chân và hông được tự tạo thêm lúc Play theo hình")]
         [SerializeField] private BoxCollider2D bodyHurtbox;
         [Tooltip("Hình dùng cho vầng lóe sáng khi khoác giáp")]
         [SerializeField] private Sprite flashSprite;
+
+        [Header("Rung màn hình")]
+        [Tooltip("Nguồn rung (Cinemachine Impulse). Để trống thì tự tạo lúc Play. Camera cần CinemachineImpulseListener mới rung")]
+        [SerializeField] private CinemachineImpulseSource impulseSource;
 
         [Header("Mưa băng")]
         [SerializeField] private SpriteRenderer iceShadowPrefab;
         [SerializeField] private SpriteRenderer fallingIcePrefab;
 
+        [Header("Sóng gai băng (giai đoạn 2, sau cú đấm ngang)")]
+        [Tooltip("Hình một cụm gai băng, pivot ở đáy, vẽ hướng sang phải")]
+        [SerializeField] private Sprite iceWaveSprite;
+
+        [Header("Thanh máu boss")]
+        [Tooltip("Tự hiện thanh máu ở đáy màn hình khi người chơi vào trận")]
+        [SerializeField] private bool showHealthBar = true;
+        [SerializeField] private BossHealthBarUI.Style healthBar = new BossHealthBarUI.Style();
+
         [Header("Sự kiện")]
         public UnityEvent onPhase2;
         public UnityEvent onDefeated;
+        [Tooltip("Đòn không phải rìu lửa chém vào giáp: 0 sát thương (gắn SFX/VFX \"keng\" ở đây)")]
+        public UnityEvent onArmorDeflect;
+
+        private enum Attack { None, Slam, Sweep, Roar }
 
         private readonly Collider2D[] contacts = new Collider2D[8];
         private Color[] flashBaseColors;
@@ -58,7 +90,24 @@ namespace Woodcutter.Bosses
         private int currentAttackDamage;
         private bool playerHitThisAttack;
         private bool busy;
-        private bool nextIsSweep;
+        private Attack lastAttack = Attack.None;
+        private int repeatCount;
+        // Nhát rìu đang chờ tính: gom mọi vùng nó trúng trong cùng frame, giữ vùng ưu tiên nhất, trừ máu một lần ở LateUpdate
+        private bool pendingHit;
+        private GameObject pendingHitSource;
+        private int pendingHitFrame = -1;
+        private Boss1HitZone.Kind pendingHitZone;
+        private DamageData pendingHitData;
+        private bool pendingHitLanded;
+        private readonly float[] attackScores = new float[3];
+        // Toàn bộ hitbox đòn (nắm đấm + cánh tay) và tay nào (0 = tay gần camera, dùng cho đấm ngang)
+        private readonly List<BoxCollider2D> attackBoxes = new List<BoxCollider2D>();
+        private readonly List<int> attackBoxArm = new List<int>();
+        private readonly List<BoxCollider2D> hurtBoxes = new List<BoxCollider2D>();      // cánh tay (Kind.Hand)
+        private readonly List<BoxCollider2D> bodyHurtBoxes = new List<BoxCollider2D>();  // thân + chân + hông (Kind.Body)
+        private readonly List<BoxCollider2D> touchBoxes = new List<BoxCollider2D>();     // chạm vào là mất máu
+        private bool handsStuck;
+        private SortingGroup sortingGroup;
         private int nextPreviewAttack;
         private bool phase2;
         private bool armored;
@@ -75,12 +124,19 @@ namespace Woodcutter.Bosses
         public bool IsDead => CurrentHp <= 0;
         public bool IsPhase2 => phase2;
 
+        // IBossHealthSource (thanh máu boss)
+        public string DisplayNameKey => "boss.boss1.name";
+        public float ArmorRatio => armored && stats != null && stats.armorHits > 0 ? Mathf.Clamp01(armorHitsLeft / (float)stats.armorHits) : 0f;
+        public bool IsEngaged { get; private set; }
+        public float PhaseMarker => phase2 || stats == null ? 0f : stats.phase2Threshold;
+
         private float Speed => phase2 && stats != null ? stats.phase2SpeedMultiplier : 1f;
 
         private void Awake()
         {
             if (animator == null) animator = GetComponent<Animator>();
-            if (!cycleAttacksWithoutPlayer) player = FindAnyObjectByType<PlayerHealth>();
+            // Cả chế độ xem thử cũng tìm người chơi, để đòn đánh trúng vẫn trừ máu
+            player = FindAnyObjectByType<PlayerHealth>();
             CurrentHp = MaxHp;
             flashBaseColors = new Color[flashRenderers.Length];
             for (int i = 0; i < flashRenderers.Length; i++)
@@ -89,9 +145,95 @@ namespace Woodcutter.Bosses
             for (int i = 0; i < armorRestScales.Length; i++)
                 if (armorPieces[i] != null) armorRestScales[i] = armorPieces[i].localScale;
             SetArmorVisible(false);
-            if (bodyHurtbox != null) bodyHurtbox.enabled = false;
+            sortingGroup = GetComponent<SortingGroup>();
+            EnsureImpulseSource();
+            CollectArmBoxes();
+            CollectBodyBoxes();
             SetHitboxes(false);
-            SetHurtboxes(false);
+            SetHurtAndTouch(true);
+            AddHitZones();
+        }
+
+        /// <summary>
+        /// Thân (BodyHurtbox/BodyTouchbox) nằm cao hơn tầm rìu khi đứng dưới đất, nên tạo thêm box theo hình
+        /// chân, bàn chân và hông (mảnh có chữ "leg", "foot", "pelvis", bỏ qua mảnh giáp) để chém được và chạm vào là mất máu.
+        /// </summary>
+        private void CollectBodyBoxes()
+        {
+            if (bodyHurtbox != null) bodyHurtBoxes.Add(bodyHurtbox);
+            if (bodyTouchbox != null) touchBoxes.Add(bodyTouchbox);
+            foreach (var sr in GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (sr.sprite == null) continue;
+                string n = sr.name.ToLowerInvariant();
+                if (n.Contains("armor")) continue;
+                if (!n.Contains("leg") && !n.Contains("foot") && !n.Contains("pelvis")) continue;
+                bodyHurtBoxes.Add(MakeArmBox(sr, "BodyPartHurtbox"));
+                var touch = MakeArmBox(sr, "BodyPartTouchbox");
+                touch.size *= 0.85f; // nhỏ hơn hình một chút: sượt mép không mất máu
+                touchBoxes.Add(touch);
+            }
+        }
+
+        /// <summary>
+        /// Gom hitbox ở cổ tay; nếu coverWholeArm thì tạo thêm box theo hình cẳng tay và bắp tay
+        /// (mảnh có chữ "arm" nằm ngay dưới xương khuỷu/vai), gắn vào chính mảnh đó nên chạy theo animation.
+        /// </summary>
+        private void CollectArmBoxes()
+        {
+            int arms = Mathf.Max(attackHitboxes != null ? attackHitboxes.Length : 0, handHurtboxes != null ? handHurtboxes.Length : 0);
+            for (int arm = 0; arm < arms; arm++)
+            {
+                var fistAttack = attackHitboxes != null && arm < attackHitboxes.Length ? attackHitboxes[arm] : null;
+                var fistHurt = handHurtboxes != null && arm < handHurtboxes.Length ? handHurtboxes[arm] : null;
+                if (fistAttack != null) { attackBoxes.Add(fistAttack); attackBoxArm.Add(arm); }
+                if (fistHurt != null) hurtBoxes.Add(fistHurt);
+                if (!coverWholeArm) continue;
+
+                var wrist = fistAttack != null ? fistAttack.transform.parent : fistHurt != null ? fistHurt.transform.parent : null;
+                var elbow = wrist != null ? wrist.parent : null;
+                var shoulder = elbow != null ? elbow.parent : null;
+                foreach (var bone in new[] { elbow, shoulder })
+                {
+                    if (bone == null) continue;
+                    foreach (Transform child in bone)
+                    {
+                        if (child.name.IndexOf("arm", System.StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        var sr = child.GetComponent<SpriteRenderer>();
+                        if (sr == null || sr.sprite == null) continue;
+                        attackBoxes.Add(MakeArmBox(sr, "ArmHitbox")); attackBoxArm.Add(arm);
+                        hurtBoxes.Add(MakeArmBox(sr, "ArmHurtbox"));
+                    }
+                }
+            }
+        }
+
+        private BoxCollider2D MakeArmBox(SpriteRenderer sr, string name)
+        {
+            var go = new GameObject(name);
+            go.layer = sr.gameObject.layer;
+            go.transform.SetParent(sr.transform, false);
+            var box = go.AddComponent<BoxCollider2D>();
+            box.isTrigger = true;
+            var b = sr.localBounds;
+            box.offset = b.center;
+            box.size = (Vector2)b.size * armBoxScale;
+            return box;
+        }
+
+        /// <summary>Gắn Boss1HitZone vào các vùng chém (prefab không cần sửa tay).</summary>
+        private void AddHitZones()
+        {
+            foreach (var box in hurtBoxes) AddHitZone(box, Boss1HitZone.Kind.Hand);
+            foreach (var box in bodyHurtBoxes) AddHitZone(box, Boss1HitZone.Kind.Body);
+        }
+
+        private void AddHitZone(BoxCollider2D box, Boss1HitZone.Kind kind)
+        {
+            if (box == null) return;
+            var zone = box.GetComponent<Boss1HitZone>();
+            if (zone == null) zone = box.gameObject.AddComponent<Boss1HitZone>();
+            zone.Init(this, kind);
         }
 
         /// <summary>Dọn băng đang rơi dở (khi chuyển giai đoạn hoặc chết dừng hết coroutine).</summary>
@@ -101,12 +243,18 @@ namespace Woodcutter.Bosses
             activeIcefall.Clear();
         }
 
+        private void Start()
+        {
+            if (showHealthBar) BossHealthBarUI.Create(this, healthBar);
+        }
+
         private void Update()
         {
             UpdateFlash();
             if (busy || IsDead || stats == null || Time.time < readyAt) return;
             if (cycleAttacksWithoutPlayer)
             {
+                IsEngaged = true;
                 var attack = nextPreviewAttack switch
                 {
                     0 => SlamRoutine(),
@@ -121,10 +269,59 @@ namespace Woodcutter.Bosses
             if (player == null || player.IsDead) return;
             if (Mathf.Abs(player.transform.position.x - transform.position.x) > stats.engageRange) return;
 
+            IsEngaged = true;
             FacePlayer();
-            if (Random.value < stats.roarChance) StartCoroutine(RoarRoutine());
-            else if (nextIsSweep) StartCoroutine(SweepRoutine());
-            else StartCoroutine(SlamRoutine());
+            switch (ChooseAttack())
+            {
+                case Attack.Sweep: StartCoroutine(SweepRoutine()); break;
+                case Attack.Roar: StartCoroutine(RoarRoutine()); break;
+                default: StartCoroutine(SlamRoutine()); break;
+            }
+        }
+
+        // ---------- Chọn chiêu (Utility AI + chọn ngẫu nhiên có trọng số) ----------
+
+        /// <summary>
+        /// Chấm điểm từng chiêu theo khoảng cách, giai đoạn và số lần vừa lặp, rồi bốc ngẫu nhiên:
+        /// xác suất mỗi chiêu = điểm / tổng điểm.
+        /// </summary>
+        private Attack ChooseAttack()
+        {
+            float dx = Mathf.Abs(player.transform.position.x - transform.position.x);
+            attackScores[0] = Score(Attack.Slam, stats.slamScore, dx);
+            attackScores[1] = Score(Attack.Sweep, stats.sweepScore, dx);
+            attackScores[2] = Score(Attack.Roar, stats.roarScore, dx);
+
+            float total = attackScores[0] + attackScores[1] + attackScores[2];
+            Attack picked = Attack.Slam;
+            if (total > 0f)
+            {
+                float r = Random.value * total;
+                if (r < attackScores[0]) picked = Attack.Slam;
+                else if (r < attackScores[0] + attackScores[1]) picked = Attack.Sweep;
+                else picked = Attack.Roar;
+            }
+
+            if (logAttackScores)
+                Debug.Log($"[Boss1] dx={dx:0.0} | Slam {attackScores[0]:0.0} · Sweep {attackScores[1]:0.0} · Roar {attackScores[2]:0.0} " +
+                          $"(tổng {total:0.0}) → {picked}", this);
+
+            repeatCount = picked == lastAttack ? repeatCount + 1 : 1;
+            lastAttack = picked;
+            return picked;
+        }
+
+        private float Score(Attack attack, Boss1AttackScore s, float dx)
+        {
+            if (s == null) return 0f;
+            float score = s.baseScore + (phase2 ? s.phase2Bonus : 0f);
+            if (dx < s.minRange || dx > s.maxRange) score *= s.outOfRangeFactor;
+            if (attack == lastAttack)
+            {
+                if (repeatCount >= stats.maxRepeat) return 0f;
+                score *= Mathf.Pow(stats.repeatPenalty, repeatCount);
+            }
+            return Mathf.Max(0f, score);
         }
 
         private void FacePlayer()
@@ -140,7 +337,6 @@ namespace Woodcutter.Bosses
         private IEnumerator SlamRoutine()
         {
             busy = true;
-            nextIsSweep = true;
             currentAttackDamage = stats.slamDamage;
             playerHitThisAttack = false;
 
@@ -148,26 +344,124 @@ namespace Woodcutter.Bosses
             SetHitboxes(true);
             yield return PlayState(StSlam, stats.slamImpact);
             SetHitboxes(false);
-            SetHurtboxes(true);
+            handsStuck = true;
+            Shake(stats.slamShakeForce, stats.slamShakeDuration); // tay nện xuống sàn
+
+            if (phase2 && stats.phase2DoubleSlam)
+            {
+                // Giai đoạn 2: nện 2 lần. Lần 1 kẹt sàn ngắn, lần 2 lấy đà lâu hơn, đánh mạnh hơn, vùng đánh to hơn
+                yield return PlayState(StSlamStuck, stats.phase2FirstSlamStuck);
+                handsStuck = false;
+                currentAttackDamage = stats.phase2SecondSlamDamage;
+                playerHitThisAttack = false;
+                float windupMul = Mathf.Max(1f, stats.phase2SecondWindupMultiplier);
+                // Clip lấy đà phát chậm lại cho khớp thời gian dài hơn; hòa trộn dài hơn vì bắt đầu từ tư thế tay kẹt
+                yield return PlayState(StSlamWindup, stats.slamWindup * windupMul, 1f / windupMul, 0.25f);
+                ScaleAttackBoxes(stats.phase2SecondSlamHitboxScale);
+                SetHitboxes(true);
+                yield return PlayState(StSlam, stats.slamImpact);
+                SetHitboxes(false);
+                ScaleAttackBoxes(1f);
+                handsStuck = true;
+                Shake(stats.slamShakeForce * stats.phase2SecondSlamShakeMultiplier, stats.slamShakeDuration * 1.5f);
+            }
+
             yield return PlayState(StSlamStuck, stats.slamStuck);
-            SetHurtboxes(false);
+            handsStuck = false;
             yield return PlayState(StSlamRecover, stats.slamRecover);
             EndAttack();
+        }
+
+        private Vector2[] attackBoxBaseSizes;
+
+        /// <summary>Phóng to/thu về các hitbox đòn (1 = cỡ gốc).</summary>
+        private void ScaleAttackBoxes(float scale)
+        {
+            if (attackBoxBaseSizes == null || attackBoxBaseSizes.Length != attackBoxes.Count)
+            {
+                attackBoxBaseSizes = new Vector2[attackBoxes.Count];
+                for (int i = 0; i < attackBoxes.Count; i++)
+                    if (attackBoxes[i] != null) attackBoxBaseSizes[i] = attackBoxes[i].size;
+            }
+            for (int i = 0; i < attackBoxes.Count; i++)
+                if (attackBoxes[i] != null) attackBoxes[i].size = attackBoxBaseSizes[i] * Mathf.Max(0.1f, scale);
         }
 
         private IEnumerator SweepRoutine()
         {
             busy = true;
-            nextIsSweep = false;
             currentAttackDamage = stats.sweepDamage;
             playerHitThisAttack = false;
 
             yield return PlayState(StSweepWindup, stats.sweepWindup);
             SetHitboxes(true, frontHandOnly: true);
+            // Giai đoạn 2: nắm đấm quét sát sàn làm gai băng trồi lên thành hàng chạy tới tường → phải nhảy qua
+            if (phase2 && stats.phase2IceWave && iceWaveSprite != null) StartCoroutine(IceWaveRoutine());
             yield return PlayState(StSweep, stats.sweepActive);
             SetHitboxes(false);
             yield return PlayState(StSweepRecover, stats.sweepRecover);
             EndAttack();
+        }
+
+        /// <summary>
+        /// Hàng gai băng: từng cụm trồi lên rồi thụt xuống nối nhau theo hướng boss nhìn, gặp tường thì dừng.
+        /// Cả hàng chỉ gây sát thương một lần. Hitbox thấp hơn hình để nhảy thấp vẫn qua.
+        /// </summary>
+        private IEnumerator IceWaveRoutine()
+        {
+            float dir = -Mathf.Sign(transform.localScale.x); // boss mặc định nhìn sang trái (scale X dương)
+            float floorY = transform.position.y;
+            float spacing = stats.iceWaveSpacing > 0f ? stats.iceWaveSpacing : iceWaveSprite.bounds.size.x * 0.85f;
+            float step = spacing / Mathf.Max(0.1f, stats.iceWaveSpeed);
+            float x = transform.position.x + dir * stats.iceWaveStartOffset;
+            var waveHit = new bool[1];
+            var wallFilter = new ContactFilter2D { useTriggers = false };
+            wallFilter.SetLayerMask(LayerMask.GetMask("Ground", "Default"));
+            var wallHits = new Collider2D[1];
+            Shake(stats.iceWaveShakeForce, 0.2f);
+
+            for (int i = 0; i < stats.iceWaveSegments; i++)
+            {
+                if (IsDead) yield break;
+                // Gặp tường (collider đặc ở giữa chiều cao gai) thì dừng hàng
+                if (Physics2D.OverlapPoint(new Vector2(x, floorY + 0.5f), wallFilter, wallHits) > 0) yield break;
+                StartCoroutine(IceWaveSegment(x, floorY, dir, waveHit));
+                x += dir * spacing;
+                yield return new WaitForSeconds(step / Speed);
+            }
+        }
+
+        private IEnumerator IceWaveSegment(float x, float floorY, float dir, bool[] waveHit)
+        {
+            var go = new GameObject("Boss1_IceWave");
+            go.transform.position = new Vector3(x, floorY, 0f);
+            activeIcefall.Add(go);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = iceWaveSprite;
+            sr.flipX = dir < 0f;
+            sr.sortingOrder = 30;
+            var box = go.AddComponent<BoxCollider2D>();
+            box.isTrigger = true;
+            float w = iceWaveSprite.bounds.size.x * 0.8f;
+            box.size = new Vector2(w, stats.iceWaveHitHeight);
+            box.offset = new Vector2(0f, stats.iceWaveHitHeight * 0.5f);
+            box.enabled = false;
+
+            float rise = Mathf.Max(0.01f, stats.iceWaveRise), hold = stats.iceWaveHold, sink = Mathf.Max(0.01f, stats.iceWaveSink);
+            float total = rise + hold + sink;
+            for (float t = 0f; t < total; t += Time.deltaTime)
+            {
+                if (IsDead) break;
+                float k = t < rise ? t / rise : t < rise + hold ? 1f : 1f - (t - rise - hold) / sink;
+                // Trồi lên hơi vọt quá rồi về, thụt xuống thì co lại
+                float h = t < rise ? Mathf.Lerp(0f, 1.15f, k) : t < rise + 0.06f ? Mathf.Lerp(1.15f, 1f, (t - rise) / 0.06f) : k;
+                go.transform.localScale = new Vector3(1f, Mathf.Max(0.001f, h), 1f);
+                box.enabled = h > 0.5f;
+                if (box.enabled && !waveHit[0] && TryHitPlayer(box, stats.iceWaveDamage)) waveHit[0] = true;
+                yield return null;
+            }
+            activeIcefall.Remove(go);
+            Destroy(go);
         }
 
         private IEnumerator RoarRoutine()
@@ -176,18 +470,23 @@ namespace Woodcutter.Bosses
             Play(StRoar);
             float delay = stats.icefallStartDelay / Speed;
             yield return new WaitForSeconds(delay);
-            for (int i = 0; i < stats.icefallCount; i++)
+            Shake(stats.roarShakeForce, stats.roarShakeDuration); // gầm làm rung trần, băng bắt đầu rơi
+            int count = phase2 ? stats.phase2IcefallCount : stats.icefallCount;
+            float interval = phase2 ? stats.phase2IcefallInterval : stats.icefallInterval;
+            for (int i = 0; i < count; i++)
             {
                 if (IsDead) yield break;
+                // Cột đầu rơi đúng chỗ người chơi, các cột sau lệch ngẫu nhiên quanh đó để phải chạy chứ không đứng yên né
+                float spread = i == 0 ? 0f : Random.Range(-stats.icefallSpread, stats.icefallSpread);
                 if (cycleAttacksWithoutPlayer)
                 {
                     float previewX = transform.position.x - 2.5f * Mathf.Sign(transform.localScale.x);
-                    StartCoroutine(IcefallRoutine(previewX));
+                    StartCoroutine(IcefallRoutine(previewX + spread));
                 }
-                else if (player != null) StartCoroutine(IcefallRoutine(player.transform.position.x));
-                yield return new WaitForSeconds(stats.icefallInterval / Speed);
+                else if (player != null) StartCoroutine(IcefallRoutine(player.transform.position.x + spread));
+                yield return new WaitForSeconds(interval / Speed);
             }
-            float rest = stats.roarDuration / Speed - delay - stats.icefallCount * stats.icefallInterval / Speed;
+            float rest = stats.roarDuration / Speed - delay - count * interval / Speed;
             if (rest > 0f) yield return new WaitForSeconds(rest);
             EndAttack();
         }
@@ -224,6 +523,7 @@ namespace Woodcutter.Bosses
                 yield return null;
             }
             if (!hit && iceBox != null) TryHitPlayer(iceBox, stats.icefallDamage);
+            Shake(stats.icefallShakeForce, stats.icefallShakeDuration); // băng đập xuống sàn
             activeIcefall.Remove(ice.gameObject);
             activeIcefall.Remove(shadow.gameObject);
             Destroy(ice.gameObject, 0.1f);
@@ -234,7 +534,7 @@ namespace Woodcutter.Bosses
         {
             busy = true;
             SetHitboxes(false);
-            SetHurtboxes(false);
+            handsStuck = false;
             Play(StArmorUp);
             // Khoác giáp luôn chạy tốc độ gốc (chưa áp nhanh hơn 20%), và chờ hết clip:
             // chỉnh độ dài clip AN_Boss1_ArmorUp là đủ, không phải sửa thêm Boss1Stats.
@@ -248,7 +548,6 @@ namespace Woodcutter.Bosses
             yield return new WaitForSeconds(Mathf.Max(0f, appearAt - flashAt));
             armored = true;
             armorHitsLeft = Mathf.Max(1, stats.armorHits);
-            if (bodyHurtbox != null) bodyHurtbox.enabled = true;
             StartCoroutine(ArmorAppearRoutine());
             yield return new WaitForSeconds(Mathf.Max(0f, total - appearAt));
             onPhase2?.Invoke();
@@ -316,7 +615,6 @@ namespace Woodcutter.Bosses
         private IEnumerator ArmorBreakRoutine()
         {
             armored = false;
-            if (bodyHurtbox != null) bodyHurtbox.enabled = false;
             flashUntil = Time.time + 0.2f;
             if (armorPieces == null) yield break;
 
@@ -327,6 +625,7 @@ namespace Woodcutter.Bosses
                 foreach (var r in piece.GetComponentsInChildren<SpriteRenderer>())
                 {
                     var copy = Instantiate(r, r.transform.position, r.transform.rotation);
+                    KeepBossSorting(copy);
                     copy.transform.localScale = r.transform.lossyScale;
                     foreach (Transform child in copy.transform) Destroy(child.gameObject);
                     shards.Add(copy);
@@ -355,9 +654,10 @@ namespace Woodcutter.Bosses
             foreach (var s in shards) Destroy(s.gameObject);
         }
 
-        private IEnumerator PlayState(string state, float duration)
+        private IEnumerator PlayState(string state, float duration, float animSpeedMul = 1f, float fadeOverride = -1f)
         {
-            Play(state);
+            Play(state, fadeOverride);
+            if (animator != null) animator.speed = Speed * animSpeedMul;
             float d = duration / Speed;
             for (float t = 0f; t < d; t += Time.deltaTime)
             {
@@ -370,11 +670,11 @@ namespace Woodcutter.Bosses
         /// Phát state. Các đoạn nối tiếp trong một chiêu (clip sau bắt đầu đúng tư thế clip trước kết thúc) chuyển thẳng;
         /// còn lại hòa trộn ngắn để không giật: về Idle, vào chiêu mới, hoặc bị ngắt giữa chừng để khoác giáp.
         /// </summary>
-        private void Play(string state)
+        private void Play(string state, float fadeOverride = -1f)
         {
             if (animator == null) return;
             animator.speed = Speed;
-            float fade = BlendTime(state);
+            float fade = fadeOverride >= 0f ? fadeOverride : BlendTime(state);
             if (fade > 0f) animator.CrossFadeInFixedTime(state, fade, 0, 0f);
             else animator.Play(state, 0, 0f);
         }
@@ -395,7 +695,7 @@ namespace Woodcutter.Bosses
         private void EndAttack()
         {
             SetHitboxes(false);
-            SetHurtboxes(false);
+            handsStuck = false;
             busy = false;
             readyAt = Time.time + stats.restBetweenAttacks / Speed;
             if (!IsDead) Play(StIdle);
@@ -405,10 +705,15 @@ namespace Woodcutter.Bosses
 
         private void FixedUpdate()
         {
-            if (playerHitThisAttack || attackHitboxes == null) return;
-            for (int i = 0; i < attackHitboxes.Length; i++)
+            // Chạm thân: PlayerHealth tự chặn bằng i-frame nên không cần đếm lần trúng
+            if (!IsDead && stats != null)
+                foreach (var t in touchBoxes)
+                    if (t != null && t.enabled && TryHitPlayer(t, stats.contactDamage)) break;
+
+            if (playerHitThisAttack) return;
+            for (int i = 0; i < attackBoxes.Count; i++)
             {
-                var box = attackHitboxes[i];
+                var box = attackBoxes[i];
                 if (box == null || !box.enabled) continue;
                 if (TryHitPlayer(box, currentAttackDamage)) { playerHitThisAttack = true; return; }
             }
@@ -426,27 +731,88 @@ namespace Woodcutter.Bosses
                 if (contacts[i].GetComponentInParent<PlayerHealth>() != player) continue;
                 Vector2 point = box.bounds.center;
                 Vector2 dir = ((Vector2)player.transform.position - point).normalized;
-                player.TakeDamage(new DamageData(damage, DamageType.Normal, point, dir, source: gameObject));
+                bool landed = player.TakeDamage(new DamageData(damage, DamageType.Normal, point, dir, source: gameObject));
+                if (showDebug && landed) Debug.Log($"[Boss1] {box.name} trúng người chơi: -{damage} → còn {player.CurrentHp}/{player.MaxHp}", this);
                 return true;
             }
             return false;
         }
 
-        public bool TakeDamage(DamageData damageData)
-        {
-            if (IsDead || damageData.Amount <= 0 || !HurtboxOpen()) return false;
+        /// <summary>
+        /// Chém trúng collider không phải vùng chém (touchbox, nắm đấm): không gây sát thương.
+        /// Sát thương thật đi qua Boss1HitZone → TakeZoneDamage.
+        /// </summary>
+        public bool TakeDamage(DamageData damageData) => false;
 
-            int amount = damageData.Amount;
+        public bool TakeZoneDamage(Boss1HitZone.Kind zone, DamageData damageData)
+        {
+            if (IsDead || damageData.Amount <= 0) return false;
+
+            // Một nhát rìu trúng nhiều vùng cùng lúc (hai tay, tay + thân) chỉ tính một lần, theo vùng ưu tiên nhất
+            // (tay cắm đất x2 thắng thân), không phụ thuộc thứ tự collider trả về.
+            bool sameSwing = pendingHit && damageData.Source != null
+                && damageData.Source == pendingHitSource && Time.frameCount == pendingHitFrame;
+            if (sameSwing)
+            {
+                if (ZoneMultiplier(zone) > ZoneMultiplier(pendingHitZone))
+                {
+                    pendingHitZone = zone;
+                    pendingHitData = damageData;
+                }
+                return pendingHitLanded;
+            }
+
+            ResolvePendingHit(); // nhát trước (nguồn/frame khác) chưa tính thì tính luôn
+            pendingHit = true;
+            pendingHitSource = damageData.Source;
+            pendingHitFrame = Time.frameCount;
+            pendingHitZone = zone;
+            pendingHitData = damageData;
+            // Có giáp thì chỉ rìu lửa trúng (ApplyZoneDamage), vùng nào cũng vậy nên biết trước được kết quả
+            pendingHitLanded = !armored || damageData.DamageType == DamageType.Fire;
+
+            // Không có nguồn thì không gộp được với vùng khác: tính ngay
+            if (damageData.Source == null) ResolvePendingHit();
+            return pendingHitLanded;
+        }
+
+        /// <summary>
+        /// Trừ máu cho nhát rìu đang chờ (một lần, theo vùng ưu tiên nhất). Tự gọi ở LateUpdate cùng frame trúng đòn;
+        /// test gọi thẳng để không phải chờ frame.
+        /// </summary>
+        public void ResolvePendingHit()
+        {
+            if (!pendingHit) return;
+            pendingHit = false;
+            pendingHitSource = null;
+            if (!IsDead) ApplyZoneDamage(pendingHitZone, pendingHitData);
+        }
+
+        /// <summary>Hệ số sát thương theo vùng (chưa tính lửa): tay cắm đất là điểm yếu.</summary>
+        private float ZoneMultiplier(Boss1HitZone.Kind zone) =>
+            zone == Boss1HitZone.Kind.Hand && handsStuck && stats != null ? stats.stuckHandDamageMultiplier : 1f;
+
+        private bool ApplyZoneDamage(Boss1HitZone.Kind zone, DamageData damageData)
+        {
+            bool fire = damageData.DamageType == DamageType.Fire;
             if (armored)
             {
-                // Quyết định nhóm: giáp có số lần đỡ chung, đánh vào đâu cũng trừ, không trừ máu.
-                // Rìu lửa trừ nhiều lần đỡ hơn. Hết lần đỡ thì vỡ hẳn, phần còn lại của giai đoạn 2 đánh bình thường.
-                armorHitsLeft -= damageData.DamageType == DamageType.Fire ? stats.fireArmorHits : 1;
+                // SRS 6.2: có giáp thì chỉ rìu lửa phá được, đòn khác 0 sát thương.
+                // Giáp có số lần đỡ chung, rìu lửa chém vào đâu cũng trừ. Hết lần đỡ thì vỡ hẳn,
+                // phần còn lại của giai đoạn 2 đánh như giai đoạn 1.
+                if (!fire)
+                {
+                    onArmorDeflect?.Invoke();
+                    return false;
+                }
+                armorHitsLeft -= Mathf.Max(1, stats.fireArmorHits);
                 Flash();
                 if (armorHitsLeft <= 0) StartCoroutine(ArmorBreakRoutine());
                 return true;
             }
 
+            float mult = (fire ? stats.fireDamageMultiplier : 1f) * ZoneMultiplier(zone); // tay cắm đất: điểm yếu
+            int amount = Mathf.Max(1, Mathf.RoundToInt(damageData.Amount * mult));
             CurrentHp = Mathf.Max(0, CurrentHp - amount);
             Flash();
 
@@ -459,14 +825,6 @@ namespace Woodcutter.Bosses
                 StartCoroutine(ArmorUpRoutine());
             }
             return true;
-        }
-
-        private bool HurtboxOpen()
-        {
-            if (armored) return true; // đang có giáp: đánh vào đâu cũng được
-            for (int i = 0; i < handHurtboxes.Length; i++)
-                if (handHurtboxes[i] != null && handHurtboxes[i].enabled) return true;
-            return false;
         }
 
         [ContextMenu("Test: Sang giai đoạn 2 (chỉ khi đang Play)")]
@@ -492,8 +850,9 @@ namespace Woodcutter.Bosses
         {
             StopAllCoroutines();
             ClearIcefall();
+            SetHurtAndTouch(false);
             SetHitboxes(false);
-            SetHurtboxes(false);
+            handsStuck = false;
             busy = true;
             if (animator != null) { animator.speed = 1f; animator.Play(StDeath, 0, 0f); }
             StartCoroutine(CrumbleRoutine());
@@ -521,6 +880,7 @@ namespace Woodcutter.Bosses
             for (int i = 0; i < n; i++)
             {
                 var t = pieces[i].transform;
+                KeepBossSorting(pieces[i]);
                 t.SetParent(null, true);
                 Vector2 away = (Vector2)(t.position - center);
                 float side = Mathf.Abs(away.x) > 0.05f ? Mathf.Sign(away.x) : (Random.value < 0.5f ? -1f : 1f);
@@ -535,6 +895,7 @@ namespace Woodcutter.Bosses
             if (goldStone != null)
             {
                 stone = goldStone;
+                foreach (var sr in stone.GetComponentsInChildren<SpriteRenderer>()) KeepBossSorting(sr);
                 stone.SetParent(null, true);
             }
 
@@ -571,19 +932,150 @@ namespace Woodcutter.Bosses
 
         private void SetHitboxes(bool on, bool frontHandOnly = false)
         {
-            if (attackHitboxes == null) return;
-            // Boss1RigBuilder gán hitbox tay gần camera ở phần tử đầu tiên.
-            for (int i = 0; i < attackHitboxes.Length; i++)
+            // Boss1RigBuilder gán hitbox tay gần camera ở phần tử đầu tiên (tay 0).
+            for (int i = 0; i < attackBoxes.Count; i++)
             {
-                var box = attackHitboxes[i];
-                if (box != null) box.enabled = on && (!frontHandOnly || i == 0);
+                var box = attackBoxes[i];
+                if (box != null) box.enabled = on && (!frontHandOnly || attackBoxArm[i] == 0);
             }
         }
 
-        private void SetHurtboxes(bool on)
+        private void SetHurtAndTouch(bool on)
         {
-            if (handHurtboxes == null) return;
-            foreach (var b in handHurtboxes) if (b != null) b.enabled = on;
+            foreach (var b in hurtBoxes) if (b != null) b.enabled = on;
+            foreach (var b in bodyHurtBoxes) if (b != null) b.enabled = on;
+            foreach (var b in touchBoxes) if (b != null) b.enabled = on;
+        }
+
+        // ---------- Debug ----------
+
+        private static readonly Color GizmoAttack = new Color(1f, 0.2f, 0.2f, 0.35f);
+        private static readonly Color GizmoTouch = new Color(1f, 0.6f, 0.1f, 0.25f);
+        private static readonly Color GizmoHurt = new Color(0.2f, 1f, 0.3f, 0.35f);
+        private static readonly Color GizmoWeak = new Color(1f, 1f, 0.1f, 0.5f);
+
+        /// <summary>Đỏ = đòn đang gây sát thương, cam = chạm vào mất máu, xanh lá = chém được, vàng = tay kẹt (ăn thêm sát thương).</summary>
+        private void OnDrawGizmos()
+        {
+            if (!showDebug) return;
+            if (Application.isPlaying)
+            {
+                foreach (var b in bodyHurtBoxes) DrawBox(b, GizmoHurt);
+                foreach (var b in touchBoxes) DrawBox(b, GizmoTouch);
+                foreach (var b in hurtBoxes) DrawBox(b, handsStuck ? GizmoWeak : GizmoHurt);
+                foreach (var b in attackBoxes) DrawBox(b, GizmoAttack);
+            }
+            else
+            {
+                DrawBox(bodyHurtbox, GizmoHurt);
+                DrawBox(bodyTouchbox, GizmoTouch);
+                if (handHurtboxes != null) foreach (var b in handHurtboxes) DrawBox(b, GizmoHurt);
+                if (attackHitboxes != null) foreach (var b in attackHitboxes) DrawBox(b, GizmoAttack);
+            }
+        }
+
+        private static void DrawBox(BoxCollider2D box, Color color)
+        {
+            if (box == null || !box.enabled || !box.gameObject.activeInHierarchy) return;
+            Gizmos.matrix = box.transform.localToWorldMatrix;
+            Gizmos.color = color;
+            Gizmos.DrawCube(box.offset, box.size);
+            Gizmos.color = new Color(color.r, color.g, color.b, 1f);
+            Gizmos.DrawWireCube(box.offset, box.size);
+            Gizmos.matrix = Matrix4x4.identity;
+        }
+
+        private void OnGUI()
+        {
+            if (!showDebug) return;
+            string p = player != null ? $"{player.CurrentHp}/{player.MaxHp}" : "không thấy";
+            string armor = armored ? $" | Giáp {armorHitsLeft}/{stats.armorHits} (chỉ rìu lửa)" : "";
+            GUI.Label(new Rect(10, 10, 600, 22), $"Boss {CurrentHp}/{MaxHp}{(phase2 ? " · GĐ2" : "")}{armor}");
+            GUI.Label(new Rect(10, 30, 600, 22), $"Người chơi {p} | Chiêu trước: {lastAttack}");
+        }
+
+        // ---------- Rung màn hình & thứ tự vẽ ----------
+
+        private void EnsureImpulseSource()
+        {
+            if (impulseSource == null) impulseSource = GetComponent<CinemachineImpulseSource>();
+            if (impulseSource != null) return;
+            impulseSource = gameObject.AddComponent<CinemachineImpulseSource>();
+            // AddComponent lúc chạy không gọi Reset(), nên đặt tay giống mặc định của Cinemachine
+            impulseSource.ImpulseDefinition = new CinemachineImpulseDefinition
+            {
+                ImpulseChannel = 1,
+                ImpulseShape = CinemachineImpulseDefinition.ImpulseShapes.Bump,
+                CustomImpulseShape = new AnimationCurve(),
+                ImpulseDuration = 0.2f,
+                ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Uniform,
+                DissipationDistance = 100f,
+                DissipationRate = 0.25f,
+                PropagationSpeed = 343f
+            };
+            impulseSource.DefaultVelocity = Vector3.down;
+        }
+
+        private void Shake(float force, float duration)
+        {
+            if (force <= 0f) return;
+            if (HasCinemachineCamera())
+            {
+                if (impulseSource == null) return;
+                impulseSource.ImpulseDefinition.ImpulseDuration = Mathf.Max(0.05f, duration);
+                impulseSource.GenerateImpulseWithForce(force);
+                return;
+            }
+            // Scene không có Cinemachine (vd. Sandbox chỉ có Main Camera thường): tự rung Main Camera
+            float amp = force * stats.fallbackShakeAmplitude;
+            if (Time.time >= fallbackShakeEnd || amp >= fallbackShakeAmp)
+            {
+                fallbackShakeAmp = amp;
+                fallbackShakeDuration = Mathf.Max(0.05f, duration);
+                fallbackShakeEnd = Time.time + fallbackShakeDuration;
+            }
+        }
+
+        private int cinemachineCheckedFrame = -1;
+        private bool cinemachineFound;
+        private float fallbackShakeAmp, fallbackShakeDuration, fallbackShakeEnd;
+        private Vector3 fallbackShakeOffset;
+        private Transform fallbackShakeCamera;
+
+        private bool HasCinemachineCamera()
+        {
+            if (cinemachineCheckedFrame < 0 || Time.frameCount - cinemachineCheckedFrame > 120)
+            {
+                cinemachineFound = FindAnyObjectByType<CinemachineBrain>() != null;
+                cinemachineCheckedFrame = Time.frameCount;
+            }
+            return cinemachineFound;
+        }
+
+        /// <summary>Rung dự phòng: dời Main Camera lệch ngẫu nhiên, giảm dần về 0, mỗi khung trả lại vị trí cũ trước.</summary>
+        private void LateUpdate()
+        {
+            ResolvePendingHit(); // sau khi mọi vùng của nhát rìu trong frame này đã báo trúng
+
+            if (fallbackShakeCamera != null) fallbackShakeCamera.localPosition -= fallbackShakeOffset;
+            fallbackShakeOffset = Vector3.zero;
+            if (Time.time >= fallbackShakeEnd) return;
+            if (fallbackShakeCamera == null) fallbackShakeCamera = Camera.main != null ? Camera.main.transform : null;
+            if (fallbackShakeCamera == null) return;
+            float k = (fallbackShakeEnd - Time.time) / fallbackShakeDuration; // 1 → 0
+            fallbackShakeOffset = (Vector3)(Random.insideUnitCircle * fallbackShakeAmp * k);
+            fallbackShakeCamera.localPosition += fallbackShakeOffset;
+        }
+
+        /// <summary>
+        /// Boss vẽ theo SortingGroup ở gốc (sau người chơi). Mảnh tách khỏi boss (tan rã, giáp vỡ, đá vàng)
+        /// thì ra khỏi nhóm, nên gán thẳng thứ tự của nhóm để không nhảy lên đè người chơi.
+        /// </summary>
+        private void KeepBossSorting(SpriteRenderer sr)
+        {
+            if (sr == null || sortingGroup == null) return;
+            sr.sortingLayerID = sortingGroup.sortingLayerID;
+            sr.sortingOrder = sortingGroup.sortingOrder;
         }
 
         private void Flash() => flashUntil = Time.time + (stats != null ? stats.hitFlashDuration : 0.18f);
@@ -597,11 +1089,12 @@ namespace Woodcutter.Bosses
 
         private void OnDisable()
         {
+            pendingHit = false; // tắt boss giữa frame: bỏ nhát đang chờ
             StopAllCoroutines();
             ClearIcefall();
             busy = false;
             SetHitboxes(false);
-            SetHurtboxes(false);
+            handsStuck = false;
         }
     }
 }

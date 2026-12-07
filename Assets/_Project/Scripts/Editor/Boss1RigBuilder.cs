@@ -148,6 +148,18 @@ namespace Woodcutter.EditorTools
                 if (bodyBox == null) bodyBox = bodyHurt.gameObject.AddComponent<BoxCollider2D>();
                 bodyBox.isTrigger = true;
                 so.FindProperty("bodyHurtbox").objectReferenceValue = bodyBox;
+
+                // Vùng chạm thân gây sát thương cho người chơi (luôn bật khi boss còn sống)
+                var touch = spine.Find("BodyTouchbox");
+                if (touch == null)
+                {
+                    touch = new GameObject("BodyTouchbox").transform;
+                    touch.SetParent(spine, false);
+                }
+                var touchBox = touch.GetComponent<BoxCollider2D>();
+                if (touchBox == null) touchBox = touch.gameObject.AddComponent<BoxCollider2D>();
+                touchBox.isTrigger = true;
+                so.FindProperty("bodyTouchbox").objectReferenceValue = touchBox;
                 var body = spine.Find("Body");
                 if (body != null) so.FindProperty("flashSprite").objectReferenceValue = body.GetComponent<SpriteRenderer>().sprite;
                 SetupArmorPieces(root.transform, so);
