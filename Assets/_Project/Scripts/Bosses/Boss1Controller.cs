@@ -8,6 +8,7 @@ using Woodcutter.Core;
 using Woodcutter.Data;
 using Woodcutter.Player;
 using Woodcutter.UI;
+using Woodcutter.World;
 
 namespace Woodcutter.Bosses
 {
@@ -77,6 +78,7 @@ namespace Woodcutter.Bosses
         [SerializeField] private BossHealthBarUI.Style healthBar = new BossHealthBarUI.Style();
 
         [Header("Sự kiện")]
+        [SerializeField] private string bossId = "boss_1";
         public UnityEvent onPhase2;
         public UnityEvent onDefeated;
         [Tooltip("Đòn không phải rìu lửa chém vào giáp: 0 sát thương (gắn SFX/VFX \"keng\" ở đây)")]
@@ -927,6 +929,9 @@ namespace Woodcutter.Bosses
             }
 
             foreach (var r in pieces) if (r != null) Destroy(r.gameObject);
+            GameProgress progress = GameProgress.Instance;
+            if (progress != null && !string.IsNullOrWhiteSpace(bossId))
+                progress.MarkBossDefeated(bossId);
             onDefeated?.Invoke();
         }
 
