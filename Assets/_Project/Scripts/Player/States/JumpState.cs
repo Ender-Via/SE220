@@ -78,18 +78,12 @@ namespace Woodcutter.Player.States
 
         public override void HandleDodgePressed()
         {
-            if (context.CanUseAirDash())
-            {
-                stateMachine.ChangeState(context.DashState);
-            }
+            context.TryStartDash();
         }
 
         public override void HandleDashPressed()
         {
-            if (context.CanUseAirDash())
-            {
-                stateMachine.ChangeState(context.DashState);
-            }
+            context.TryStartDash();
         }
     }
 }

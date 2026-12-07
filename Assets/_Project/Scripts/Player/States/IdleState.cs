@@ -56,25 +56,12 @@ namespace Woodcutter.Player.States
 
         public override void HandleDodgePressed()
         {
-            if (context.HasYellowStone())
-            {
-                if (context.CanUseGroundDash())
-                    stateMachine.ChangeState(context.DashState);
-                return;
-            }
-
-            if (context.CanRoll())
-            {
-                stateMachine.ChangeState(context.RollState);
-            }
+            context.TryStartDodgeOrDash();
         }
 
         public override void HandleDashPressed()
         {
-            if (context.CanUseGroundDash())
-            {
-                stateMachine.ChangeState(context.DashState);
-            }
+            context.TryStartDash();
         }
 
         public override void HandleFireAxePressed()

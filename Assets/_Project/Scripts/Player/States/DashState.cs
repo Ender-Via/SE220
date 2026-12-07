@@ -1,20 +1,25 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using Woodcutter.Core;
 
 namespace Woodcutter.Player.States
 {
     /// <summary>
-    /// Tr?ng thái Dash c?a ?á Vàng (SRS FR-ABL-02):
-    /// - L??t ngang ?úng quãng ???ng AbilitiesStatsSO.dashDistance trong dashDuration.
-    /// - Khóa tr?ng l?c trong lúc l??t, có I-frame và v?t bóng m?.
-    /// - Trên không ch? dùng 1 l?n m?i l?n r?i ??t, t? n?p l?i khi ch?m ??t.
+    /// Tr?ng thÃ¡i Dash c?a ?Ã¡ VÃ ng (SRS FR-ABL-02):
+    /// - L??t ngang ?Ãºng quÃ£ng ???ng AbilitiesStatsSO.dashDistance trong dashDuration.
+    /// - KhÃ³a tr?ng l?c trong lÃºc l??t, cÃ³ I-frame vÃ  v?t bÃ³ng m?.
+    /// - TrÃªn khÃ´ng ch? dÃ¹ng 1 l?n m?i l?n r?i ??t, t? n?p l?i khi ch?m ??t.
     /// </summary>
     public class DashState : CharacterBaseState
     {
         private float dashTimer;
         private float dashSpeed;
         private float dashDir;
-        private bool startedOnGround;
+        private bool isAirDash;
+
+        public void Prepare(bool airDash)
+        {
+            isAirDash = airDash;
+        }
 
         public DashState(CharacterContext context, StateMachine stateMachine) : base(context, stateMachine) { }
 
@@ -27,19 +32,18 @@ namespace Woodcutter.Player.States
 
             dashTimer = duration;
             dashSpeed = distance / duration;
-            startedOnGround = context.CheckGrounded();
 
-            // Tiêu th? l??t dash phù h?p v?i v? trí b?t ??u
-            if (startedOnGround)
-            {
-                context.MarkRollUsed();
-            }
-            else
+            // DÃ¹ng Ä‘Ãºng káº¿t quáº£ phÃ¢n loáº¡i lÃºc cáº¥p quyá»n, khÃ´ng gá»i láº¡i CheckGrounded()
+            if (isAirDash)
             {
                 context.CanAirDash = false;
             }
+            else
+            {
+                context.MarkRollUsed();
+            }
 
-            // H??ng dash: theo phím di chuy?n ngang n?u ?ang gi?, ng??c l?i theo h??ng nhân v?t ?ang nhìn
+            // H??ng dash: theo phÃ­m di chuy?n ngang n?u ?ang gi?, ng??c l?i theo h??ng nhÃ¢n v?t ?ang nhÃ¬n
             float inputX = context.CurrentInputVector.x;
             if (Mathf.Abs(inputX) > 0.05f)
             {
@@ -54,11 +58,11 @@ namespace Woodcutter.Player.States
             // B?t I-frame trong su?t th?i gian l??t
             context.EnableIFrames();
 
-            // Fallback sang animation "Dodge" cho ??n khi AC_WoodcutterV2 có state "Dash"
+            // Fallback sang animation "Dodge" cho ??n khi AC_WoodcutterV2 cÃ³ state "Dash"
             string visualState = context.HasAnimatorState("Dash") ? "Dash" : "Dodge";
             context.SetVisualState(visualState, new Color(1f, 0.9f, 0.35f));
 
-            // Khóa tr?ng l?c và áp v?n t?c ngang t?c thì
+            // KhÃ³a tr?ng l?c vÃ  Ã¡p v?n t?c ngang t?c thÃ¬
             context.Rigidbody.gravityScale = 0f;
             context.Rigidbody.linearVelocity = new Vector2(dashDir * dashSpeed, 0f);
         }
@@ -78,13 +82,13 @@ namespace Woodcutter.Player.States
         {
             base.PhysicsUpdate();
 
-            // Gi? ?n ??nh v?n t?c ngang và không r?i trong su?t th?i gian dash
+            // Gi? ?n ??nh v?n t?c ngang vÃ  khÃ´ng r?i trong su?t th?i gian dash
             context.Rigidbody.linearVelocity = new Vector2(dashDir * dashSpeed, 0f);
         }
 
         public override void HandleJumpPressed()
         {
-            // H? tr? Jump Buffer n?u ng??i ch?i b?m nh?y ngay tr??c khi k?t thúc dash trên ??t
+            // H? tr? Jump Buffer n?u ng??i ch?i b?m nh?y ngay tr??c khi k?t thÃºc dash trÃªn ??t
             context.RegisterJumpBuffer();
         }
 
@@ -101,10 +105,10 @@ namespace Woodcutter.Player.States
             }
             else
             {
-                // Ng?n l?i d?ng dash t? mép b? ra không trung r?i air-dash thêm l?n n?a
+                // Ng?n l?i d?ng dash t? mÃ©p b? ra khÃ´ng trung r?i air-dash thÃªm l?n n?a
                 context.CanAirDash = false;
 
-                // Gi? ?à di chuy?n t?i ?a b?ng maxRunSpeed n?u ?ang gi? h??ng ?? ?áp qua khe m??t mà
+                // Gi? ?Ã  di chuy?n t?i ?a b?ng maxRunSpeed n?u ?ang gi? h??ng ?? ?Ã¡p qua khe m??t mÃ 
                 float inputX = context.CurrentInputVector.x;
                 float exitVelX = Mathf.Abs(inputX) > 0.05f
                     ? Mathf.Sign(inputX) * context.Stats.maxRunSpeed
@@ -120,11 +124,11 @@ namespace Woodcutter.Player.States
         {
             base.Exit();
 
-            // Fail-safe: luôn t?t I-frame và khôi ph?c tr?ng l?c dù b? ng?t ??t ng?t (ch?t, chuy?n phòng...)
+            // Fail-safe: luÃ´n t?t I-frame vÃ  khÃ´i ph?c tr?ng l?c dÃ¹ b? ng?t ??t ng?t (ch?t, chuy?n phÃ²ng...)
             context.DisableIFrames();
             context.Rigidbody.gravityScale = context.Stats.fallingGravity;
 
-            // ??ng b? l?i h??ng nhìn n?u ng??i ch?i ?ã ??o phím h??ng trong lúc l??t
+            // ??ng b? l?i h??ng nhÃ¬n n?u ng??i ch?i ?Ã£ ??o phÃ­m h??ng trong lÃºc l??t
             context.SyncFacingWithInput();
         }
     }

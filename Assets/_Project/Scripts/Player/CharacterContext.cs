@@ -712,6 +712,50 @@ namespace Woodcutter.Player
             return abilitiesStats != null && HasYellowStone() && CanAirDash;
         }
 
+        /// <summary>
+        /// Cấp quyền và vào DashState bằng cùng một lần kiểm tra CheckGrounded().
+        /// Chặn lỗi bấm Nhảy + Dash trong cùng frame (trước bước physics) bỏ qua cooldown đất.
+        /// </summary>
+        public bool TryStartDash()
+        {
+            if (abilitiesStats == null || !HasYellowStone())
+                return false;
+
+            bool isGrounded = CheckGrounded();
+            if (isGrounded)
+            {
+                if (!CanRoll()) return false;
+                DashState.Prepare(airDash: false);
+            }
+            else
+            {
+                if (!CanAirDash) return false;
+                DashState.Prepare(airDash: true);
+            }
+
+            StateMachine.ChangeState(DashState);
+            return true;
+        }
+
+        /// <summary>
+        /// Điểm vào chung cho phím Né/Lăn (Idle, Move, hủy đòn, input buffer):
+        /// - Có Đá Vàng: ưu tiên Dash (theo đúng phân loại đất/trên không).
+        /// - Chưa có Đá Vàng: chỉ lăn né (RollState) khi đang chạm đất và hết cooldown.
+        /// </summary>
+        public bool TryStartDodgeOrDash()
+        {
+            if (HasYellowStone())
+                return TryStartDash();
+
+            if (CheckGrounded() && CanRoll())
+            {
+                StateMachine.ChangeState(RollState);
+                return true;
+            }
+
+            return false;
+        }
+
 #if UNITY_EDITOR
         [ContextMenu("Test: Cấp Đá Vàng (Yellow Stone)")]
         private void DebugGrantYellowStone()
