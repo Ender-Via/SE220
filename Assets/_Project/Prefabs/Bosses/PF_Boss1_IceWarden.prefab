@@ -955,6 +955,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55db008cf64f7504eb75a17493a431d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Bosses.Boss1Controller
+  bossId: boss_1
   stats: {fileID: 11400000, guid: 0955539fcc2e8ad41b2b4f4c52848cdf, type: 2}
   animator: {fileID: 2499656496092043764}
   cycleAttacksWithoutPlayer: 0
