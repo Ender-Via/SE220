@@ -62,6 +62,12 @@ namespace Woodcutter.Player.States
         {
             float dt = Time.deltaTime;
 
+            // 0. Bấm lăn lúc còn hồi lăn thì phím được nhớ: hết hồi giữa đòn (dưới đất) là lăn ngay, không để phím hết hạn
+            if (!isAirAttack && context.TryConsumeBufferedRoll())
+            {
+                return;
+            }
+
             // 1. Xử lý sạc đòn nặng
             if (isCharging)
             {
@@ -84,6 +90,13 @@ namespace Woodcutter.Player.States
                     if (nextComboBuffered)
                     {
                         FireComboStep2();
+                        return;
+                    }
+
+                    // Đang chờ nhịp 2 mà người chơi bấm đi hoặc nhảy -> thoát đòn luôn, không đứng chờ hết cửa sổ
+                    if (Mathf.Abs(context.CurrentInputVector.x) > 0.05f || context.HasBufferedJump())
+                    {
+                        FinishAttackSequence();
                         return;
                     }
 
@@ -113,6 +126,23 @@ namespace Woodcutter.Player.States
         public override void HandleJumpPressed()
         {
             context.RegisterJumpBuffer();
+        }
+
+        /// <summary>
+        /// Lăn huỷ đòn: dưới đất bấm lăn lúc nào cũng lăn ngay (đang nạp đòn nặng, sau nhát chém, lúc chờ nhịp 2).
+        /// Đòn trên không không huỷ được: nhớ phím, chạm đất là lăn.
+        /// </summary>
+        public override void HandleDodgePressed()
+        {
+            if (isAirAttack) context.RegisterRollBuffer();
+            else context.RequestRoll();
+        }
+
+        public override void HandleDashPressed()
+        {
+            if (!context.HasYellowStone()) return;
+            if (isAirAttack) context.RegisterRollBuffer();
+            else context.RequestDash();
         }
 
         public override void HandleAttackPressed()

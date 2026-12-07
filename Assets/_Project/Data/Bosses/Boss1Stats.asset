@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e3408113e1d9c14fa90ee0e7a8faa4d, type: 3}
+  m_Name: Boss1Stats
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Data.Boss1StatsSO
+  maxHealth: 40
+  engageRange: 9
+  restBetweenAttacks: 1.1
+  hitFlashDuration: 0.18
+  stuckHandDamageMultiplier: 2
+  contactDamage: 1
+  slamScore:
+    baseScore: 10
+    minRange: 0
+    maxRange: 4.5
+    outOfRangeFactor: 0.15
+    phase2Bonus: 0
+  sweepScore:
+    baseScore: 10
+    minRange: 2
+    maxRange: 7
+    outOfRangeFactor: 0.15
+    phase2Bonus: 0
+  roarScore:
+    baseScore: 5
+    minRange: 0
+    maxRange: 9
+    outOfRangeFactor: 0.15
+    phase2Bonus: 0
+  repeatPenalty: 0.35
+  maxRepeat: 2
+  slamDamage: 1
+  slamWindup: 0.6
+  slamImpact: 0.15
+  slamStuck: 0.8
+  slamRecover: 0.45
+  sweepDamage: 1
+  sweepWindup: 0.75
+  sweepActive: 0.2
+  sweepRecover: 2.2
+  slamShakeForce: 1.4
+  slamShakeDuration: 0.3
+  roarShakeForce: 0.8
+  roarShakeDuration: 0.6
+  icefallShakeForce: 0.5
+  icefallShakeDuration: 0.15
+  fallbackShakeAmplitude: 0.15
+  icefallDamage: 1
+  roarDuration: 2
+  icefallStartDelay: 0.8
+  icefallCount: 4
+  icefallInterval: 0.45
+  icefallWarning: 0.7
+  icefallFallTime: 0.3
+  ceilingHeight: 10
+  icefallSpread: 2.5
+  phase2Threshold: 0.5
+  phase2SpeedMultiplier: 1.2
+  phase2DoubleSlam: 1
+  phase2FirstSlamStuck: 0.35
+  phase2SecondWindupMultiplier: 1.6
+  phase2SecondSlamDamage: 2
+  phase2SecondSlamHitboxScale: 1.3
+  phase2SecondSlamShakeMultiplier: 1.8
+  phase2IceWave: 1
+  iceWaveSegments: 10
+  iceWaveSpacing: 0
+  iceWaveSpeed: 14
+  iceWaveStartOffset: 2
+  iceWaveRise: 0.08
+  iceWaveHold: 0.25
+  iceWaveSink: 0.15
+  iceWaveHitHeight: 0.8
+  iceWaveDamage: 1
+  iceWaveShakeForce: 0.6
+  phase2IcefallCount: 6
+  phase2IcefallInterval: 0.32
+  armorUpDuration: 1
+  armorFlashTime: 0.5
+  armorAppearDelay: 0.08
+  armorHits: 6
+  fireArmorHits: 2
+  fireDamageMultiplier: 2
+  crumbleDelay: 1.4
+  crumbleDuration: 1.3
+  crumbleSpread: 3
+  crumbleLift: 4
+  crumbleGravity: 14

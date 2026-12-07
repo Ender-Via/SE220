@@ -51,6 +51,7 @@ namespace Woodcutter.Player
 
         // Quản lý Jump Buffer (SRS FR-MOV-03: Bộ đệm lệnh nhảy 0.1s)
         public float JumpBufferTimer { get; private set; }
+        public float RollBufferTimer { get; private set; }
 
         // Khóa can thiệp vận tốc ngang tạm thời (dùng khi qua cửa có Arrival Velocity)
         private float horizontalControlOverrideTimer;
@@ -175,6 +176,12 @@ namespace Woodcutter.Player
                 JumpBufferTimer -= Time.deltaTime;
             }
 
+            // Đếm ngược Roll Buffer
+            if (RollBufferTimer > 0f)
+            {
+                RollBufferTimer -= Time.deltaTime;
+            }
+
             // Đếm ngược thời gian bỏ qua điều khiển ngang (sau khi chuyển phòng có Arrival Velocity)
             if (horizontalControlOverrideTimer > 0f)
             {
@@ -217,6 +224,101 @@ namespace Woodcutter.Player
         public void ConsumeJumpBuffer()
         {
             JumpBufferTimer = 0f;
+        }
+
+        // ================================================================
+        // QUẢN LÝ ROLL BUFFER
+        // ================================================================
+        public void RegisterRollBuffer()
+        {
+            RollBufferTimer = stats.rollBufferTime;
+        }
+
+        public bool HasBufferedRoll()
+        {
+            return RollBufferTimer > 0f;
+        }
+
+        /// <summary>
+        /// Lăn (hoặc Dash khi có Đá Vàng) ngay nếu đủ điều kiện; nếu chưa thì nhớ phím vào buffer.
+        /// Dùng cho các state dưới đất (Idle, Move, hủy đòn dưới đất trong AttackState).
+        /// </summary>
+        public void RequestRoll()
+        {
+            if (TryStartDodgeOrDash())
+            {
+                RollBufferTimer = 0f;
+            }
+            else
+            {
+                RegisterRollBuffer();
+            }
+        }
+
+        /// <summary>
+        /// Dùng riêng cho phím Dash (Shift) ở các state dưới đất / hủy đòn dưới đất:
+        /// chỉ kích hoạt và buffer khi đã có Đá Vàng (không tự biến thành lăn khi chưa có đá).
+        /// </summary>
+        public void RequestDash()
+        {
+            if (!HasYellowStone()) return;
+
+            if (TryStartDash())
+            {
+                RollBufferTimer = 0f;
+            }
+            else
+            {
+                RegisterRollBuffer();
+            }
+        }
+
+        /// <summary>
+        /// Dùng cho phím Dodge (K) trên không (JumpState, FallState):
+        /// - Có Đá Vàng: thử Dash (dùng chung CheckGrounded() để tránh bỏ qua cooldown đất), nếu chưa Dash được thì nhớ phím để Dash khi chạm đất.
+        /// - Chưa có Đá Vàng: nhớ phím để Lăn ngay khi chạm đất.
+        /// </summary>
+        public void RequestAirDodgeOrDash()
+        {
+            if (HasYellowStone())
+            {
+                if (TryStartDash())
+                    RollBufferTimer = 0f;
+                else
+                    RegisterRollBuffer();
+                return;
+            }
+
+            RegisterRollBuffer();
+        }
+
+        /// <summary>
+        /// Dùng riêng cho phím Dash (Shift) trên không (JumpState, FallState):
+        /// chỉ xử lý khi đã có Đá Vàng.
+        /// </summary>
+        public void RequestAirDash()
+        {
+            if (!HasYellowStone()) return;
+
+            if (TryStartDash())
+                RollBufferTimer = 0f;
+            else
+                RegisterRollBuffer();
+        }
+
+        /// <summary>
+        /// Xả buffer Lăn / Dash khi đang đứng trên đất và hết hồi chiêu.
+        /// Trả về true nếu đã chuyển sang RollState hoặc DashState.
+        /// </summary>
+        public bool TryConsumeBufferedRoll()
+        {
+            if (!HasBufferedRoll() || !CanRoll() || !CheckGrounded()) return false;
+            if (TryStartDodgeOrDash())
+            {
+                RollBufferTimer = 0f;
+                return true;
+            }
+            return false;
         }
 
         // ================================================================
@@ -334,6 +436,9 @@ namespace Woodcutter.Player
 
             return false;
         }
+
+        /// <summary>Quay mặt theo hướng ngang (bỏ qua nếu gần 0).</summary>
+        public void FaceTowards(float horizontalInput) => OrientFacingDirection(horizontalInput);
 
         private void OrientFacingDirection(float horizontalInput)
         {
@@ -453,6 +558,11 @@ namespace Woodcutter.Player
 
         public void HandleLandingTransition()
         {
+            if (TryConsumeBufferedRoll())
+            {
+                return;
+            }
+
             if (HasBufferedJump())
             {
                 ConsumeJumpBuffer();

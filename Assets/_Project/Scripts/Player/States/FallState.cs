@@ -100,12 +100,12 @@ namespace Woodcutter.Player.States
 
         public override void HandleDodgePressed()
         {
-            context.TryStartDash();
+            context.RequestAirDodgeOrDash();
         }
 
         public override void HandleDashPressed()
         {
-            context.TryStartDash();
+            context.RequestAirDash();
         }
 
         public override void Exit()

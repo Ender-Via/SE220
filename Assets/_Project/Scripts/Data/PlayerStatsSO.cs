@@ -51,6 +51,9 @@ namespace Woodcutter.Data
         [Tooltip("Thời gian hồi lăn né (SRS: 0.5 s)")]
         public float rollCooldown = 0.5f;
 
+        [Tooltip("Bấm lăn khi chưa lăn được (đang hồi, đang trên không, đang chém trên không) thì nhớ phím trong khoảng này (giây)")]
+        public float rollBufferTime = 0.1f;
+
         [Header("Health & Defense (SRS 5.1)")]
         [Tooltip("Máu khởi đầu (SRS: 5 vạch)")]
         public int initialHealth = 5;

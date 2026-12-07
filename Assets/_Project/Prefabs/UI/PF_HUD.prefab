@@ -388,6 +388,7 @@ GameObject:
   - component: {fileID: 119749752719723852}
   - component: {fileID: 2872885927751010086}
   - component: {fileID: 8740582904751250719}
+  - component: {fileID: 5180236623917420931}
   m_Layer: 5
   m_Name: PF_HUD
   m_TagString: Untagged
@@ -462,6 +463,45 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
+--- !u!114 &5180236623917420931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2639235416582722056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ac01ac20a7d4bad9552fd26ba0772e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.UI.PlayerHUD
+  playerHealth: {fileID: 0}
+  pips:
+  - {fileID: 8058075932781792558}
+  - {fileID: 2543388850578201218}
+  - {fileID: 4096951610466742139}
+  - {fileID: 6290636922019824159}
+  - {fileID: 694210854891927196}
+  - {fileID: 1436223701517734483}
+  - {fileID: 3884044635353475674}
+  - {fileID: 7774923489132342497}
+  pipFull: {fileID: 21300000, guid: d1bb2503472ab7f4981cce5149e18c67, type: 3}
+  pipEmpty: {fileID: 21300000, guid: b85eb92060a0e4646aa5b51972333940, type: 3}
+  stones:
+  - stoneId: red
+    icon: {fileID: 395842086134698527}
+    owned: {fileID: 21300000, guid: d2cea4eda2fd2624a9751f66f66a7d12, type: 3}
+    missing: {fileID: 21300000, guid: d0c7f3756222aba4c8e9e2add749c1c9, type: 3}
+  - stoneId: yellow
+    icon: {fileID: 5503711152773598765}
+    owned: {fileID: 21300000, guid: 22d1eb8dc2cab96469872f048c6cf10c, type: 3}
+    missing: {fileID: 21300000, guid: 615353ba635b25249b7b8ad5e45a9a91, type: 3}
+  - stoneId: green
+    icon: {fileID: 3082275321991213372}
+    owned: {fileID: 21300000, guid: a7228ae59ba3195448f36fcdb8e9e3b5, type: 3}
+    missing: {fileID: 21300000, guid: 78c5ae82fbb2ab74e885d73bb73b7f13, type: 3}
+  lostPipPunchScale: 1.4
+  lostPipPunchTime: 0.25
 --- !u!1 &3254094064490273583
 GameObject:
   m_ObjectHideFlags: 0

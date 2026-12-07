@@ -53,6 +53,12 @@ namespace Woodcutter.Player.States
 
         public override void LogicUpdate()
         {
+            // Phím lăn được nhớ lúc còn hồi lăn: hết hồi giữa đòn (dưới đất) là lăn ngay
+            if (!isAirCast && context.TryConsumeBufferedRoll())
+            {
+                return;
+            }
+
             castTimer -= Time.deltaTime;
             if (castTimer <= 0f)
             {
@@ -75,6 +81,13 @@ namespace Woodcutter.Player.States
         public override void HandleJumpPressed()
         {
             context.RegisterJumpBuffer();
+        }
+
+        /// <summary>Lăn huỷ đòn rìu lửa (dưới đất). Sát thương đã gây lúc vào state nên không mất đòn.</summary>
+        public override void HandleDodgePressed()
+        {
+            if (isAirCast) context.RegisterRollBuffer();
+            else context.RequestRoll();
         }
 
         public override void Exit()

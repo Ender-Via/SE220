@@ -26,6 +26,9 @@ namespace Woodcutter.Player.States
                 return;
             }
 
+            // Phím lăn bấm lúc đang hồi lăn -> lăn ngay khi hết hồi
+            if (context.TryConsumeBufferedRoll()) return;
+
             // Nếu có tín hiệu di chuyển ngang -> chuyển sang MoveState
             if (Mathf.Abs(context.CurrentInputVector.x) > 0.05f)
             {
@@ -56,12 +59,12 @@ namespace Woodcutter.Player.States
 
         public override void HandleDodgePressed()
         {
-            context.TryStartDodgeOrDash();
+            context.RequestRoll();
         }
 
         public override void HandleDashPressed()
         {
-            context.TryStartDash();
+            context.RequestDash();
         }
 
         public override void HandleFireAxePressed()
