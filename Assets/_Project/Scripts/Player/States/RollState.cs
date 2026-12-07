@@ -27,6 +27,8 @@ namespace Woodcutter.Player.States
 
             // TÍNH TOÁN TỐC ĐỘ: V = S / t
             float calculatedRollSpeed = context.Stats.rollDistance / context.Stats.rollDuration;
+            // Đang giữ hướng thì lăn theo hướng đó (vd. huỷ đòn chém để lăn lùi)
+            context.FaceTowards(context.CurrentInputVector.x);
             float faceDir = context.IsFacingRight ? 1f : -1f;
 
             // Áp dụng lực di chuyển (Sử dụng linearVelocity chuẩn Unity 6)
