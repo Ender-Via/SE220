@@ -370,7 +370,7 @@ MonoBehaviour:
   fader: {fileID: 271526024}
   playerBody: {fileID: 589231733}
   playerInput: {fileID: 589231732}
-  startRoomId: Sandbox_RoomA
+  startRoomId: R1-01
   startDoorId: 
 --- !u!4 &557845165
 Transform:
