@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 93982490}
   m_Layer: 0
-  m_Name: SafePoint_01
+  m_Name: SafePoint_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -476,6 +476,106 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &569460685
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1254195178778415920, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_Name
+      value: PF_PitHazard_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2158234727264489810, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: safePoint
+      value: 
+      objectReference: {fileID: 610499156}
+    - target: {fileID: 4841003800277023176, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_Size.x
+      value: 16.371315
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841003800277023176, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_Offset.x
+      value: -2.9955406
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -24.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -21.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960404783882087468, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
+--- !u!1 &610499155
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 610499156}
+  m_Layer: 0
+  m_Name: SafePoint_01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &610499156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610499155}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21.16, y: -3.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &624117074
 GameObject:
   m_ObjectHideFlags: 0
@@ -27274,11 +27374,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3011163606113114506, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -56.27
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 3011163606113114506, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.53
+      value: -3.3
       objectReference: {fileID: 0}
     - target: {fileID: 5428509042245804231, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_Enabled
@@ -27422,7 +27522,7 @@ Transform:
   m_GameObject: {fileID: 1638996471}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.5123882, y: 6.3091903, z: 0}
+  m_LocalPosition: {x: -21.4, y: 5.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27441,7 +27541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.World.ColorRestoreZone
   stone: 0
-  radius: 60
+  radius: 80
 --- !u!1001 &1967498050
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27452,7 +27552,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1254195178778415920, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
       propertyPath: m_Name
-      value: PF_PitHazard
+      value: PF_PitHazard_02
       objectReference: {fileID: 0}
     - target: {fileID: 2158234727264489810, guid: 58912adc205d4b345b0cde159252d0cf, type: 3}
       propertyPath: safePoint
@@ -27586,6 +27686,8 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1353712463}
+  - {fileID: 569460685}
   - {fileID: 1967498050}
+  - {fileID: 610499156}
   - {fileID: 93982490}
   - {fileID: 624117075}
