@@ -87,6 +87,11 @@
     },
 
     {
+      "key": "note.pickup.prompt",
+      "value": "E · Nhặt mẩu giấy"
+    },
+
+    {
       "key": "note.1.title",
       "value": "Lời nhắn trong tuyết"
     },
