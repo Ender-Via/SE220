@@ -59,5 +59,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Rooms/R2-07.unity
     guid: 8a4b015287782f9478e17d18e63b4f2d
+  - enabled: 1
+    path: Assets/_Project/Scenes/Rooms/R3-02.unity
+    guid: 154e3059d0484ff98c74e4c474cc6ab7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
