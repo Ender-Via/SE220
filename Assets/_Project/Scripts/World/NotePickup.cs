@@ -17,6 +17,7 @@ namespace Woodcutter.World
 
         [SerializeField] private NoteDataSO note;
         [SerializeField] private SpriteRenderer visual;
+        [SerializeField] private TextAsset defaultLanguageFile;
 
         private readonly HashSet<Collider2D> nearbyPlayerColliders = new();
         private PlayerInputBroker playerInput;
@@ -64,6 +65,9 @@ namespace Woodcutter.World
 
             playerInput = broker;
             playerInput.OnInteractPressed += PickUp;
+            if (!Localization.IsLoaded && defaultLanguageFile != null)
+                Localization.Load(defaultLanguageFile);
+
             Localization.OnLanguageChanged += UpdatePromptText;
             ShowPrompt();
         }
