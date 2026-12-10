@@ -94,6 +94,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.World.NotePickup
   note: {fileID: 0}
   visual: {fileID: 506740748188968364}
+  defaultLanguageFile: {fileID: 4900000, guid: c2953d64d926eea439cf31d8d02a68e1, type: 3}
 --- !u!1 &3327429074940576949
 GameObject:
   m_ObjectHideFlags: 0
