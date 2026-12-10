@@ -88,7 +88,7 @@ namespace Woodcutter.World
             GameProgress progress = GameProgress.Instance;
             string roomId = progress != null && progress.Data.HasCheckpoint ? progress.CheckpointRoomId : null;
             string spawnId = RoomManager.CheckpointSpawnId;
-            if (string.IsNullOrEmpty(roomId) && manager != null && manager.CurrentRoom != null)
+            if (manager != null && manager.CurrentRoom != null && !RoomManager.CanUseCheckpoint(roomId, manager.CurrentRoom.RoomId))
             {
                 roomId = manager.CurrentRoom.RoomId;
                 spawnId = null;
