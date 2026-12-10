@@ -134,6 +134,17 @@ namespace Woodcutter.World
         // API CÔNG KHAI
         // ================================================================
 
+        // Sandbox rooms have their own checkpoints, even when both runs share a save file.
+        public static bool CanUseCheckpoint(string checkpointId, string roomId)
+        {
+            if (string.IsNullOrEmpty(checkpointId) || !Application.CanStreamedLevelBeLoaded(checkpointId))
+                return false;
+
+            return string.IsNullOrEmpty(roomId) ||
+                checkpointId.StartsWith("Sandbox_", StringComparison.Ordinal) ==
+                roomId.StartsWith("Sandbox_", StringComparison.Ordinal);
+        }
+
         public bool IsPlayer(Collider2D other)
         {
             return playerBody != null && other != null && other.attachedRigidbody == playerBody;
