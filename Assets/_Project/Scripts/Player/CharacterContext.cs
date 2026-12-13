@@ -1,11 +1,11 @@
+using System;
+using System.Collections; 
+using Unity.Cinemachine;
 using UnityEngine;
+using Woodcutter.Abilities.GreenStone;
 using Woodcutter.Core;
 using Woodcutter.Data;
 using Woodcutter.Player.States;
-
-using System.Collections; 
-using Unity.Cinemachine;
-using System;
 using Woodcutter.World;
 
 namespace Woodcutter.Player
@@ -133,6 +133,7 @@ namespace Woodcutter.Player
                 inputBroker.OnDodgePressed += ForwardRollPressedToCurrentState;
                 inputBroker.OnFireAxePressed += ForwardFireAxePressedToCurrentState;
                 inputBroker.OnDashPressed += ForwardDashPressedToCurrentState;
+                inputBroker.OnPlantSeedPressed += ForwardPlantSeedPressedToCurrentState;
             }
 
             if (playerHealth != null)
@@ -156,6 +157,7 @@ namespace Woodcutter.Player
                 inputBroker.OnDodgePressed -= ForwardRollPressedToCurrentState;
                 inputBroker.OnFireAxePressed -= ForwardFireAxePressedToCurrentState;
                 inputBroker.OnDashPressed -= ForwardDashPressedToCurrentState;
+                inputBroker.OnPlantSeedPressed -= ForwardPlantSeedPressedToCurrentState;
             }
 
             if (playerHealth != null)
@@ -866,12 +868,80 @@ namespace Woodcutter.Player
             return false;
         }
 
+        private void ForwardPlantSeedPressedToCurrentState()
+        {
+            if (StateMachine?.CurrentState is CharacterBaseState characterState)
+            {
+                characterState.HandlePlantSeedPressed();
+            }
+        }
+
+        public bool HasGreenStone()
+        {
+            return GameProgress.Instance != null && GameProgress.Instance.HasStone(StoneId.Green);
+        }
+
+        /// <summary>
+        /// Thử gieo hạt Đá Xanh tại ô đánh dấu đang đứng (FR-ABL-03).
+        /// Không thông báo nếu chưa có đá hoặc không đứng trên ô đánh dấu.
+        /// </summary>
+        public bool TryPlantSeed()
+        {
+            if (abilitiesStats == null || !HasGreenStone())
+                return false;
+
+            if (!CheckGrounded())
+                return false;
+
+            SeedPlantSpot targetSpot = FindPlantSpotAtPosition(transform.position);
+            if (targetSpot == null || targetSpot.IsOccupied)
+                return false;
+
+            bool planted = targetSpot.TryPlant(abilitiesStats.platformHeight, abilitiesStats.seedGrowDuration);
+            if (!planted)
+                return false;
+
+            // Khóa tạm di chuyển ngang trong lúc gieo (gieo ngay trong state hiện tại, chưa có animation)
+            if (Rigidbody != null)
+            {
+                Rigidbody.linearVelocity = new Vector2(0f, Rigidbody.linearVelocity.y);
+            }
+
+            SetVisualState("PlantSeed", new Color(0.25f, 0.9f, 0.5f));
+            return true;
+        }
+
+        private SeedPlantSpot FindPlantSpotAtPosition(Vector2 worldPos)
+        {
+            // Tìm các SeedPlantSpot đang active (ưu tiên trong scene hiện tại nếu có)
+            var spots = FindObjectsByType<Woodcutter.Abilities.GreenStone.SeedPlantSpot>(FindObjectsSortMode.None);
+            foreach (var spot in spots)
+            {
+                if (spot != null && spot.isActiveAndEnabled && spot.ContainsPoint(worldPos))
+                {
+                    return spot;
+                }
+            }
+            return null;
+        }
+
 #if UNITY_EDITOR
         [ContextMenu("Test: Cấp Đá Vàng (Yellow Stone)")]
         private void DebugGrantYellowStone()
         {
             if (GameProgress.Instance != null)
                 GameProgress.Instance.AddStone(StoneId.Yellow);
+            else
+                Debug.LogWarning("[CharacterContext] Scene hiện tại chưa có GameProgress.", this);
+        }
+#endif
+
+#if UNITY_EDITOR
+        [ContextMenu("Test: Cấp Đá Xanh (Green Stone)")]
+        private void DebugGrantGreenStone()
+        {
+            if (GameProgress.Instance != null)
+                GameProgress.Instance.AddStone(StoneId.Green);
             else
                 Debug.LogWarning("[CharacterContext] Scene hiện tại chưa có GameProgress.", this);
         }
