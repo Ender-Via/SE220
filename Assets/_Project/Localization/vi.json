@@ -118,6 +118,18 @@
       "value": "Ngày còn bé, tôi thấy cha vùi viên đá kì lạ dưới ruộng. Lúa mọc cao đến ngang ngực, năm ấy cả làng chẳng ai phải đói.\n\nRồi họ kéo đến giành thứ sức mạnh này. Nhà cháy, ruộng bị giẫm nát, những người còn sống cũng bỏ đi.\n\nTôi mang thứ này lên núi, trả nó về nơi nó thuộc về. Nhưng kẻ yếu như tôi chỉ có thể bước đến đây. Tôi đành chôn nó dưới đất và những mầm non liền trồi lên.\n\nNếu ai tìm được viên đá mang ánh xanh này, xin hãy mang nó lên nơi linh thiêng ấy. Đừng để viên đá này trở thành lý do khiến thêm ai phải chết."
     },
     {
+      "key": "intro.hut.move",
+      "value": "Di chuyển\nA  D   /   <-  ->"
+    },
+    {
+      "key": "intro.hut.jump",
+      "value": "Nhấn Space để nhảy"
+    },
+    {
+      "key": "intro.hut.longJump",
+      "value": "Giữ Space để nhảy xa"
+    },
+    {
       "key": "intro.hut.line",
       "value": "Củi chỉ còn từng này. Lửa cũng chẳng đủ ấm."
     },
@@ -127,7 +139,7 @@
     },
     {
       "key": "intro.wood.prompt",
-      "value": "Dùng rìu chặt cây chết."
+      "value": "Nhấn J để\ntấn công/chặt cây"
     },
     {
       "key": "intro.wood.line",
@@ -136,6 +148,10 @@
     {
       "key": "intro.hunt.objective",
       "value": "Săn thú ở bãi săn."
+    },
+    {
+      "key": "intro.hunt.dodge",
+      "value": "Nhấn K để né đòn"
     },
     {
       "key": "intro.hunt.line",
