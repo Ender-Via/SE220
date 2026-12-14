@@ -9,11 +9,7 @@ using Woodcutter.World;
 namespace Woodcutter.UI
 {
     /// <summary>
-    /// Menu tạm dừng (SRS FR-SYS-02): Tiếp tục, Mẩu giấy, Tùy chọn, Về menu. Game dừng hoàn toàn khi mở:
-    /// Time.timeScale = 0, khóa hit-stop, dừng âm thanh, tắt input nhân vật, không cộng giờ chơi.
-    /// Mở/đóng bằng action Pause (Esc / Start) — dùng bản sao của action nên vẫn nghe được khi input nhân vật đã tắt.
-    /// Không mở được khi đang chuyển phòng, đang chết hoặc hồi sinh.
-    /// Đặt trong scene nền (prefab PF_PauseMenu).
+    /// Menu tạm dừng: Tiếp tục, Mẩu giấy, Tùy chọn, Về menu.
     /// </summary>
     public class PauseMenuController : MonoBehaviour
     {
@@ -61,8 +57,10 @@ namespace Woodcutter.UI
 
             if (resumeButton != null) resumeButton.onClick.AddListener(Close);
             if (mainMenuButton != null) mainMenuButton.onClick.AddListener(OnMainMenu);
-            // Mẩu giấy (FR-NAR-01) và Tùy chọn (FR-SYS-04) chưa có: khóa nút
-            if (notesButton != null) notesButton.interactable = false;
+            if (notesButton != null)
+                notesButton.onClick.AddListener(() => NotePanelController.Instance?.OpenCollection());
+
+            // Tùy chọn chưa được triển khai.
             if (optionsButton != null) optionsButton.interactable = false;
 
             if (root != null) root.SetActive(false);
@@ -88,7 +86,6 @@ namespace Woodcutter.UI
 
         private void Update()
         {
-            // Hit-stop hoặc hệ thống khác có thể đặt lại timeScale: giữ game dừng hẳn khi đang mở
             if (IsOpen && Time.timeScale != 0f)
                 Time.timeScale = 0f;
         }
@@ -96,6 +93,14 @@ namespace Woodcutter.UI
         private void HandlePauseToggle(InputAction.CallbackContext ctx)
         {
             if (isLeaving) return;
+
+            // Esc đóng mẩu giấy trước; menu tạm dừng vẫn mở nếu người chơi
+            // đã mở mẩu giấy từ menu.
+            if (NotePanelController.IsShowing)
+            {
+                NotePanelController.Instance.Close();
+                return;
+            }
 
             if (!IsOpen)
             {
@@ -131,6 +136,13 @@ namespace Woodcutter.UI
             AudioListener.pause = true;
             if (GameProgress.Instance != null) GameProgress.Instance.IsPaused = true;
             if (playerInput != null) playerInput.DeactivateInput();
+
+            // Chỉ bật nút Mẩu giấy khi đã nhặt giấy và có giao diện đọc.
+            if (notesButton != null)
+                notesButton.interactable =
+                    NotePanelController.Instance != null &&
+                    GameProgress.Instance != null &&
+                    GameProgress.Instance.Data.notes.Count > 0;
 
             if (root != null) root.SetActive(true);
             if (EventSystem.current != null && resumeButton != null)
@@ -168,7 +180,9 @@ namespace Woodcutter.UI
         {
             if (!Application.CanStreamedLevelBeLoaded(mainMenuSceneName))
             {
-                Debug.LogError($"[PauseMenu] Không nạp được scene '{mainMenuSceneName}'. Thêm vào Build Profiles > Scene List.", this);
+                Debug.LogError(
+                    $"[PauseMenu] Không nạp được scene '{mainMenuSceneName}'. Thêm vào Build Profiles > Scene List.",
+                    this);
                 return;
             }
 
