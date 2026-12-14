@@ -272,6 +272,29 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7601015250841734691, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
   m_PrefabInstance: {fileID: 171039011}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &340415363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1269664385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26e75443c0fb40d39aa1f0085140a795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.World.IntroControlHint
+  anchor: {fileID: 340415364}
+  approachOffset: {x: 4.5, y: 0}
+  textKey: intro.hunt.dodge
+  defaultLanguageFile: {fileID: 4900000, guid: c2953d64d926eea439cf31d8d02a68e1, type: 3}
+  radius: 5.5
+  dismissOnRoom: R1-04
+--- !u!4 &340415364 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8865003564541959930, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
+  m_PrefabInstance: {fileID: 171039011}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &387257312
 GameObject:
   m_ObjectHideFlags: 0
@@ -9299,3 +9322,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 171039011}
   - {fileID: 1269664386}
+  - component: {fileID: 340415363}
