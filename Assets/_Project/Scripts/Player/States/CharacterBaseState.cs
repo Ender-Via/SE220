@@ -31,5 +31,6 @@ namespace Woodcutter.Player.States
         public virtual void HandleDodgePressed() { }
         public virtual void HandleFireAxePressed() { }
         public virtual void HandleDashPressed() { }
+        public virtual void HandlePlantSeedPressed() { }
     }
 }
