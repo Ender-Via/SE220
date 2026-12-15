@@ -22,7 +22,7 @@ namespace Woodcutter.UI
         [SerializeField] private SaveRespawnSettingsSO saveSettings;
 
         [Tooltip("Scene nền chứa Player + camera + RoomManager + GameProgress. " +
-                 "Tạm thời là Sandbox_RoomTransition cho đến khi các phòng R1-xx có component Room.")]
+                 "Hiện là Sandbox_RoomTransition; phòng bắt đầu đặt ở RoomManager.startRoomId (R1-01).")]
         [SerializeField] private string gameSceneName = RoomManager.DefaultPersistentSceneName;
 
         [Header("Nút")]
