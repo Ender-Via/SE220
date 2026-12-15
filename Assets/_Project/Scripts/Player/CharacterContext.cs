@@ -907,7 +907,7 @@ namespace Woodcutter.Player
                 Rigidbody.linearVelocity = new Vector2(0f, Rigidbody.linearVelocity.y);
             }
 
-            SetVisualState("PlantSeed", new Color(0.25f, 0.9f, 0.5f));
+            TriggerPlantSeedVisualFeedback();
             return true;
         }
 
@@ -923,6 +923,36 @@ namespace Woodcutter.Player
                 }
             }
             return null;
+        }
+
+        private Coroutine plantSeedVisualRoutine;
+
+        private void TriggerPlantSeedVisualFeedback()
+        {
+            Color previousColor = SpriteRenderer != null ? SpriteRenderer.color : Color.white;
+            SetVisualState("PlantSeed", new Color(0.25f, 0.9f, 0.5f));
+
+            if (plantSeedVisualRoutine != null)
+                StopCoroutine(plantSeedVisualRoutine);
+
+            plantSeedVisualRoutine = StartCoroutine(RestoreVisualAfterPlantSeed(previousColor));
+        }
+
+        private System.Collections.IEnumerator RestoreVisualAfterPlantSeed(Color fallbackColor)
+        {
+            yield return new WaitForSeconds(0.15f);
+
+            if (SpriteRenderer != null)
+            {
+                SpriteRenderer.color = fallbackColor;
+            }
+
+            if (StateMachine?.CurrentState == IdleState)
+            {
+                SetVisualState("Idle", Color.white);
+            }
+
+            plantSeedVisualRoutine = null;
         }
 
 #if UNITY_EDITOR
@@ -941,9 +971,14 @@ namespace Woodcutter.Player
         private void DebugGrantGreenStone()
         {
             if (GameProgress.Instance != null)
-                GameProgress.Instance.AddStone(StoneId.Green);
+            {
+                GameProgress.Instance.GrantStoneWithoutSaving(StoneId.Green);
+                Debug.Log("[CharacterContext] Đã cấp Đá Xanh tạm thời cho phiên test (không ghi file save).", this);
+            }
             else
+            {
                 Debug.LogWarning("[CharacterContext] Scene hiện tại chưa có GameProgress.", this);
+            }
         }
 #endif
     }
