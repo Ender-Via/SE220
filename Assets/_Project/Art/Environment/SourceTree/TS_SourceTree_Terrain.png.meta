@@ -1,0 +1,2385 @@
+fileFormatVersion: 2
+guid: dcc02dfb9f07b9f40895e0fce5f3407b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8543309986113101955
+    second: TS_SourceTree_Terrain_0
+  - first:
+      213: 4959397273009761114
+    second: SPR_SourceTree_Top_01
+  - first:
+      213: 942364133522308026
+    second: SPR_SourceTree_Top_02
+  - first:
+      213: 1408507487080562390
+    second: SPR_SourceTree_Top_03
+  - first:
+      213: -6255660489170598214
+    second: SPR_SourceTree_Top_04
+  - first:
+      213: 1816051083146707066
+    second: SPR_SourceTree_Top_05
+  - first:
+      213: 3467210275765774033
+    second: SPR_SourceTree_Top_06
+  - first:
+      213: -918415700945138410
+    second: SPR_SourceTree_Corner_TL_01
+  - first:
+      213: 3136113178438640230
+    second: SPR_SourceTree_Corner_TL_02
+  - first:
+      213: 5468391312715312011
+    second: SPR_SourceTree_Bottom_01
+  - first:
+      213: -7049921184181301336
+    second: SPR_SourceTree_Bottom_02
+  - first:
+      213: -8113116247434076138
+    second: SPR_SourceTree_Bottom_03
+  - first:
+      213: -6125139372597278516
+    second: SPR_SourceTree_Bottom_04
+  - first:
+      213: -5698409734379975272
+    second: SPR_SourceTree_Bottom_05
+  - first:
+      213: 5635830845616488862
+    second: SPR_SourceTree_Bottom_06
+  - first:
+      213: -2095193490924169382
+    second: SPR_SourceTree_Corner_TR_01
+  - first:
+      213: -4084446714416560012
+    second: SPR_SourceTree_Corner_TR_02
+  - first:
+      213: -7561324500790294606
+    second: SPR_SourceTree_Left_01
+  - first:
+      213: -8836293920749208445
+    second: SPR_SourceTree_Left_02
+  - first:
+      213: 3895039435979725155
+    second: SPR_SourceTree_Left_03
+  - first:
+      213: -3548449597162911953
+    second: SPR_SourceTree_Left_04
+  - first:
+      213: 5972762987563676994
+    second: SPR_SourceTree_Left_05
+  - first:
+      213: -8020569486969090877
+    second: SPR_SourceTree_Left_06
+  - first:
+      213: 811989275101973485
+    second: SPR_SourceTree_Corner_BL_01
+  - first:
+      213: -5821489238492208597
+    second: SPR_SourceTree_Corner_BL_02
+  - first:
+      213: -3282718338515384150
+    second: SPR_SourceTree_Right_01
+  - first:
+      213: 8249216071034040351
+    second: SPR_SourceTree_Right_02
+  - first:
+      213: -6847742925812727543
+    second: SPR_SourceTree_Right_03
+  - first:
+      213: -9186117695463623198
+    second: SPR_SourceTree_Right_04
+  - first:
+      213: -6674665599193379566
+    second: SPR_SourceTree_Right_05
+  - first:
+      213: -633717640103370850
+    second: SPR_SourceTree_Right_06
+  - first:
+      213: -8123167467802853402
+    second: SPR_SourceTree_Corner_BR_01
+  - first:
+      213: -5320698627522217226
+    second: SPR_SourceTree_Corner_BR_02
+  - first:
+      213: 5439276708484903974
+    second: SPR_SourceTree_Fill_01
+  - first:
+      213: -7876112501010644562
+    second: SPR_SourceTree_Fill_02
+  - first:
+      213: -3228529468587062310
+    second: SPR_SourceTree_Fill_03
+  - first:
+      213: -6222225637821088397
+    second: SPR_SourceTree_Fill_04
+  - first:
+      213: -2451126978341800526
+    second: SPR_SourceTree_Fill_05
+  - first:
+      213: 248871163451268127
+    second: SPR_SourceTree_Fill_06
+  - first:
+      213: -9186253015907906415
+    second: SPR_SourceTree_Fill_07
+  - first:
+      213: -8272012164321134081
+    second: SPR_SourceTree_Fill_08
+  - first:
+      213: -4038966727765458515
+    second: SPR_SourceTree_Fill_09
+  - first:
+      213: -2278659205708059451
+    second: SPR_SourceTree_Strip_L
+  - first:
+      213: 458387763524177423
+    second: SPR_SourceTree_Strip_M1
+  - first:
+      213: 5781424519744873238
+    second: SPR_SourceTree_Strip_M2
+  - first:
+      213: 2748477334822299752
+    second: SPR_SourceTree_Strip_M3
+  - first:
+      213: -7955968292439267664
+    second: SPR_SourceTree_Strip_R
+  - first:
+      213: -2382653597605197685
+    second: SPR_SourceTree_Column_T
+  - first:
+      213: 3349587446646399112
+    second: SPR_SourceTree_Column_M1
+  - first:
+      213: -6398674826493544989
+    second: SPR_SourceTree_Column_M2
+  - first:
+      213: -4880607244553746985
+    second: SPR_SourceTree_Column_M3
+  - first:
+      213: -2227332652313889638
+    second: SPR_SourceTree_Column_B
+  - first:
+      213: -6703076286841325933
+    second: SPR_SourceTree_Single
+  - first:
+      213: -2724012503194274086
+    second: SPR_SourceTree_Slope45_UpRight
+  - first:
+      213: 3211590306687376670
+    second: SPR_SourceTree_Slope45_UpLeft
+  - first:
+      213: -7607322207685929873
+    second: SPR_SourceTree_Fill_In_NW
+  - first:
+      213: 1766160533685429262
+    second: SPR_SourceTree_Fill_In_NE
+  - first:
+      213: -8810250420917927322
+    second: SPR_SourceTree_Fill_In_NW_NE
+  - first:
+      213: -5730716544303673050
+    second: SPR_SourceTree_Fill_In_SW
+  - first:
+      213: -7228711019201123825
+    second: SPR_SourceTree_Fill_In_NW_SW
+  - first:
+      213: -9189842823211448803
+    second: SPR_SourceTree_Fill_In_NE_SW
+  - first:
+      213: -7701684320954262484
+    second: SPR_SourceTree_Fill_In_NW_NE_SW
+  - first:
+      213: -1045860211868824517
+    second: SPR_SourceTree_Fill_In_SE
+  - first:
+      213: 9023710871386124860
+    second: SPR_SourceTree_Fill_In_NW_SE
+  - first:
+      213: 6001909127145792144
+    second: SPR_SourceTree_Fill_In_NE_SE
+  - first:
+      213: 9007322710136079028
+    second: SPR_SourceTree_Fill_In_NW_NE_SE
+  - first:
+      213: 617709394237404515
+    second: SPR_SourceTree_Fill_In_SW_SE
+  - first:
+      213: 4591371875110918108
+    second: SPR_SourceTree_Fill_In_NW_SW_SE
+  - first:
+      213: -8896419887065390745
+    second: SPR_SourceTree_Fill_In_NE_SW_SE
+  - first:
+      213: 1090995796036497445
+    second: SPR_SourceTree_Fill_In_NW_NE_SW_SE
+  - first:
+      213: 6194041428579599777
+    second: SPR_SourceTree_Top_In_SW
+  - first:
+      213: 8499892689755993343
+    second: SPR_SourceTree_Bottom_In_NW
+  - first:
+      213: -8483658371734538679
+    second: SPR_SourceTree_Left_In_NE
+  - first:
+      213: -2249654566328857078
+    second: SPR_SourceTree_Right_In_NW
+  - first:
+      213: 8244926230506457834
+    second: SPR_SourceTree_Top_In_SE
+  - first:
+      213: -5954298834148796369
+    second: SPR_SourceTree_Bottom_In_NE
+  - first:
+      213: 2886442626881207962
+    second: SPR_SourceTree_Left_In_SE
+  - first:
+      213: -5534652283462551662
+    second: SPR_SourceTree_Right_In_SW
+  - first:
+      213: 1949027300085694796
+    second: SPR_SourceTree_Top_In_SW_SE
+  - first:
+      213: -1798757494731204514
+    second: SPR_SourceTree_Bottom_In_NW_NE
+  - first:
+      213: 7390035307935300061
+    second: SPR_SourceTree_Left_In_NE_SE
+  - first:
+      213: 6188915587149807989
+    second: SPR_SourceTree_Right_In_NW_SW
+  - first:
+      213: 8937928850552142961
+    second: SPR_SourceTree_Corner_TL_In_SE
+  - first:
+      213: -8273508995062626227
+    second: SPR_SourceTree_Corner_TR_In_SW
+  - first:
+      213: -6284947348332837641
+    second: SPR_SourceTree_Corner_BL_In_NE
+  - first:
+      213: 5737222015863603642
+    second: SPR_SourceTree_Corner_BR_In_NW
+  - first:
+      213: -7454803163248232439
+    second: SPR_SourceTree_SeedSoil_01
+  - first:
+      213: 5270193879725419491
+    second: SPR_SourceTree_SeedSoil_02
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 176
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ba9c53b8153d440800000000000000
+      internalID: 4959397273009761114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 176
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abb7aa3cf23f31d00800000000000000
+      internalID: 942364133522308026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 176
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de3aeec8160c8310800000000000000
+      internalID: 1408507487080562390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 176
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab64a83dded6f29a0800000000000000
+      internalID: -6255660489170598214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 176
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a704ce896d8e33910800000000000000
+      internalID: 1816051083146707066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 176
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d66a9030610e1030800000000000000
+      internalID: 3467210275765774033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_TL_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 176
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d060539c12143f0800000000000000
+      internalID: -918415700945138410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_TL_02
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 176
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 662a148e156b58b20800000000000000
+      internalID: 3136113178438640230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8b6a371de0a3eb40800000000000000
+      internalID: 5468391312715312011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 160
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af4f5af806a92e90800000000000000
+      internalID: -7049921184181301336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 160
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610ed3212cb686f80800000000000000
+      internalID: -8113116247434076138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 160
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8849861322ffaa0800000000000000
+      internalID: -6125139372597278516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 160
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d47adb98e2be0b0800000000000000
+      internalID: -5698409734379975272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 160
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91092f4b4e763e40800000000000000
+      internalID: 5635830845616488862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_TR_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5711cdee906ce2e0800000000000000
+      internalID: -2095193490924169382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_TR_02
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 160
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47880338a512157c0800000000000000
+      internalID: -4084446714416560012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7cfea9d67c01790800000000000000
+      internalID: -7561324500790294606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 144
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cbccaee7d2f5580800000000000000
+      internalID: -8836293920749208445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 144
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36995bfeab5fd0630800000000000000
+      internalID: 3895039435979725155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f270ab154ef51cec0800000000000000
+      internalID: -3548449597162911953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 144
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2457559ca4483e250800000000000000
+      internalID: 5972762987563676994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 144
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ccced0eb8631b090800000000000000
+      internalID: -8020569486969090877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_BL_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb41ef81f3c44b00800000000000000
+      internalID: 811989275101973485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_BL_02
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 144
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22a9e3916ae53fa0800000000000000
+      internalID: -5821489238492208597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8412f40117172d0800000000000000
+      internalID: -3282718338515384150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f107d657f4a1b7270800000000000000
+      internalID: 8249216071034040351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9010db1071ee7f0a0800000000000000
+      internalID: -6847742925812727543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5f5f840aa548080800000000000000
+      internalID: -9186117695463623198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d0f8d5003de53a0800000000000000
+      internalID: -6674665599193379566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f5db5f9259437f0800000000000000
+      internalID: -633717640103370850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_BR_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eff996f936b44f80800000000000000
+      internalID: -8123167467802853402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_BR_02
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 128
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa31add9c41926b0800000000000000
+      internalID: -5320698627522217226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6247c4c09513c7b40800000000000000
+      internalID: 5439276708484903974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea14f36e86d62b290800000000000000
+      internalID: -7876112501010644562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adbccf5cd85f133d0800000000000000
+      internalID: -3228529468587062310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d7859cfb636a9a0800000000000000
+      internalID: -6222225637821088397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b57f84fff8dbfdd0800000000000000
+      internalID: -2451126978341800526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1cd95c210b247300800000000000000
+      internalID: 248871163451268127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19cc2f98d8fd38080800000000000000
+      internalID: -9186253015907906415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_08
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff9bde773c8e33d80800000000000000
+      internalID: -8272012164321134081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da10be31925b2f7c0800000000000000
+      internalID: -4038966727765458515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Strip_L
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cce89776839060e0800000000000000
+      internalID: -2278659205708059451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Strip_M1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e8e360e358c5600800000000000000
+      internalID: 458387763524177423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Strip_M2
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613602b28febb3050800000000000000
+      internalID: 5781424519744873238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Strip_M3
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 868ab4fe29d842620800000000000000
+      internalID: 2748477334822299752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Strip_R
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6e2e49df8b69190800000000000000
+      internalID: -7955968292439267664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Column_T
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b888fe34d2d1feed0800000000000000
+      internalID: -2382653597605197685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Column_M1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880677d29002c7e20800000000000000
+      internalID: 3349587446646399112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Column_M2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e53e9d95275337a0800000000000000
+      internalID: -6398674826493544989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Column_M3
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d50d24d199944cb0800000000000000
+      internalID: -4880607244553746985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Column_B
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94b33ee0cce611e0800000000000000
+      internalID: -2227332652313889638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Single
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3967a7ca1a3e9f2a0800000000000000
+      internalID: -6703076286841325933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Slope45_UpRight
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6f16f8f0d523ad0800000000000000
+      internalID: -2724012503194274086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Slope45_UpLeft
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d50324e5cd19c20800000000000000
+      internalID: 3211590306687376670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NW
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6490f6e1cc5d6690800000000000000
+      internalID: -7607322207685929873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NE
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 80
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0462aad5a9a28810800000000000000
+      internalID: 1766160533685429262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NW_NE
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66283febbe3bbb580800000000000000
+      internalID: -8810250420917927322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_SW
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62153546aa76870b0800000000000000
+      internalID: -5730716544303673050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NW_SW
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0aa09c90a57eab90800000000000000
+      internalID: -7228711019201123825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NE_SW
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d160fc464ae177080800000000000000
+      internalID: -9189842823211448803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NW_NE_SW
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2c53555aee1e1590800000000000000
+      internalID: -7701684320954262484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_SE
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c08d2bdab5c71f0800000000000000
+      internalID: -1045860211868824517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NW_SE
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c32fcc45a39aa3d70800000000000000
+      internalID: 9023710871386124860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NE_SE
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09223b93d801b4350800000000000000
+      internalID: 6001909127145792144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NW_NE_SE
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b248f23840700d70800000000000000
+      internalID: 9007322710136079028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_SW_SE
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36531f9db6b829800800000000000000
+      internalID: 617709394237404515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NW_SW_SE
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd794bfe464d7bf30800000000000000
+      internalID: 4591371875110918108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NE_SW_SE
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7612fba7f31998480800000000000000
+      internalID: -8896419887065390745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Fill_In_NW_NE_SW_SE
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520333a65eef32f00800000000000000
+      internalID: 1090995796036497445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_In_SW
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a54a82acd7a5f550800000000000000
+      internalID: 6194041428579599777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_In_NW
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff478d1fd5fa5f570800000000000000
+      internalID: 8499892689755993343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_In_NE
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9467ef4c8adf34a80800000000000000
+      internalID: -8483658371734538679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_In_NW
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e02a2571f97c0e0800000000000000
+      internalID: -2249654566328857078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_In_SE
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea43a029bcdb6270800000000000000
+      internalID: 8244926230506457834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_In_NE
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28d900f1c41e5da0800000000000000
+      internalID: -5954298834148796369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_In_SE
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ebccfa644be0820800000000000000
+      internalID: 2886442626881207962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_In_SW
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297f8e07217f033b0800000000000000
+      internalID: -5534652283462551662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Top_In_SW_SE
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c418527c0065c0b10800000000000000
+      internalID: 1949027300085694796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Bottom_In_NW_NE
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e589979b6978907e0800000000000000
+      internalID: -1798757494731204514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Left_In_NE_SE
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 32
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9f31f55fdae8660800000000000000
+      internalID: 7390035307935300061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Right_In_NW_SW
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57141fcafe173e550800000000000000
+      internalID: 6188915587149807989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_TL_In_SE
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c30e43fe6e90c70800000000000000
+      internalID: 8937928850552142961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_TR_In_SW
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d480b4767679e2d80800000000000000
+      internalID: -8273508995062626227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_BL_In_NE
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f4869e8fa167c8a0800000000000000
+      internalID: -6284947348332837641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_Corner_BR_In_NW
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 16
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1c91db605be9f40800000000000000
+      internalID: 5737222015863603642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_SeedSoil_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 16
+      alignment: 9
+      pivot: {x: 0.25, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908712035083b8890800000000000000
+      internalID: -7454803163248232439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_SourceTree_SeedSoil_02
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 16
+      alignment: 9
+      pivot: {x: 0.25, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eba872396d732940800000000000000
+      internalID: 5270193879725419491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SPR_SourceTree_Bottom_01: 5468391312715312011
+      SPR_SourceTree_Bottom_02: -7049921184181301336
+      SPR_SourceTree_Bottom_03: -8113116247434076138
+      SPR_SourceTree_Bottom_04: -6125139372597278516
+      SPR_SourceTree_Bottom_05: -5698409734379975272
+      SPR_SourceTree_Bottom_06: 5635830845616488862
+      SPR_SourceTree_Bottom_In_NE: -5954298834148796369
+      SPR_SourceTree_Bottom_In_NW: 8499892689755993343
+      SPR_SourceTree_Bottom_In_NW_NE: -1798757494731204514
+      SPR_SourceTree_Column_B: -2227332652313889638
+      SPR_SourceTree_Column_M1: 3349587446646399112
+      SPR_SourceTree_Column_M2: -6398674826493544989
+      SPR_SourceTree_Column_M3: -4880607244553746985
+      SPR_SourceTree_Column_T: -2382653597605197685
+      SPR_SourceTree_Corner_BL_01: 811989275101973485
+      SPR_SourceTree_Corner_BL_02: -5821489238492208597
+      SPR_SourceTree_Corner_BL_In_NE: -6284947348332837641
+      SPR_SourceTree_Corner_BR_01: -8123167467802853402
+      SPR_SourceTree_Corner_BR_02: -5320698627522217226
+      SPR_SourceTree_Corner_BR_In_NW: 5737222015863603642
+      SPR_SourceTree_Corner_TL_01: -918415700945138410
+      SPR_SourceTree_Corner_TL_02: 3136113178438640230
+      SPR_SourceTree_Corner_TL_In_SE: 8937928850552142961
+      SPR_SourceTree_Corner_TR_01: -2095193490924169382
+      SPR_SourceTree_Corner_TR_02: -4084446714416560012
+      SPR_SourceTree_Corner_TR_In_SW: -8273508995062626227
+      SPR_SourceTree_Fill_01: 5439276708484903974
+      SPR_SourceTree_Fill_02: -7876112501010644562
+      SPR_SourceTree_Fill_03: -3228529468587062310
+      SPR_SourceTree_Fill_04: -6222225637821088397
+      SPR_SourceTree_Fill_05: -2451126978341800526
+      SPR_SourceTree_Fill_06: 248871163451268127
+      SPR_SourceTree_Fill_07: -9186253015907906415
+      SPR_SourceTree_Fill_08: -8272012164321134081
+      SPR_SourceTree_Fill_09: -4038966727765458515
+      SPR_SourceTree_Fill_In_NE: 1766160533685429262
+      SPR_SourceTree_Fill_In_NE_SE: 6001909127145792144
+      SPR_SourceTree_Fill_In_NE_SW: -9189842823211448803
+      SPR_SourceTree_Fill_In_NE_SW_SE: -8896419887065390745
+      SPR_SourceTree_Fill_In_NW: -7607322207685929873
+      SPR_SourceTree_Fill_In_NW_NE: -8810250420917927322
+      SPR_SourceTree_Fill_In_NW_NE_SE: 9007322710136079028
+      SPR_SourceTree_Fill_In_NW_NE_SW: -7701684320954262484
+      SPR_SourceTree_Fill_In_NW_NE_SW_SE: 1090995796036497445
+      SPR_SourceTree_Fill_In_NW_SE: 9023710871386124860
+      SPR_SourceTree_Fill_In_NW_SW: -7228711019201123825
+      SPR_SourceTree_Fill_In_NW_SW_SE: 4591371875110918108
+      SPR_SourceTree_Fill_In_SE: -1045860211868824517
+      SPR_SourceTree_Fill_In_SW: -5730716544303673050
+      SPR_SourceTree_Fill_In_SW_SE: 617709394237404515
+      SPR_SourceTree_Left_01: -7561324500790294606
+      SPR_SourceTree_Left_02: -8836293920749208445
+      SPR_SourceTree_Left_03: 3895039435979725155
+      SPR_SourceTree_Left_04: -3548449597162911953
+      SPR_SourceTree_Left_05: 5972762987563676994
+      SPR_SourceTree_Left_06: -8020569486969090877
+      SPR_SourceTree_Left_In_NE: -8483658371734538679
+      SPR_SourceTree_Left_In_NE_SE: 7390035307935300061
+      SPR_SourceTree_Left_In_SE: 2886442626881207962
+      SPR_SourceTree_Right_01: -3282718338515384150
+      SPR_SourceTree_Right_02: 8249216071034040351
+      SPR_SourceTree_Right_03: -6847742925812727543
+      SPR_SourceTree_Right_04: -9186117695463623198
+      SPR_SourceTree_Right_05: -6674665599193379566
+      SPR_SourceTree_Right_06: -633717640103370850
+      SPR_SourceTree_Right_In_NW: -2249654566328857078
+      SPR_SourceTree_Right_In_NW_SW: 6188915587149807989
+      SPR_SourceTree_Right_In_SW: -5534652283462551662
+      SPR_SourceTree_SeedSoil_01: -7454803163248232439
+      SPR_SourceTree_SeedSoil_02: 5270193879725419491
+      SPR_SourceTree_Single: -6703076286841325933
+      SPR_SourceTree_Slope45_UpLeft: 3211590306687376670
+      SPR_SourceTree_Slope45_UpRight: -2724012503194274086
+      SPR_SourceTree_Strip_L: -2278659205708059451
+      SPR_SourceTree_Strip_M1: 458387763524177423
+      SPR_SourceTree_Strip_M2: 5781424519744873238
+      SPR_SourceTree_Strip_M3: 2748477334822299752
+      SPR_SourceTree_Strip_R: -7955968292439267664
+      SPR_SourceTree_Top_01: 4959397273009761114
+      SPR_SourceTree_Top_02: 942364133522308026
+      SPR_SourceTree_Top_03: 1408507487080562390
+      SPR_SourceTree_Top_04: -6255660489170598214
+      SPR_SourceTree_Top_05: 1816051083146707066
+      SPR_SourceTree_Top_06: 3467210275765774033
+      SPR_SourceTree_Top_In_SE: 8244926230506457834
+      SPR_SourceTree_Top_In_SW: 6194041428579599777
+      SPR_SourceTree_Top_In_SW_SE: 1949027300085694796
+      TS_SourceTree_Terrain_0: -8543309986113101955
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
