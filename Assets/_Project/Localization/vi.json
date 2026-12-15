@@ -24,6 +24,18 @@
     { "key": "ability.dash", "value": "LƯỚT" },
     { "key": "ability.plant_seed", "value": "TRỒNG CÂY" },
 
-    { "key": "boss.boss1.name", "value": "Người gác vách băng" }
+    { "key": "boss.boss1.name", "value": "Người gác vách băng" },
+
+    { "key": "ending.missing_stones", "value": "Phiến đá có ba hốc trống. Vẫn còn thiếu đá." },
+    { "key": "ending.tree_silent", "value": "Ba viên đá đã về chỗ cũ. Nhưng cây vẫn im lìm." },
+    { "key": "ending.axe_handle_hint", "value": "Cán rìu trong tay ông được đẽo từ chính gốc cây này." },
+    { "key": "ending.return_handle", "value": "Ông tháo cán rìu, đặt lại dưới gốc cây." },
+    { "key": "ending.color_returns", "value": "Màu sắc trở về với thế giới." },
+
+    { "key": "debug.stones_held", "value": "Đá đang cầm" },
+    { "key": "debug.give_all_stones", "value": "Nhét đủ 3 đá" },
+    { "key": "debug.remove_all_stones", "value": "Xóa hết đá" },
+
+    { "key": "credits.body", "value": "TIỀU PHU VÀ NHỮNG VIÊN ĐÁ MÀU\n\n\nTRƯỞNG NHÓM, HỌA SĨ NHÂN VẬT\n[Tên LEAD]\n\nLẬP TRÌNH GAMEPLAY\n[Tên GAME]\n\nLẬP TRÌNH HỆ THỐNG, AI\n[Tên SYS]\n\nTHIẾT KẾ MÀN CHƠI, CỐT TRUYỆN\n[Tên LVL]\n\nHỌA SĨ MÔI TRƯỜNG, ÂM THANH\n[Tên ARTE]\n\n\nASSET BÊN NGOÀI\n\nPixel Valley – Winter Forest\nKauzz\n\nSkull Wolf Pixel Art\natari-boy\n\n2D Pixel Art Spider Sprites\nElthen\n\nCrow Sprite\nSmithy Games (CC0)\n\nBat Pixel art\nQuimeraGames (CC0)\n\nÂM NHẠC\n[Nguồn nhạc]\n\n\nCảm ơn bạn đã chơi." }
   ]
 }
