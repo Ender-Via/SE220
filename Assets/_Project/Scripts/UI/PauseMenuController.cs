@@ -9,7 +9,11 @@ using Woodcutter.World;
 namespace Woodcutter.UI
 {
     /// <summary>
-    /// Menu tạm dừng: Tiếp tục, Mẩu giấy, Tùy chọn, Về menu.
+    /// Menu tạm dừng (SRS FR-SYS-02): Tiếp tục, Mẩu giấy, Tùy chọn, Về menu. Game dừng hoàn toàn khi mở:
+    /// Time.timeScale = 0, khóa hit-stop, dừng âm thanh, tắt input nhân vật, không cộng giờ chơi.
+    /// Mở/đóng bằng action Pause (Esc / Start) — dùng bản sao của action nên vẫn nghe được khi input nhân vật đã tắt.
+    /// Không mở được khi đang chuyển phòng, đang chết hoặc hồi sinh.
+    /// Đặt trong scene nền (prefab PF_PauseMenu).
     /// </summary>
     public class PauseMenuController : MonoBehaviour
     {
@@ -76,7 +80,7 @@ namespace Woodcutter.UI
         {
             pauseToggle.performed -= HandlePauseToggle;
             pauseToggle.Disable();
-            if (IsOpen) RestoreGameState();
+            if (IsOpen) Close();
         }
 
         private void OnDestroy()
@@ -86,6 +90,7 @@ namespace Woodcutter.UI
 
         private void Update()
         {
+            // Hit-stop hoặc hệ thống khác có thể đặt lại timeScale: giữ game dừng hẳn khi đang mở
             if (IsOpen && Time.timeScale != 0f)
                 Time.timeScale = 0f;
         }
@@ -153,10 +158,20 @@ namespace Woodcutter.UI
         public void Close()
         {
             if (!IsOpen) return;
+            NotePanelController.Instance?.Hide();
             if (dialog != null && dialog.IsOpen) dialog.Cancel();
             if (root != null) root.SetActive(false);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             RestoreGameState();
+        }
+
+        internal void SetNotesOverlay(bool showing)
+        {
+            if (!IsOpen) return;
+
+            if (root != null) root.SetActive(!showing);
+            if (!showing && EventSystem.current != null && notesButton != null)
+                EventSystem.current.SetSelectedGameObject(notesButton.gameObject);
         }
 
         private void RestoreGameState()
