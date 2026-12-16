@@ -46,3 +46,9 @@ Người chơi lần theo dấu thú trong tuyết. Hai con sói tuyết khiến
 - Phần mô tả hành động và âm thanh ở trên là ghi chú cho người dựng cảnh, không đưa nguyên văn lên UI.
 - R1-02 và R1-03 hiện chưa có đối tượng cây chặt được, thú săn được hay hệ thống mục tiêu/thoại. Các câu trên đã có trong `Assets/_Project/Localization/vi.json`; nhóm gameplay cần tạo mốc tương tác và UI để gọi đúng khóa.
 - Không cần buộc người chơi quay về lều sau cuộc săn; đường R1-03 → R1-04 tiếp tục luồng khám phá của GDD.
+
+## Tích hợp R3-02
+
+- Hai cửa nối R3-01 và R3-03 tạm tắt vì hai phòng chưa có trong Build Profiles. Bật lại khi đã nối và kiểm tra chuyển phòng.
+- Tuyến chơi hiện chưa có cửa đi vào R3-02. Để kiểm tra mẩu giấy 3, mở scene nền `Sandbox_RoomTransition` và thêm `R3-02` (Open Additive) trước khi bấm Play.
+- Checkpoint và đá xanh vẫn thuộc phần dựng phòng R3-02 theo SRS. T029 đặt mẩu giấy tại phòng này.
