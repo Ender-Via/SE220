@@ -74,5 +74,10 @@ namespace Woodcutter.Player.States
                 stateMachine.ChangeState(context.FireAxeState);
             }
         }
+
+        public override void HandlePlantSeedPressed()
+        {
+            context.TryPlantSeed();
+        }
     }
 }

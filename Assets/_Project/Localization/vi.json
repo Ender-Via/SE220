@@ -1,165 +1,51 @@
 {
   "entries": [
-    {
-      "key": "game.title",
-      "value": "Tiều phu và những viên đá màu"
-    },
-
-    {
-      "key": "common.yes",
-      "value": "Có"
-    },
-    {
-      "key": "common.no",
-      "value": "Không"
-    },
-    {
-      "key": "common.ok",
-      "value": "Đồng ý"
-    },
-
-    {
-      "key": "menu.new_game",
-      "value": "Chơi mới"
-    },
-    {
-      "key": "menu.continue",
-      "value": "Tiếp tục"
-    },
-    {
-      "key": "menu.options",
-      "value": "Tùy chọn"
-    },
-    {
-      "key": "menu.quit",
-      "value": "Thoát"
-    },
-    {
-      "key": "menu.confirm_overwrite",
-      "value": "Đã có tiến trình được lưu. Chơi mới sẽ xóa tiến trình cũ. Vẫn chơi mới?"
-    },
-    {
-      "key": "menu.save_corrupt",
-      "value": "Không đọc được file lưu (file bị hỏng). Bắt đầu chơi mới?"
-    },
-
-    {
-      "key": "pause.title",
-      "value": "Tạm dừng"
-    },
-    {
-      "key": "pause.resume",
-      "value": "Tiếp tục"
-    },
-    {
-      "key": "pause.notes",
-      "value": "Mẩu giấy"
-    },
-    {
-      "key": "pause.options",
-      "value": "Tùy chọn"
-    },
-    {
-      "key": "pause.main_menu",
-      "value": "Về menu"
-    },
-    {
-      "key": "pause.confirm_main_menu",
-      "value": "Về menu chính? Tiến trình từ checkpoint cuối đến giờ sẽ không được lưu."
-    },
-
-    {
-      "key": "ability.fire_axe",
-      "value": "RÌU LỬA"
-    },
-    {
-      "key": "ability.dash",
-      "value": "LƯỚT"
-    },
-    {
-      "key": "ability.plant_seed",
-      "value": "TRỒNG CÂY"
-    },
-
-    {
-      "key": "boss.boss1.name",
-      "value": "Người gác vách băng"
-    },
-
-    {
-      "key": "note.pickup.prompt",
-      "value": "E · Nhặt mẩu giấy"
-    },
-
-    {
-      "key": "note.1.title",
-      "value": "Lời nhắn trong tuyết"
-    },
-    {
-      "key": "note.1.body",
-      "value": "Tôi đã mang viên đá đỏ thoát khỏi nơi đó. Những người còn lại vẫn ở bên trong… Tôi phải tìm sự trợ giúp ngay lập tức. Tuyết rơi ngày một dày. May mà viên đá kỳ lạ này vẫn tỏa ra chút hơi ấm, đủ để tôi không chết cóng.\n\nTôi đã lạc đường. Cứ tưởng mình đang đi ra khỏi rừng, vậy mà càng đi, hàng cây chết càng dày đặc. Tiếng thú gầm ở khắp nơi. Chết tiệt… hình như có thứ gì đó đang theo sau tôi.\n\nChúng đã tìm thấy tôi. Tôi đã chạy, nhưng vết thương không ngừng chảy máu. Nếu… nếu ai tìm thấy viên đá này, hãy dùng hơi ấm của nó mở lối băng ở rừng chết. Dưới hang có thể vẫn còn dấu vết của chúng tôi… và manh mối về những viên đá còn lại."
-    },
-
-    {
-      "key": "note.2.title",
-      "value": "Dấu chân người đi trước"
-    },
-    {
-      "key": "note.2.body",
-      "value": "Phía sau cánh cửa này là một sinh vật khổng lồ, và chúng tôi đã mất quá nhiều người khi cố vượt qua nó.\n\nĐừng lao tới khi chưa quan sát. Hãy chờ nó ra đòn rồi tìm cơ hội phản công.\n\nTôi đã thấy ánh vàng trước ngực nó, có lẽ đó là thứ mà chúng tôi tìm kiếm.\n\nNếu vượt qua được nó, hãy tìm đường lên vách đá — và tiến tới cội nguồn của sự tàn phá."
-    },
-
-    {
-      "key": "note.3.title",
-      "value": "Mầm non giữa tuyết"
-    },
-    {
-      "key": "note.3.body",
-      "value": "Ngày còn bé, tôi thấy cha vùi viên đá kì lạ dưới ruộng. Lúa mọc cao đến ngang ngực, năm ấy cả làng chẳng ai phải đói.\n\nRồi họ kéo đến giành thứ sức mạnh này. Nhà cháy, ruộng bị giẫm nát, những người còn sống cũng bỏ đi.\n\nTôi mang thứ này lên núi, trả nó về nơi nó thuộc về. Nhưng kẻ yếu như tôi chỉ có thể bước đến đây. Tôi đành chôn nó dưới đất và những mầm non liền trồi lên.\n\nNếu ai tìm được viên đá mang ánh xanh này, xin hãy mang nó lên nơi linh thiêng ấy. Đừng để viên đá này trở thành lý do khiến thêm ai phải chết."
-    },
-    {
-      "key": "intro.hut.move",
-      "value": "Di chuyển\nA  D   /   <-  ->"
-    },
-    {
-      "key": "intro.hut.jump",
-      "value": "Nhấn Space để nhảy"
-    },
-    {
-      "key": "intro.hut.longJump",
-      "value": "Giữ Space để nhảy xa"
-    },
-    {
-      "key": "intro.hut.line",
-      "value": "Củi chỉ còn từng này. Lửa cũng chẳng đủ ấm."
-    },
-    {
-      "key": "intro.hut.objective",
-      "value": "Tìm củi ở bìa rừng."
-    },
-    {
-      "key": "intro.wood.prompt",
-      "value": "Nhấn J để\ntấn công/chặt cây"
-    },
-    {
-      "key": "intro.wood.line",
-      "value": "Đủ củi cho tối nay. Giờ phải tìm thứ gì ăn được."
-    },
-    {
-      "key": "intro.hunt.objective",
-      "value": "Săn thú ở bãi săn."
-    },
-    {
-      "key": "intro.hunt.dodge",
-      "value": "Nhấn K để né đòn"
-    },
-    {
-      "key": "intro.hunt.line",
-      "value": "Thú rừng cũng thưa dần. Nếu mai không tìm được gì ở gần lều, tôi phải đi sâu hơn."
-    },
-    {
-      "key": "intro.next.objective",
-      "value": "Đi sâu vào rừng."
-    }
+    { "key": "game.title", "value": "Tiều phu và những viên đá màu" },
+    { "key": "common.yes", "value": "Có" },
+    { "key": "common.no", "value": "Không" },
+    { "key": "common.ok", "value": "Đồng ý" },
+    { "key": "menu.new_game", "value": "Chơi mới" },
+    { "key": "menu.continue", "value": "Tiếp tục" },
+    { "key": "menu.options", "value": "Tùy chọn" },
+    { "key": "menu.quit", "value": "Thoát" },
+    { "key": "menu.confirm_overwrite", "value": "Đã có tiến trình được lưu. Chơi mới sẽ xóa tiến trình cũ. Vẫn chơi mới?" },
+    { "key": "menu.save_corrupt", "value": "Không đọc được file lưu (file bị hỏng). Bắt đầu chơi mới?" },
+    { "key": "pause.title", "value": "Tạm dừng" },
+    { "key": "pause.resume", "value": "Tiếp tục" },
+    { "key": "pause.notes", "value": "Mẩu giấy" },
+    { "key": "pause.options", "value": "Tùy chọn" },
+    { "key": "pause.main_menu", "value": "Về menu" },
+    { "key": "pause.confirm_main_menu", "value": "Về menu chính? Tiến trình từ checkpoint cuối đến giờ sẽ không được lưu." },
+    { "key": "ability.fire_axe", "value": "RÌU LỬA" },
+    { "key": "ability.dash", "value": "LƯỚT" },
+    { "key": "ability.plant_seed", "value": "TRỒNG CÂY" },
+    { "key": "boss.boss1.name", "value": "Người gác vách băng" },
+    { "key": "ending.missing_stones", "value": "Phiến đá có ba hốc trống. Vẫn còn thiếu đá." },
+    { "key": "ending.tree_silent", "value": "Ba viên đá đã về chỗ cũ. Nhưng cây vẫn im lìm." },
+    { "key": "ending.axe_handle_hint", "value": "Cán rìu trong tay ông được đẽo từ chính gốc cây này." },
+    { "key": "ending.return_handle", "value": "Ông tháo cán rìu, đặt lại dưới gốc cây." },
+    { "key": "ending.color_returns", "value": "Màu sắc trở về với thế giới." },
+    { "key": "debug.stones_held", "value": "Đá đang cầm" },
+    { "key": "debug.give_all_stones", "value": "Nhét đủ 3 đá" },
+    { "key": "debug.remove_all_stones", "value": "Xóa hết đá" },
+    { "key": "credits.body", "value": "TIỀU PHU VÀ NHỮNG VIÊN ĐÁ MÀU\n\n\nTRƯỞNG NHÓM, HỌA SĨ NHÂN VẬT\n[Tên LEAD]\n\nLẬP TRÌNH GAMEPLAY\n[Tên GAME]\n\nLẬP TRÌNH HỆ THỐNG, AI\n[Tên SYS]\n\nTHIẾT KẾ MÀN CHƠI, CỐT TRUYỆN\n[Tên LVL]\n\nHỌA SĨ MÔI TRƯỜNG, ÂM THANH\n[Tên ARTE]\n\n\nASSET BÊN NGOÀI\n\nPixel Valley – Winter Forest\nKauzz\n\nSkull Wolf Pixel Art\natari-boy\n\n2D Pixel Art Spider Sprites\nElthen\n\nCrow Sprite\nSmithy Games (CC0)\n\nBat Pixel art\nQuimeraGames (CC0)\n\nÂM NHẠC\n[Nguồn nhạc]\n\n\nCảm ơn bạn đã chơi." },
+    { "key": "note.pickup.prompt", "value": "E · Nhặt mẩu giấy" },
+    { "key": "note.1.title", "value": "Lời nhắn trong tuyết" },
+    { "key": "note.1.body", "value": "Tôi đã mang viên đá đỏ thoát khỏi nơi đó. Những người còn lại vẫn ở bên trong… Tôi phải tìm sự trợ giúp ngay lập tức. Tuyết rơi ngày một dày. May mà viên đá kỳ lạ này vẫn tỏa ra chút hơi ấm, đủ để tôi không chết cóng.\n\nTôi đã lạc đường. Cứ tưởng mình đang đi ra khỏi rừng, vậy mà càng đi, hàng cây chết càng dày đặc. Tiếng thú gầm ở khắp nơi. Chết tiệt… hình như có thứ gì đó đang theo sau tôi.\n\nChúng đã tìm thấy tôi. Tôi đã chạy, nhưng vết thương không ngừng chảy máu. Nếu… nếu ai tìm thấy viên đá này, hãy dùng hơi ấm của nó mở lối băng ở rừng chết. Dưới hang có thể vẫn còn dấu vết của chúng tôi… và manh mối về những viên đá còn lại." },
+    { "key": "note.2.title", "value": "Dấu chân người đi trước" },
+    { "key": "note.2.body", "value": "Phía sau cánh cửa này là một sinh vật khổng lồ, và chúng tôi đã mất quá nhiều người khi cố vượt qua nó.\n\nĐừng lao tới khi chưa quan sát. Hãy chờ nó ra đòn rồi tìm cơ hội phản công.\n\nTôi đã thấy ánh vàng trước ngực nó, có lẽ đó là thứ mà chúng tôi tìm kiếm.\n\nNếu vượt qua được nó, hãy tìm đường lên vách đá — và tiến tới cội nguồn của sự tàn phá." },
+    { "key": "note.3.title", "value": "Mầm non giữa tuyết" },
+    { "key": "note.3.body", "value": "Ngày còn bé, tôi thấy cha vùi viên đá kì lạ dưới ruộng. Lúa mọc cao đến ngang ngực, năm ấy cả làng chẳng ai phải đói.\n\nRồi họ kéo đến giành thứ sức mạnh này. Nhà cháy, ruộng bị giẫm nát, những người còn sống cũng bỏ đi.\n\nTôi mang thứ này lên núi, trả nó về nơi nó thuộc về. Nhưng kẻ yếu như tôi chỉ có thể bước đến đây. Tôi đành chôn nó dưới đất và những mầm non liền trồi lên.\n\nNếu ai tìm được viên đá mang ánh xanh này, xin hãy mang nó lên nơi linh thiêng ấy. Đừng để viên đá này trở thành lý do khiến thêm ai phải chết." },
+    { "key": "intro.hut.move", "value": "Di chuyển\nA  D   /   <-  ->" },
+    { "key": "intro.hut.jump", "value": "Nhấn Space để nhảy" },
+    { "key": "intro.hut.longJump", "value": "Giữ Space để nhảy xa" },
+    { "key": "intro.hut.line", "value": "Củi chỉ còn từng này. Lửa cũng chẳng đủ ấm." },
+    { "key": "intro.hut.objective", "value": "Tìm củi ở bìa rừng." },
+    { "key": "intro.wood.prompt", "value": "Nhấn J để\ntấn công/chặt cây" },
+    { "key": "intro.wood.line", "value": "Đủ củi cho tối nay. Giờ phải tìm thứ gì ăn được." },
+    { "key": "intro.hunt.objective", "value": "Săn thú ở bãi săn." },
+    { "key": "intro.hunt.dodge", "value": "Nhấn K để né đòn" },
+    { "key": "intro.hunt.line", "value": "Thú rừng cũng thưa dần. Nếu mai không tìm được gì ở gần lều, tôi phải đi sâu hơn." },
+    { "key": "intro.next.objective", "value": "Đi sâu vào rừng." }
   ]
 }
