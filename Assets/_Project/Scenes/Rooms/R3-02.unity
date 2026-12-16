@@ -143,6 +143,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door_Left
       objectReference: {fileID: 0}
+    - target: {fileID: 2693494199137737644, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3011163606113114506, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_LocalPosition.x
       value: -34.7
@@ -154,6 +158,10 @@ PrefabInstance:
     - target: {fileID: 3749859030137520209, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: m_Name
       value: Door_Right
+      objectReference: {fileID: 0}
+    - target: {fileID: 3749859030137520209, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5428509042245804231, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: doorId
