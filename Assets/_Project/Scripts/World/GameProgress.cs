@@ -48,6 +48,9 @@ namespace Woodcutter.World
         [Tooltip("Khi mở thẳng scene (không qua menu chính): đọc file lưu có sẵn và vào checkpoint cuối.")]
         [SerializeField] private bool loadExistingSaveOnStart = true;
 
+        [Tooltip("Tắt ghi ra file lưu (dùng cho scene/phiên test để không ghi đè file save thật).")]
+        [SerializeField] private bool persistToDisk = true;
+
         public SaveData Data { get; private set; } = new SaveData();
         public SaveRespawnSettingsSO Settings => settings;
 
@@ -173,6 +176,12 @@ namespace Woodcutter.World
             if (playerHealth != null && playerHealth.MaxHp > 0)
                 Data.max_hp = playerHealth.MaxHp;
 
+            if (!persistToDisk)
+            {
+                Debug.Log("[GameProgress] Đang tắt ghi file (persistToDisk = false), bỏ qua SaveSystem.Write.", this);
+                return false;
+            }
+
             bool ok = SaveSystem.Write(Data);
             if (ok) Debug.Log($"[GameProgress] Đã lưu game tại checkpoint '{Data.checkpoint_id}'.", this);
             OnSaved?.Invoke(ok);
@@ -240,6 +249,21 @@ namespace Woodcutter.World
             list.Add(id);
             OnProgressChanged?.Invoke();
             return true;
+        }
+
+        /// <summary>Cấp đá phục vụ test trong phiên hiện tại mà không ghi đè file lưu thật.</summary>
+        public bool GrantStoneWithoutSaving(string stoneId)
+        {
+            bool previousPersist = persistToDisk;
+            persistToDisk = false;
+            try
+            {
+                return AddStone(stoneId);
+            }
+            finally
+            {
+                persistToDisk = previousPersist;
+            }
         }
     }
 }
