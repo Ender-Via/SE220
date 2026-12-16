@@ -37,7 +37,9 @@ namespace Woodcutter.World
 
         private void Start()
         {
-            if (!anchor || visitedRooms.Contains(dismissOnRoom))
+            var progress = GameProgress.Instance;
+            if (!anchor || visitedRooms.Contains(dismissOnRoom) ||
+                (progress != null && progress.Data.HasCheckpoint))
             {
                 enabled = false;
                 return;
