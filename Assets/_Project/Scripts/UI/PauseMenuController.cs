@@ -61,8 +61,10 @@ namespace Woodcutter.UI
 
             if (resumeButton != null) resumeButton.onClick.AddListener(Close);
             if (mainMenuButton != null) mainMenuButton.onClick.AddListener(OnMainMenu);
-            // Mẩu giấy (FR-NAR-01) và Tùy chọn (FR-SYS-04) chưa có: khóa nút
-            if (notesButton != null) notesButton.interactable = false;
+            if (notesButton != null)
+                notesButton.onClick.AddListener(() => NotePanelController.Instance?.OpenCollection());
+
+            // Tùy chọn chưa được triển khai.
             if (optionsButton != null) optionsButton.interactable = false;
 
             if (root != null) root.SetActive(false);
@@ -78,7 +80,7 @@ namespace Woodcutter.UI
         {
             pauseToggle.performed -= HandlePauseToggle;
             pauseToggle.Disable();
-            if (IsOpen) RestoreGameState();
+            if (IsOpen) Close();
         }
 
         private void OnDestroy()
@@ -96,6 +98,14 @@ namespace Woodcutter.UI
         private void HandlePauseToggle(InputAction.CallbackContext ctx)
         {
             if (isLeaving) return;
+
+            // Esc đóng mẩu giấy trước; menu tạm dừng vẫn mở nếu người chơi
+            // đã mở mẩu giấy từ menu.
+            if (NotePanelController.IsShowing)
+            {
+                NotePanelController.Instance.Close();
+                return;
+            }
 
             if (!IsOpen)
             {
@@ -133,6 +143,13 @@ namespace Woodcutter.UI
             if (GameProgress.Instance != null) GameProgress.Instance.IsPaused = true;
             if (playerInput != null) playerInput.DeactivateInput();
 
+            // Chỉ bật nút Mẩu giấy khi đã nhặt giấy và có giao diện đọc.
+            if (notesButton != null)
+                notesButton.interactable =
+                    NotePanelController.Instance != null &&
+                    GameProgress.Instance != null &&
+                    GameProgress.Instance.Data.notes.Count > 0;
+
             if (root != null) root.SetActive(true);
             if (EventSystem.current != null && resumeButton != null)
                 EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
@@ -141,10 +158,20 @@ namespace Woodcutter.UI
         public void Close()
         {
             if (!IsOpen) return;
+            NotePanelController.Instance?.Hide();
             if (dialog != null && dialog.IsOpen) dialog.Cancel();
             if (root != null) root.SetActive(false);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             RestoreGameState();
+        }
+
+        internal void SetNotesOverlay(bool showing)
+        {
+            if (!IsOpen) return;
+
+            if (root != null) root.SetActive(!showing);
+            if (!showing && EventSystem.current != null && notesButton != null)
+                EventSystem.current.SetSelectedGameObject(notesButton.gameObject);
         }
 
         private void RestoreGameState()
@@ -169,7 +196,9 @@ namespace Woodcutter.UI
         {
             if (!Application.CanStreamedLevelBeLoaded(mainMenuSceneName))
             {
-                Debug.LogError($"[PauseMenu] Không nạp được scene '{mainMenuSceneName}'. Thêm vào Build Profiles > Scene List.", this);
+                Debug.LogError(
+                    $"[PauseMenu] Không nạp được scene '{mainMenuSceneName}'. Thêm vào Build Profiles > Scene List.",
+                    this);
                 return;
             }
 

@@ -485,6 +485,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 624117075}
+  - component: {fileID: 624117076}
+  - component: {fileID: 624117077}
+  - component: {fileID: 624117078}
   m_Layer: 0
   m_Name: AbilityContent
   m_TagString: Untagged
@@ -509,6 +512,57 @@ Transform:
   - {fileID: 1638996472}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &624117076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624117074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26e75443c0fb40d39aa1f0085140a795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.World.IntroControlHint
+  anchor: {fileID: 2046339162}
+  approachOffset: {x: 0, y: 0}
+  textKey: intro.hut.move
+  defaultLanguageFile: {fileID: 4900000, guid: c2953d64d926eea439cf31d8d02a68e1, type: 3}
+  radius: 5.5
+--- !u!114 &624117077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624117074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26e75443c0fb40d39aa1f0085140a795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.World.IntroControlHint
+  anchor: {fileID: 961947232}
+  approachOffset: {x: 17.5, y: -1.2}
+  textKey: intro.hut.jump
+  defaultLanguageFile: {fileID: 4900000, guid: c2953d64d926eea439cf31d8d02a68e1, type: 3}
+  radius: 7
+--- !u!114 &624117078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624117074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26e75443c0fb40d39aa1f0085140a795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.World.IntroControlHint
+  anchor: {fileID: 961947232}
+  approachOffset: {x: 44.5, y: -1.2}
+  textKey: intro.hut.longJump
+  defaultLanguageFile: {fileID: 4900000, guid: c2953d64d926eea439cf31d8d02a68e1, type: 3}
+  radius: 4.5
 --- !u!1 &870010001 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2693494199137737644, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
