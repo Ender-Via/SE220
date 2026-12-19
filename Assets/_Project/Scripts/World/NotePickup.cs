@@ -136,7 +136,6 @@ namespace Woodcutter.World
 
             if (progress.AddNote(note.noteId))
             {
-                progress.SaveGame();
                 NotePanelController.Instance?.OpenNote(note);
                 gameObject.SetActive(false);
             }
