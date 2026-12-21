@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007011ee606283d4ca7204a7468cec3d, type: 3}
+  m_Name: Boss2Stats
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Data.Boss2StatsSO
+  damage: 1
+  enrageFlashSeconds: 0.32
+  phase1Health: 20
+  coreOpenSeconds: 4
+  minMovesBeforeStruggle: 2
+  maxMovesBeforeStruggle: 4
+  restRange: {x: 0.3, y: 0.8}
+  enragedRestRange: {x: 0.12, y: 0.4}
+  chainRest: 0.12
+  afterStruggleRest: {x: 0.65, y: 0.32}
+  enragedAnimSpeed: 1.32
+  rootSpacing: 1.82
+  rootWavePeriod: 1.15
+  phase2Health: 20
+  phase2Rest: 0.68
+  afterParryRest: 0.65
+  counterChance: 0.3
+  counterCooldown: 4
+  stunSeconds: 1.5
+  counterGap: 1.1
+  enragedPhase2Rest: 0.45
+  enragedCounterChance: 0.45
+  enragedCounterCooldown: 3
+  chainRedRest: 0.1
