@@ -78,8 +78,8 @@ Mọi đòn có báo hiệu ≥ 0,4 s. Quái hồi sinh khi rời phòng rồi q
 
 **Boss 1 – Người gác vách băng** (40 máu): đập tay, quét ngang, mưa băng; giai đoạn 2 (<50%) khoác giáp băng, chỉ rìu lửa phá được, nhanh hơn 20%.
 
-**Boss cuối – Bóng của nhóm phiêu lưu** (30 + 30 máu), tái sử dụng code/VFX năng lực người chơi:
-- Giai đoạn 1: khối bóng 3 cánh tay. Tay đỏ ném 3 cầu lửa; tay vàng dash xuyên màn hình; tay xanh rễ đâm lên; 2 tay giằng co nhau 2 s tạo cửa sổ sát thương.
+**Boss cuối – Bóng của nhóm phiêu lưu** (20 + 20 máu), tái sử dụng code/VFX năng lực người chơi:
+- Giai đoạn 1: khối bóng 3 cánh tay. Tay đỏ ném 3 cầu lửa; tay vàng dash xuyên màn hình; tay xanh rễ đâm lên; 2 tay giằng co nhau 4 s tạo cửa sổ sát thương.
 - Giai đoạn 2: bóng ông tiều phu cầm rìu cán cây cội nguồn: combo 2 nhịp, đòn nặng cắm đất 1,5 s, lăn né ngẫu nhiên 30%. Bị hạ thì quỳ xuống, đặt rìu, tan biến → ending.
 
 ## 7. Màn chơi (18 phòng, bố cục chữ L ngược)
