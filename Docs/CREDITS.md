@@ -136,6 +136,7 @@ Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (m
 - **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss2/`
   - `Parts/`: thân khối bóng 3 đầu, tay, rễ sàn (giai đoạn 1).
   - `Attacks/`: cầu lửa, giáo vàng, rễ/gai, hiệu ứng sáng xanh, giằng co.
+  - `Attacks/SPR_Boss2_MotherRoot`, `FireDrop`, `FloorGlow`: rễ mẹ, lửa con, vệt sáng dưới sàn, Claude (AI) vẽ bằng script.
   - `Shadow25/`: bóng ông tiều phu cầm rìu (giai đoạn 2).
   - `ShadowStones/`: hiệu ứng 3 viên đá của bóng.
 - **Nền sandbox:** `Assets/_Project/Scenes/Sandbox/BossDuelForest.png` chỉ dùng trong scene thử `Sandbox_Boss2_Duel`.
