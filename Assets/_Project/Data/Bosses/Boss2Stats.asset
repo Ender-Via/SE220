@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Data.Boss2StatsSO
   damage: 1
   enrageFlashSeconds: 0.32
+  hitFlashSeconds: 0.16
+  hitFlashStrength: 0.95
   phase1Health: 20
   coreOpenSeconds: 4
   minMovesBeforeStruggle: 2
@@ -25,14 +27,42 @@ MonoBehaviour:
   enragedAnimSpeed: 1.32
   rootSpacing: 1.82
   rootWavePeriod: 1.15
+  upgradedArtChance: 0.6
+  enragedDoubleWave: 0
+  skyFireSeconds: 4
+  skyFireInterval: 0.26
+  skyFireWarn: 0.85
+  skyFireAimEvery: 3
+  minSpearSwaps: 1
+  maxSpearSwaps: 3
+  secondSpearPassChance: 0.5
+  motherRootOffset: 5.5
+  motherRootWarn: 0.6
+  shootInterval: 2.2
+  shootCount: 3
+  shootSpacing: 1.1
+  shootWarn: 0.5
+  shootHold: 0.3
   phase2Health: 20
   phase2Rest: 0.68
+  repeatWeight: 0.35
+  yellowChargeHold: 0.5
   afterParryRest: 0.65
   counterChance: 0.3
   counterCooldown: 4
   stunSeconds: 1.5
   counterGap: 1.1
   enragedPhase2Rest: 0.45
+  phase2UpgradedChance: 0.6
+  vineDistance: 6
+  vineWarn: 0.45
+  vineHold: 0.06
+  vineSpacing: 1
+  vineSpeed: 14
+  flameHeight: 5.2
+  flameWarn: 0.45
+  flameGap: 0.8
   enragedCounterChance: 0.45
   enragedCounterCooldown: 3
   chainRedRest: 0.1
+  chainRedChance: 0.5

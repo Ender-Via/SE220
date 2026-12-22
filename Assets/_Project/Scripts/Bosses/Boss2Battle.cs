@@ -21,6 +21,12 @@ namespace Woodcutter.Bosses
         public Sprite[] rootSpikeFrames;
         [Tooltip("MAT_Boss2Enrage cho 13 mảnh cơ thể khi máu còn 50%.")]
         public Material flashMaterial;
+        [Header("Hiệu ứng nửa sau mỗi giai đoạn")]
+        public Sprite fireballSprite;
+        public Sprite fireDropSprite;
+        public Sprite shootSprite;
+        public Sprite motherRootSprite;
+        public Sprite floorGlowSprite;
         public int ShadowMaxHP => S.phase2Health;
         Boss2StatsSO S => stats ? stats : (fallbackStats ? fallbackStats : fallbackStats=ScriptableObject.CreateInstance<Boss2StatsSO>());
         Boss2StatsSO fallbackStats;
@@ -53,12 +59,17 @@ namespace Woodcutter.Bosses
         bool rootsStarted;
         Transform pelvis;
         BoxCollider2D hurt;
-        float wait=.65f, flash, death, lastReaction=-10;
+        float wait=.65f, death, lastReaction=-10;
         int used, cycle, hitMask, previousFrame;
         bool busy, struggling, reacting;
         Move lastMove=Move.Idle;
+        // Giai đoạn 1: 0 = ném cầu lửa, 1 = ném giáo, 2 = sóng rễ.
+        // Dưới nửa máu thêm: 3 = mưa lửa, 4 = hai giáo, 5 = rễ mẹ. Chiêu i dùng animation Arts[i%3].
         static readonly string[] Arts={"FireRain","Throw","Slam"};
-        // Chọn chiêu giai đoạn 1: 0 = mưa lửa, 1 = ném giáo, 2 = sóng rễ.
+        const int SkyFire=3, TwinSpear=4, MotherRoot=5;
+        int forcedArt=-1;
+        Boss2Hazards hazards;
+        float skyClock, lastDropX; int skyCount;
         int lastArt=-1, chained=-1, movesBeforeStruggle=3;
         bool doubleWave;
         float farTime, closeTime, airTime;
@@ -76,13 +87,21 @@ namespace Woodcutter.Bosses
         int PickArt(float distance){
             if(cycle==0&&used==0)return 0;
             var w=new float[3];
-            w[0]=1+airTime*.8f;                                  // nhảy nhiều → mưa lửa
-            w[1]=(distance>4.4f?1.6f:.6f)+farTime*.8f;           // đứng xa → ném giáo
-            w[2]=(distance<4.4f?1.6f:.6f)+closeTime*.8f;         // áp sát → sóng rễ
-            if(lastArt>=0)w[lastArt]=0;                          // không ra 1 chiêu 2 lần liền
-            float sum=w[0]+w[1]+w[2], r=UnityEngine.Random.value*sum;
-            for(int i=0;i<3;i++){if((r-=w[i])<0)return i;}
-            return lastArt==2?0:2;
+            w[0]=1+airTime*.8f;                                  // nhảy nhiều → tay đỏ
+            w[1]=(distance>4.4f?1.6f:.6f)+farTime*.8f;           // đứng xa → tay vàng
+            w[2]=(distance<4.4f?1.6f:.6f)+closeTime*.8f;         // áp sát → tay xanh
+            if(lastArt>=0)w[lastArt%3]=0;                        // không ra 1 tay 2 lần liền
+            float r=UnityEngine.Random.value*(w[0]+w[1]+w[2]);
+            int arm=lastArt%3==2?0:2;
+            for(int i=0;i<3;i++){if((r-=w[i])<0){arm=i;break;}}
+            return WithUpgrade(arm);
+        }
+
+        // Dưới nửa máu, mỗi tay có upgradedArtChance (60%) ra đòn nâng cấp, còn lại ra đòn gốc.
+        // Rễ mẹ còn sống thì tay xanh chỉ ra sóng rễ, vì mỗi lúc chỉ có một rễ mẹ.
+        int WithUpgrade(int arm){
+            if(!Enraged||UnityEngine.Random.value>=S.upgradedArtChance)return arm;
+            return arm+3==MotherRoot&&hazards.Mother?arm:arm+3;
         }
 
         void Start(){
@@ -95,6 +114,12 @@ namespace Woodcutter.Bosses
             startingHealth=first.Health;
             first.HealthChanged+=OnFirstHealthChanged;
             PrepareRoots();
+            hazards=new GameObject("Hazards").AddComponent<Boss2Hazards>();
+            hazards.transform.SetParent(transform,false);
+            hazards.dropSprite=fireDropSprite;hazards.shootSprite=shootSprite;
+            hazards.flameSprite=fireballSprite;hazards.motherSprite=motherRootSprite;hazards.glowSprite=floorGlowSprite;
+            hazards.material=rootMaterial;hazards.sortingLayer=rootSorting;
+            hazards.Strike=HazardHit;
             aim.FloorY=transform.position.y;
             launcher.Launched+=Track;
             Shift.ShadowReady+=Awaken;
@@ -120,7 +145,30 @@ namespace Woodcutter.Bosses
             if(Shift)Shift.ShadowReady-=Awaken;
         }
 
+        /// <summary>Phòng tập: ép chiêu giai đoạn 1 kế tiếp (0–5, xem Arts), bất kể máu.</summary>
+        public void ForceArt(int art)=>forcedArt=Mathf.Clamp(art,0,5);
+
+        bool HazardHit(Vector2 source,DamageType type)=>health.TakeDamage(new DamageData(S.damage,type,source,
+            ((Vector2)target.transform.position-source).normalized,3,gameObject));
+
+        // Lửa con: cứ skyFireAimEvery ngọn thì 1 ngọn nhắm người chơi, còn lại rải khắp sân, không trùng chỗ ngọn trước.
+        void RainFire(float dt){
+            if(!launcher.Glowing)return;
+            skyClock-=dt;
+            if(skyClock>0)return;
+            skyClock+=S.skyFireInterval;
+            float reach=arenaHalfWidth-.4f, x;
+            if(skyCount++%S.skyFireAimEvery==0)x=target.transform.position.x;
+            else{
+                x=RingX+UnityEngine.Random.Range(-reach,reach);
+                if(Mathf.Abs(x-lastDropX)<2)x+=x>RingX?-3:3;
+            }
+            lastDropX=Mathf.Clamp(x,RingX-reach,RingX+reach);
+            hazards.SpawnDrop(lastDropX,transform.position.y,S.skyFireWarn);
+        }
+
         void Awaken(){
+            hazards.Clear();
             Shift.enabled=false;
             Shift.second.gameObject.SetActive(false);
             Shadow=Instantiate(mobilePrefab,transform);
@@ -131,6 +179,7 @@ namespace Woodcutter.Bosses
             Shadow.counterCooldown=S.counterCooldown;
             Shadow.stunSeconds=S.stunSeconds;
             Shadow.counterGap=S.counterGap;
+            Shadow.yellowChargeHold=S.yellowChargeHold;
             Shadow.DashCountered+=(cut,point)=>{ Parries++; wait=S.afterParryRest; };
             shadowParts=Shadow.GetComponentsInChildren<SpriteRenderer>(true);
             pelvis=Array.Find(shadowParts,r=>r.name=="Pelvis").transform;
@@ -144,10 +193,13 @@ namespace Woodcutter.Bosses
         public bool TakeDamage(DamageData hit){
             if(!Shadow||HP<=0||Won||hit.Amount<=0||hit.Source==gameObject)return false;
             HP=Mathf.Max(0,HP-hit.Amount);
-            flash=.12f;
             HealthChanged?.Invoke(HP);
+            if(HP>0&&flashMaterial&&(!flashing||flashPeak<1))
+                StartEnrageFlash(ShadowBody(),true,S.hitFlashSeconds,S.hitFlashStrength);
             if(HP==0){
+                EndEnrageFlash();
                 hurt.enabled=false;
+                hazards.Clear();
                 Shadow.BeginDefeat();
                 ActionName="Kneel";
             }
@@ -175,14 +227,16 @@ namespace Woodcutter.Bosses
             }
             if(!target||!health||!playerBox||health.IsDead||dt<=0)return;
             if(Shadow)Second(dt);
-            else if(Shift.Shifting){ActionName="Shift"; Tick=Shift.Frame;}
+            else if(Shift.Shifting){ActionName="Shift"; Tick=Shift.Frame; hazards.Clear();}
             else First(dt);
         }
 
-        void Hurt(int bit,Vector2 source,DamageType type=DamageType.Normal){
+        // Mỗi bit là một nhịp đòn, chỉ trúng 1 lần. Đòn bị né bằng i-frame thì chưa tính là đã trúng,
+        // trừ khi dodgeCounts: né được một lần là qua cả nhịp đó (dùng cho sóng rễ).
+        void Hurt(int bit,Vector2 source,DamageType type=DamageType.Normal,bool dodgeCounts=false){
             if((hitMask&bit)!=0)return;
-            hitMask|=bit;
-            health.TakeDamage(new DamageData(S.damage,type,source,((Vector2)target.transform.position-source).normalized,3,gameObject));
+            bool landed=health.TakeDamage(new DamageData(S.damage,type,source,((Vector2)target.transform.position-source).normalized,3,gameObject));
+            if(landed||dodgeCounts)hitMask|=bit;
         }
 
         int startingHealth;
@@ -231,7 +285,7 @@ namespace Woodcutter.Bosses
         SpriteRenderer rootArt, elderArt;
         Sprite rootIdle, elderIdle;
         readonly List<Sprite> glowRoot=new List<Sprite>(), glowElder=new List<Sprite>();
-        const int GlowStart=57, GlowLead=10;   // khung sáng bắt đầu; sáng trước rễ mọc 10 khung
+        const int GlowStart=57, GlowLead=15;   // khung sáng bắt đầu; đợt 2 sáng trước rễ mọc 15 khung = 0,5 s (SRS 6.3)
         bool glowDone;
 
         void RecordGlow(int tick){
@@ -297,7 +351,8 @@ namespace Woodcutter.Bosses
                     float h=sprite.rect.height*scale/sprite.pixelsPerUnit;
                     var hit=new Bounds(new Vector3(x,transform.position.y+h*.5f,player.center.z),
                         new Vector3(width+.001f,h,1));
-                    if(hit.Intersects(player))Hurt(wave==0?2:16,v.transform.position);
+                    // Gai đứng lâu hơn một cú nhảy và phủ kín sàn, nên lăn/dash đúng lúc phải qua được cả đợt.
+                    if(hit.Intersects(player))Hurt(wave==0?2:16,v.transform.position,DamageType.Normal,true);
                 }
             }
             for(int j=used;j<vines.Count;j++)vines[j].enabled=false;
@@ -313,20 +368,27 @@ namespace Woodcutter.Bosses
 
         void OnFirstHealthChanged(int hp){
             if(hp<=0){EndEnrageFlash();return;}
-            if(enrageSignalled||hp*2>startingHealth||!isActiveAndEnabled||!flashMaterial)return;
-            enrageSignalled=true;
-            StartEnrageFlash(first.BodyRenderers(),false);
+            if(!isActiveAndEnabled||!flashMaterial)return;
+            if(!enrageSignalled&&hp*2<=startingHealth){
+                enrageSignalled=true;
+                StartEnrageFlash(first.BodyRenderers(),false,S.enrageFlashSeconds,1);
+                return;
+            }
+            // Mỗi nhát trúng nháy ngắn và nhẹ hơn, không cắt ngang cú nháy lúc xuống nửa máu.
+            if(!flashing||flashPeak<1)StartEnrageFlash(first.BodyRenderers(),false,S.hitFlashSeconds,S.hitFlashStrength);
         }
 
         // Dùng chung cho cả 2 giai đoạn: thay material của các mảnh thân bằng MAT_Boss2Enrage rồi tắt dần.
         bool flashingSecond;
-        void StartEnrageFlash(SpriteRenderer[] parts,bool second){
+        float flashSeconds, flashPeak;
+        void StartEnrageFlash(SpriteRenderer[] parts,bool second,float seconds,float peak){
             EndEnrageFlash();
+            flashSeconds=seconds;flashPeak=peak;
             flashingSecond=second;
             flashParts=parts;
             originalMaterials=new Material[flashParts.Length];
             if(!enrageMaterial)enrageMaterial=new Material(flashMaterial);
-            enrageMaterial.SetFloat(FlashAmount,1);
+            enrageMaterial.SetFloat(FlashAmount,peak);
             for(int i=0;i<flashParts.Length;i++){
                 originalMaterials[i]=flashParts[i].sharedMaterial;
                 flashParts[i].sharedMaterial=enrageMaterial;
@@ -336,9 +398,9 @@ namespace Woodcutter.Bosses
         }
 
         void UpdateEnrageFlash(){
-            float t=(Time.unscaledTime-flashStart)/Mathf.Max(.05f,S.enrageFlashSeconds);
+            float t=(Time.unscaledTime-flashStart)/Mathf.Max(.05f,flashSeconds);
             if(t>=1||(!flashingSecond&&(!first||Shift.Shifting))){EndEnrageFlash();return;}
-            enrageMaterial.SetFloat(FlashAmount,1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.12f,1,t)));
+            enrageMaterial.SetFloat(FlashAmount,flashPeak*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.12f,1,t))));
         }
 
         void OnDisable()=>EndEnrageFlash();
@@ -362,6 +424,9 @@ namespace Woodcutter.Bosses
                     shots.RemoveAt(i);Destroy(b.gameObject);
                 }
             }
+            RainFire(dt);
+            hazards.Tick(dt,bounds,target.transform.position.x,new Boss2MotherSettings{interval=S.shootInterval,warn=S.shootWarn,
+                hold=S.shootHold,spacing=S.shootSpacing,count=S.shootCount,halfWidth=arenaHalfWidth});
             if(spreading){
                 rootClock+=dt*30f;
                 SpreadRoots(bounds);
@@ -381,11 +446,17 @@ namespace Woodcutter.Bosses
                     var b=bounds;b.Expand(.38f);
                     Vector3 dir=aim.ImpactPoint-aim.CastOrigin;
                     if(b.IntersectRay(new Ray(aim.CastOrigin,dir),out float dist)&&dist<=dir.magnitude+.1f)
-                        Hurt(1,aim.LockedTarget);
+                        Hurt(aim.ThrowIndex==0?1:32,aim.LockedTarget);
                 }
                 if(state.IsName("Slam") && doubleWave && Tick>=GlowStart && rootClock<RootWavePeriod*RootWaveFrames-GlowLead)RecordGlow(Tick);
                 if(state.IsName("Slam") && Tick>=67 && !rootsStarted){
-                    rootsStarted=true;StartRoots(bounds);
+                    rootsStarted=true;
+                    if(lastArt==MotherRoot){
+                        // Mọc ở phía xa người chơi để phải băng qua sân mới chém được.
+                        float side=target.transform.position.x>RingX?-1:1;
+                        hazards.SpawnMother(RingX+side*Mathf.Min(S.motherRootOffset,arenaHalfWidth-1.5f),transform.position.y,S.motherRootWarn,.35f);
+                    }
+                    else StartRoots(bounds);
                 }
                 return;
             }
@@ -394,24 +465,28 @@ namespace Woodcutter.Bosses
                 // Nhịp nghỉ ngẫu nhiên để người chơi không bấm theo nhịp thuộc lòng.
                 wait=chained>=0?S.chainRest:Enraged?UnityEngine.Random.Range(S.enragedRestRange.x,S.enragedRestRange.y):UnityEngine.Random.Range(S.restRange.x,S.restRange.y);
             }
-            // Chờ sóng rễ chạy hết rồi mới ra chiêu tiếp.
-            if(spreading)return;
+            // Chờ sóng rễ và lửa con hết rồi mới ra chiêu tiếp (rễ mẹ thì vẫn đứng đó).
+            if(spreading||hazards.Raining)return;
             if((wait-=dt)>0 || animator.IsInTransition(0))return;
-            if(used>=movesBeforeStruggle){first.QueueStruggle();return;}
+            if(skipFirst){skipFirst=false;first.SkipPhase();return;}
+            if(forcedArt<0&&used>=movesBeforeStruggle){first.QueueStruggle();return;}
             int choice=chained>=0?chained:PickArt(Mathf.Abs(target.transform.position.x-RingX));
             chained=-1;
-            // Dưới nửa máu: ném giáo xong nối luôn mưa lửa.
-            if(Enraged && choice==1 && used+1<movesBeforeStruggle)chained=0;
+            if(forcedArt>=0){choice=forcedArt;forcedArt=-1;if(choice==MotherRoot&&hazards.Mother)choice=2;}
+            // Dưới nửa máu: ném giáo xong nối luôn tay đỏ.
+            if(Enraged && choice==1 && used+1<movesBeforeStruggle)chained=WithUpgrade(0);
             lastArt=choice;used++;
-            doubleWave=Enraged && choice==2;
+            doubleWave=Enraged && S.enragedDoubleWave && choice==2;
             rootClock=0;
             if(doubleWave){
                 glowRoot.Clear();glowElder.Clear();glowDone=false;
                 rootIdle=rootArt.sprite;elderIdle=elderArt.sprite;
             }
-            ActionName=Arts[choice];busy=true;hitMask=0;Tick=0;rootsStarted=false;
+            ActionName=Arts[choice%3];busy=true;hitMask=0;Tick=0;rootsStarted=false;
             // Sóng rễ luôn ở tốc độ thường, kể cả khi dưới nửa máu.
-            animator.speed=Enraged && choice!=2 ? S.enragedAnimSpeed:1f;
+            animator.speed=Enraged && choice%3!=2 ? S.enragedAnimSpeed:1f;
+            aim.BeginThrow(choice==TwinSpear,UnityEngine.Random.Range(S.minSpearSwaps,Mathf.Max(S.minSpearSwaps,S.maxSpearSwaps)+1),S.secondSpearPassChance);
+            if(choice==SkyFire){skyClock=0;skyCount=0;lastDropX=RingX;launcher.BeginSkyCast(S.skyFireSeconds,transform.position.y);}
             if(choice==0)launcher.BeginCast(target.transform,arenaHalfWidth,transform.position.y);
             animator.Play(ActionName,0,0);
         }
@@ -420,36 +495,36 @@ namespace Woodcutter.Bosses
         public bool ShadowEnraged => Shadow && HP>0 && HP*2<=S.phase2Health;
         bool shadowEnrageSignalled, chainRed;
 
+        // Các mảnh thân bóng tiều phu, không tính vệt chém và tia lửa đỡ đòn.
+        SpriteRenderer[] ShadowBody()=>Array.FindAll(shadowParts,r=>r&&r.name!="Trail"&&r.name!="Strike"&&!r.name.StartsWith("Dash spark"));
+
         void CheckShadowEnrage(){
             if(shadowEnrageSignalled||!ShadowEnraged)return;
             shadowEnrageSignalled=true;
             Shadow.counterChance=S.enragedCounterChance;
             Shadow.counterCooldown=S.enragedCounterCooldown;
             if(flashMaterial)
-                StartEnrageFlash(Array.FindAll(shadowParts,r=>r&&r.name!="Trail"&&r.name!="Strike"&&!r.name.StartsWith("Dash spark")),true);
+                StartEnrageFlash(ShadowBody(),true,S.enrageFlashSeconds,1);
         }
 
         void Second(float dt){
             CheckShadowEnrage();
-            if(flash>0){
-                flash-=dt;
-                foreach(var r in shadowParts)if(r && r.name!="Trail" && r.name!="Strike")
-                    r.color=flash>0?new Color(1,.38f,.3f):Color.white;
-            }
+            hazards.Tick(dt,playerBox.bounds,target.transform.position.x,default);
             if(Shadow.IsStunned){
                 ActionName="Stun";busy=false;Tick=0;return;
             }
             var move=Shadow.Current;
             if(move!=Move.Idle){
                 Tick=Shadow.Frame;ActionName=move.ToString();
+                Cast(move,Tick);
                 AttackArea(move,Tick);
                 previousFrame=Tick;
                 return;
             }
             if(busy){
                 busy=false;
-                // Nửa sau: lướt vàng xong (không bị đỡ) thì nối ngay chiêu đỏ.
-                chainRed=ShadowEnraged&&lastMove==Move.Yellow;
+                // Nửa sau: lướt vàng xong (không bị đỡ) thì có lúc nối ngay một đòn đỏ.
+                chainRed=ShadowEnraged&&lastMove==Move.Yellow&&UnityEngine.Random.value<S.chainRedChance;
                 wait=chainRed?S.chainRedRest:ShadowEnraged?S.enragedPhase2Rest:S.phase2Rest;
             }
             Tick=0;ActionName="Idle";
@@ -467,22 +542,68 @@ namespace Woodcutter.Bosses
                 BeginMove(Move.Green);return;
             }
             if((wait-=dt)>0)return;
+            // Chờ dây leo và lửa của chiêu trước tan hết.
+            if(hazards.Attacking)return;
+            bool canGreen=distance<=3.3f&&canRetreat&&Time.time-lastReaction>=Shadow.counterCooldown;
             Move next;
-            if(chainRed){chainRed=false;next=Move.Red;}
+            if(forcedMove!=Move.Idle){next=forcedMove;forcedMove=Move.Idle;}
+            else if(ShadowEnraged&&distance>S.vineDistance){chainRed=false;next=Move.Vines;}
+            else if(chainRed){chainRed=false;next=UnityEngine.Random.value<S.phase2UpgradedChance?Move.Flames:Move.Red;}
             else if(lastMove==Move.Idle)next=Move.Red;
-            else if(distance<=3.3f && canRetreat && lastMove!=Move.Green && Time.time-lastReaction>=Shadow.counterCooldown)next=Move.Green;
-            else if(canRush&&lastMove!=Move.Yellow)next=Move.Yellow;
-            else if(distance>7.5f){
+            else if(distance>7.5f&&(!canRush||lastMove==Move.Yellow)){
+                // Nửa đầu chưa có đòn tầm xa: đi về giữa sân rồi lướt tới.
                 tr.position=Vector3.MoveTowards(tr.position,new Vector3(RingX,tr.position.y,tr.position.z),dt*3);
                 if(Mathf.Abs(BodyX-RingX)>.2f)return;
                 next=Move.Yellow;
             }
-            else next=Move.Red;
+            else next=distance>7.5f?Move.Yellow:PickMove(canRush,canGreen);
             if(Shadow.TryMove(next))BeginMove(next);
             else if(Shadow.TryMove(Move.Red))BeginMove(Move.Red);
         }
 
+        // Ngẫu nhiên có trọng số. Màu vừa ra ít gặp lại hơn, và không bao giờ ra ba lần liền. Còn ≤ nửa máu thì đỏ và xanh có thêm biến thể.
+        Move PickMove(bool canRush,bool canGreen){
+            bool upgraded=ShadowEnraged&&UnityEngine.Random.value<S.phase2UpgradedChance;
+            bool wasRed=lastMove==Move.Red||lastMove==Move.Flames, wasGreen=lastMove==Move.Green||lastMove==Move.Vines;
+            float again=repeats>=2?0:S.repeatWeight;
+            float red=wasRed?again:1, yellow=!canRush?0:lastMove==Move.Yellow?again:1;
+            float green=(wasGreen?again:1)*(canGreen?1.2f:ShadowEnraged?1:0);
+            if(red+yellow+green<=0)red=1;
+            float r=UnityEngine.Random.value*(red+yellow+green);
+            if((r-=yellow)<0)return Move.Yellow;
+            if((r-=green)<0)return upgraded||!canGreen?Move.Vines:Move.Green;
+            return upgraded?Move.Flames:Move.Red;
+        }
+
+        int repeats;   // số lần liền nhau ra cùng một màu
+        static int Colour(Move m)=>m==Move.Flames?(int)Move.Red:m==Move.Vines?(int)Move.Green:(int)m;
+
+        Move forcedMove=Move.Idle;
+        bool skipFirst;
+        /// <summary>Phòng tập: ép chiêu giai đoạn 2 kế tiếp, bất kể máu.</summary>
+        public void ForceMove(Move move)=>forcedMove=move;
+        /// <summary>Phòng tập: bỏ qua giai đoạn 1 ở lượt nghỉ kế tiếp.</summary>
+        public void SkipFirstPhase()=>skipFirst=true;
+
+        // Phần tấn công rời khỏi thân của Vines và Flames, thả ra đúng khung animation.
+        void Cast(Move move,int frame){
+            if(casted||frame<(move==Move.Vines?ShadowStoneMoves.VinesImpact:ShadowStoneMoves.FlamesRelease))return;
+            if(move!=Move.Vines&&move!=Move.Flames)return;
+            casted=true;
+            var tr=Shadow.transform;
+            float floor=transform.position.y;
+            if(move==Move.Vines)
+                hazards.SpawnVines(tr.TransformPoint(Vector3.left*2.6f).x,floor,-Mathf.Sign(tr.localScale.x),new Boss2VineSettings{
+                    warn=S.vineWarn,hold=S.vineHold,spacing=S.vineSpacing,speed=S.vineSpeed,halfWidth=arenaHalfWidth});
+            else
+                hazards.SpawnFlames(tr.TransformPoint(new Vector3(-.5f,3.1f,0)),BodyX,floor,new Boss2FlameSettings{
+                    height=S.flameHeight,warn=S.flameWarn,gap=S.flameGap});
+        }
+        bool casted;
+
         void BeginMove(Move move){
+            casted=false;
+            repeats=Colour(move)==Colour(lastMove)?repeats+1:1;
             lastMove=move;ActionName=move.ToString();previousFrame=0;hitMask=0;busy=true;
             if(move==Move.Green)lastReaction=Time.time;
         }
@@ -502,6 +623,9 @@ namespace Woodcutter.Bosses
                        (Mathf.Abs(range-(4+(f-28)*5.35f))<half+11&&feet<32))
                         Hurt(1,tr.TransformPoint(Vector3.left*2.125f),DamageType.Fire);
                 }
+                // Nhát nện của Vines trúng cả người đứng ngay dưới lưỡi rìu.
+                if(m==Move.Vines&&f>=ShadowStoneMoves.VinesImpact&&f<=ShadowStoneMoves.VinesImpact+3&&Mathf.Abs(x+68)<half+15&&feet<55)
+                    Hurt(1,tr.TransformPoint(Vector3.left*2.125f));
                 if(m==Move.Green){
                     for(int j=0;j<5;j++){
                         int age=f-(21+3*j);

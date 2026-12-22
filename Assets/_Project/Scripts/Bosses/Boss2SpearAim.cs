@@ -5,7 +5,7 @@ using Woodcutter.Player;
 namespace Woodcutter.Bosses
 {
     [RequireComponent(typeof(Animator))]
-    public sealed class Boss2SpearAim : MonoBehaviour
+    public sealed partial class Boss2SpearAim : MonoBehaviour
     {
         [SerializeField] Transform target;
         [SerializeField] Transform upper, forearm, hand;
@@ -97,7 +97,9 @@ namespace Woodcutter.Bosses
                 body = target ? target.GetComponent<Collider2D>() : null;
             }
             if (!target && !locked) { ResetAim(); return; }
-            ApplyPose(frame, body && body.enabled ? body.bounds.center : targetSprite && targetSprite.sprite ? targetSprite.bounds.center : target ? target.position : lockedPoint);
+            var aimPoint = body && body.enabled ? body.bounds.center : targetSprite && targetSprite.sprite ? targetSprite.bounds.center : target ? target.position : lockedPoint;
+            if (twin && UpdateTwin(frame, aimPoint)) return;
+            ApplyPose(frame, aimPoint);
         }
 
         void OnDisable() => ResetAim();
@@ -105,6 +107,7 @@ namespace Woodcutter.Bosses
         void ResetAim()
         {
             if (lastFrame >= 0) RestoreArms();
+            EndTwin();
             if (pauseLeft > 0 && animator) animator.speed = savedSpeed;
             pauseLeft = 0;
             planted = false;
@@ -156,8 +159,11 @@ namespace Woodcutter.Bosses
                 started = -1;
             }
             if (selected && started < 0 && frame >= 23 && frame <= Lock - TransferDuration - 2 &&
-                (initialLeft ? targetAngle < -switchAngle : targetAngle > switchAngle))
+                (twin ? !twinPassed : initialLeft ? targetAngle < -switchAngle : targetAngle > switchAngle))
+            {
                 started = frame;
+                twinPassed = true;
+            }
             float tick = started < 0 ? -1 : (frame - started) * TransferFrames / TransferDuration;
             bool receiver = tick >= 6.5f;
             bool left = initialLeft != receiver;
@@ -370,6 +376,20 @@ namespace Woodcutter.Bosses
         void DrawTransfer(float tick, float length, Vector3 socket, float angle)
         {
             BeginLight();
+            DrawTransferPath(tick, initialLeft);
+            if (length > 0)
+            {
+                var axis = Turn(angle) * Vector3.right;
+                Flare(socket - axis * (tipReach * length));
+                Flare(socket + axis * ((spear.sprite.rect.width / spear.sprite.pixelsPerUnit - tipReach) * length));
+            }
+            trail.SetPixels32(buffer);
+            trail.Apply(false);
+        }
+
+        // Luồng sáng chạy từ tay này qua vai sang tay kia.
+        void DrawTransferPath(float tick, bool fromLeft)
+        {
             path[0] = transform.InverseTransformPoint(hand.TransformPoint(Grip));
             path[1] = Local(hand);
             path[2] = Local(forearm);
@@ -382,9 +402,9 @@ namespace Woodcutter.Bosses
             float cursor = Mathf.Clamp01((tick - 3) / 7) * 8;
             for (int i = 0; i < 8; i++)
             {
-                int k = initialLeft ? 8 - i : i;
+                int k = fromLeft ? 8 - i : i;
                 var a = path[k];
-                var b = path[k + (initialLeft ? -1 : 1)];
+                var b = path[k + (fromLeft ? -1 : 1)];
                 int steps = Mathf.CeilToInt(Vector3.Distance(a, b) * 40);
                 for (int j = 0; j <= steps; j++)
                 {
@@ -399,16 +419,8 @@ namespace Woodcutter.Bosses
                 }
             }
             int seg = Mathf.Min(7, (int)cursor);
-            int index = initialLeft ? 8 - seg : seg;
-            Flare(Vector3.Lerp(path[index], path[index + (initialLeft ? -1 : 1)], cursor - seg));
-            if (length > 0)
-            {
-                var axis = Turn(angle) * Vector3.right;
-                Flare(socket - axis * (tipReach * length));
-                Flare(socket + axis * ((spear.sprite.rect.width / spear.sprite.pixelsPerUnit - tipReach) * length));
-            }
-            trail.SetPixels32(buffer);
-            trail.Apply(false);
+            int index = fromLeft ? 8 - seg : seg;
+            Flare(Vector3.Lerp(path[index], path[index + (fromLeft ? -1 : 1)], cursor - seg));
         }
 
         void Flare(Vector3 p)
@@ -455,8 +467,15 @@ namespace Woodcutter.Bosses
             glint.transform.SetParent(transform, false);
             glint.sortingLayerID = spear.sortingLayerID;
             glint.sortingOrder = 120;
+            glint.sprite = BuildGlint();
+            pixels = glint.sprite.texture;
+        }
+
+        /// <summary>Ánh lóe báo hiệu trước khi ném. Bên gọi tự hủy sprite và texture.</summary>
+        internal static Sprite BuildGlint()
+        {
             const int radius = 56, size = radius * 2 + 1;
-            pixels = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            var pixels = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
             for (int y = -radius; y <= radius; y++)
             for (int x = -radius; x <= radius; x++)
             {
@@ -474,7 +493,7 @@ namespace Woodcutter.Bosses
                 pixels.SetPixel(x + radius, y + radius, c);
             }
             pixels.Apply(false, true);
-            glint.sprite = Sprite.Create(pixels, new Rect(0, 0, size, size), Vector2.one * .5f, 32, 0, SpriteMeshType.FullRect);
+            return Sprite.Create(pixels, new Rect(0, 0, size, size), Vector2.one * .5f, 32, 0, SpriteMeshType.FullRect);
         }
 
         void OnDestroy()

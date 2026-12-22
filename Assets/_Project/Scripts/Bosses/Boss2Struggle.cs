@@ -73,6 +73,8 @@ namespace Woodcutter.Bosses
         float elapsed, speed, previousTime;
         int completed;
         bool attacking, queued;
+        // Có Boss2Battle điều khiển: chỉ giằng co khi được gọi QueueStruggle, không tự đếm chiêu.
+        bool drivenByBattle;
 
         void Awake()
         {
@@ -116,6 +118,7 @@ namespace Woodcutter.Bosses
             phaseHealth = Mathf.Max(1, health);
             Health = phaseHealth;
             coreOpenSeconds = Mathf.Max(2f, coreOpen);
+            drivenByBattle = true;
         }
 
         [ContextMenu("Queue struggle in Play Mode")]
@@ -140,7 +143,7 @@ namespace Woodcutter.Bosses
                     return;
                 }
                 if (attacking) { attacking = false; completed++; }
-                if (preview ? !wrapped : !queued && completed < attacksPerStruggle) return;
+                if (preview ? !wrapped : !queued && (drivenByBattle || completed < attacksPerStruggle)) return;
                 queued = false;
                 completed = 0;
                 IsStruggling = true;
@@ -190,6 +193,16 @@ namespace Woodcutter.Bosses
                 PhaseCleared?.Invoke();
             }
             return true;
+        }
+
+        /// <summary>Phòng tập: hạ luôn giai đoạn 1.</summary>
+        public void SkipPhase()
+        {
+            if (Health <= 0) return;
+            Finish();
+            Health = 0;
+            HealthChanged?.Invoke(0);
+            PhaseCleared?.Invoke();
         }
 
         void OnDisable() => Finish();

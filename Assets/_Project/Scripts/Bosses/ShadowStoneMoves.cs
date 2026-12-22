@@ -9,7 +9,26 @@ namespace Woodcutter.Bosses
     // so the cracks stay on the floor while the skeleton dashes back.
     public sealed class ShadowStoneMoves : MonoBehaviour
     {
-        public enum Move { Red, Yellow, Green, Idle }
+        // Bốn chiêu đầu trùng thứ tự track trong StoneMoves.json. Vines và Flames ghép lại từ track Red.
+        public enum Move { Red, Yellow, Green, Idle, Vines, Flames }
+        /// <summary>Khung rìu chạm đất của Vines, và khung hai ngọn lửa rời lưỡi rìu của Flames.</summary>
+        public const int VinesImpact=28, FlamesRelease=18;
+        const int FlamesLower=80;
+
+        static Move TrackOf(Move move)=>move==Move.Vines||move==Move.Flames?Move.Red:move;
+
+        int LastFrame(Move move)=>move==Move.Vines?72:move==Move.Flames?FlamesLower+FlamesRelease:data.tracks[(int)move].frames.Length-1;
+
+        static int SourceFrame(Move move,int frame){
+            if(move==Move.Vines)                      // bổ rìu, giữ rìu cắm đất ngắn hơn chiêu đỏ rồi thu về
+                return frame<=52?Mathf.Min(frame,30):frame+24;
+            if(move==Move.Flames){                    // giơ rìu cháy trên đầu, đứng im, rồi hạ xuống
+                if(frame<=FlamesRelease)return frame;
+                return frame<FlamesLower?FlamesRelease+(frame-FlamesRelease)/2%4:FlamesRelease+FlamesLower-frame;
+            }
+            return frame;
+        }
+        static bool ShowsEffects(Move move,int frame)=>move!=Move.Vines&&(move!=Move.Flames||frame<FlamesLower);
         [Serializable] sealed class Motion {public string[] names; public Tile[] sprites; public Track[] tracks;}
         [Serializable] sealed class Track {public string name; public Pose[] frames;}
         [Serializable] sealed class Pose {public int dx,bg,fg; public Bone[] bones;}
@@ -29,6 +48,8 @@ namespace Woodcutter.Bosses
         [Min(.3f)] public float stunSeconds = 1.5f;
         [Tooltip("Khoảng cách từ hông boss tới người chơi sau khi bị đỡ, để rìu (tầm 1,5 ô) chém tới.")]
         [Min(.5f)] public float counterGap = 1.1f;
+        [Tooltip("Giữ thêm tư thế giơ rìu trước cú lướt vàng (giây), cộng vào 0,4 s có sẵn trong animation.")]
+        [Min(0)] public float yellowChargeHold = .5f;
         public bool IsStunned { get; private set; }
         public event Action<int,Vector3> DashCountered;
         Vector3 recoilStart, recoilEnd;
@@ -292,9 +313,8 @@ namespace Woodcutter.Bosses
             sr.transform.localPosition=new Vector3(sprite.pivot.x-t.px,t.py-t.h+sprite.pivot.y,0)/P;
         }
         public void Sample(Move move,int frame){
-            var frames=data.tracks[(int)move].frames;
-            frame=Mathf.Clamp(frame,0,frames.Length-1);
-            var pose=frames[frame]; OffsetPixels=pose.dx;
+            frame=Mathf.Clamp(frame,0,LastFrame(move));
+            var pose=data.tracks[(int)TrackOf(move)].frames[SourceFrame(move,frame)]; OffsetPixels=pose.dx;
             for(int i=0;i<parts.Length;i++){
                 var b=pose.bones[i];var s=parts[i];var tr=s.transform;
                 tr.SetLocalPositionAndRotation(new Vector3(b.x,b.y,0)/P,Quaternion.Euler(0,0,b.z));
@@ -302,7 +322,14 @@ namespace Woodcutter.Bosses
                 s.sprite=Get(b.s);s.sortingOrder=b.ord;
                 s.color=new Color(1,1,1,b.a);
             }
-            DrawLayer(back,pose.bg);DrawLayer(front,pose.fg);
+            bool effects=ShowsEffects(move,frame);
+            DrawLayer(back,effects?pose.bg:-1);DrawLayer(front,effects?pose.fg:-1);
+            if(move==Move.Vines){
+                // Track đỏ có vân lửa vẽ sẵn trên thân: nhuộm cả người sang xanh lá để không nhầm với đòn bổ lửa.
+                float glow=Mathf.Clamp01(Mathf.Min(frame/5f,(64-frame)/10f));
+                var tint=Color.Lerp(Color.white,new Color(.22f,1f,.5f),glow);
+                foreach(var part in parts)part.color=new Color(tint.r,tint.g,tint.b,part.color.a);
+            }
             Frame=frame;Current=move;
             PoseChanged?.Invoke(move,frame);
         }
@@ -322,6 +349,7 @@ namespace Woodcutter.Bosses
         [ContextMenu("Red • Fire waves")] void Red(){if(Application.isPlaying)TryMove(Move.Red);}
         [ContextMenu("Yellow • Twin slash")] void Yellow(){if(Application.isPlaying)TryMove(Move.Yellow);}
         [ContextMenu("Green • Thorn backstep")] void Green(){if(Application.isPlaying)TryMove(Move.Green);}
+        const int ChargeFrame=11;   // khung cuối trước khi lướt đi
         void Update(){
             if(IsStunned){
                 recovery+=Time.deltaTime;
@@ -337,7 +365,12 @@ namespace Woodcutter.Bosses
             }
             clock+=Time.deltaTime;
             int frame=Mathf.FloorToInt(clock*30+.0001f);
-            int n=data.tracks[(int)Current].frames.Length-1;
+            if(Current==Move.Yellow&&frame>ChargeFrame){
+                // Dừng ở tư thế nạp, đổi qua lại hai khung cuối để ánh rìu vẫn lấp lánh.
+                int resumed=Mathf.FloorToInt((clock-yellowChargeHold)*30+.0001f);
+                frame=resumed>ChargeFrame?resumed:ChargeFrame-frame/3%2;
+            }
+            int n=LastFrame(Current);
             if(Current==Move.Idle){
                 if(turnInPreview&&frame>=15){
                     turnInPreview=false;
@@ -350,7 +383,7 @@ namespace Woodcutter.Bosses
                 if(previewLoop&&frame>=30&&TryMove((Move)(preview%3))){preview++;return;}
                 frame%=n;
             }else if(frame>=n){
-                int distance=data.tracks[(int)Current].frames[n].dx;
+                int distance=data.tracks[(int)TrackOf(Current)].frames[SourceFrame(Current,n)].dx;
                 transform.position=transform.TransformPoint(new Vector3(distance/P,0,0));
                 // Alternate preview directions so repeated backsteps stay within the stage.
                 turnInPreview=previewLoop&&Current==Move.Green;

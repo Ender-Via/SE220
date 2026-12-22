@@ -100,3 +100,8 @@ MonoBehaviour:
   - {fileID: 21350011, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
   - {fileID: 21350012, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
   flashMaterial: {fileID: 2100000, guid: 5fe899a8151e4d2ea69d34d310da94cb, type: 2}
+  fireballSprite: {fileID: 21300000, guid: 621081bf4144ef9bf533399154736846, type: 3}
+  fireDropSprite: {fileID: 21300000, guid: 9f21c3dbecd351a1b227a0e82d3027f8, type: 3}
+  shootSprite: {fileID: 21300000, guid: ca471db1871f4085248b66bf86cc5dff, type: 3}
+  motherRootSprite: {fileID: 21300000, guid: 86f93fd6db565ef59544ba879391c319, type: 3}
+  floorGlowSprite: {fileID: 21300000, guid: ef86b8d4083c5c6e91e940b838a09a62, type: 3}
