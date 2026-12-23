@@ -13,22 +13,25 @@ namespace Woodcutter.Bosses
         public enum Move { Red, Yellow, Green, Idle, Vines, Flames }
         /// <summary>Khung rìu chạm đất của Vines, và khung hai ngọn lửa rời lưỡi rìu của Flames.</summary>
         public const int VinesImpact=28, FlamesRelease=18;
-        const int FlamesLower=80;
+        // Flames: giữ rìu trên đầu tới khung FlamesSwing rồi bổ xuống như chiêu đỏ, hai ngọn lửa chạy dọc sàn.
+        const int FlamesSwing=80;
+        /// <summary>Khung của Flames ứng với khung 0 của phần bổ rìu trong chiêu đỏ, và khung rìu lóe sáng báo trước.</summary>
+        public const int FlamesSlamOffset=FlamesSwing-FlamesRelease, FlamesSlamWarn=FlamesSwing-5;
 
         static Move TrackOf(Move move)=>move==Move.Vines||move==Move.Flames?Move.Red:move;
 
-        int LastFrame(Move move)=>move==Move.Vines?72:move==Move.Flames?FlamesLower+FlamesRelease:data.tracks[(int)move].frames.Length-1;
+        int LastFrame(Move move)=>move==Move.Vines?72:move==Move.Flames?FlamesSlamOffset+data.tracks[(int)Move.Red].frames.Length-1:data.tracks[(int)move].frames.Length-1;
 
         static int SourceFrame(Move move,int frame){
             if(move==Move.Vines)                      // bổ rìu, giữ rìu cắm đất ngắn hơn chiêu đỏ rồi thu về
                 return frame<=52?Mathf.Min(frame,30):frame+24;
-            if(move==Move.Flames){                    // giơ rìu cháy trên đầu, đứng im, rồi hạ xuống
+            if(move==Move.Flames){                    // giơ rìu cháy trên đầu, đứng im, rồi bổ xuống
                 if(frame<=FlamesRelease)return frame;
-                return frame<FlamesLower?FlamesRelease+(frame-FlamesRelease)/2%4:FlamesRelease+FlamesLower-frame;
+                return frame<FlamesSwing?FlamesRelease+(frame-FlamesRelease)/2%4:frame-FlamesSlamOffset;
             }
             return frame;
         }
-        static bool ShowsEffects(Move move,int frame)=>move!=Move.Vines&&(move!=Move.Flames||frame<FlamesLower);
+        static bool ShowsEffects(Move move,int frame)=>move!=Move.Vines;
         [Serializable] sealed class Motion {public string[] names; public Tile[] sprites; public Track[] tracks;}
         [Serializable] sealed class Track {public string name; public Pose[] frames;}
         [Serializable] sealed class Pose {public int dx,bg,fg; public Bone[] bones;}

@@ -81,6 +81,22 @@ namespace Woodcutter.Data
         [Min(.4f)] public float shootWarn = .5f;
         [Min(0)] public float shootHold = .3f;
 
+        [Header("Giai đoạn 1 – Đòn đặc biệt: ba đầu cùng đánh")]
+        [Tooltip("Lõi mở bao lâu sau đòn (giây). Tăng lên nếu quá khó. Làm tròn theo 1 s")]
+        [Min(2)] public float trioRewardSeconds = 3f;
+        [Tooltip("Ba đầu sáng rực bao lâu trước khi đánh (giây)")]
+        [Min(.6f)] public float trioCharge = 1.1f;
+        [Tooltip("Sau lần đầu (lúc xuống nửa máu), cứ mấy lần giằng co thì ra lại")]
+        [Min(1)] public int trioEveryStruggles = 3;
+        [Tooltip("Tường gai chiếm bao nhiêu ô ở mỗi mép sân")]
+        [Min(0)] public float trioWallWidth = 3f;
+        [Tooltip("Số đợt lửa so le, và khoảng cách giữa hai đợt (giây)")]
+        [Min(1)] public int trioFireWaves = 4;
+        [Min(.4f)] public float trioFireInterval = .85f;
+        [Tooltip("Lóe sáng trước mỗi giáo, và giáo sau trễ hơn giáo trước (giây)")]
+        [Min(.4f)] public float trioSpearWarn = .5f;
+        [Min(.2f)] public float trioSpearGap = .8f;
+
         [Header("Giai đoạn 2 – Bóng người tiều phu")]
         [Tooltip("Máu giai đoạn 2 (SRS: 20)")]
         [Min(1)] public int phase2Health = 20;

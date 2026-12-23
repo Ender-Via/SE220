@@ -40,6 +40,8 @@ namespace Woodcutter.Bosses
             // Giai đoạn 2: 4 gọi hai ngọn lửa, 5 nện hàng dây leo. Phím 0 bỏ qua giai đoạn 1.
             if(keys.digit4Key.wasPressedThisFrame)battle.ForceMove(ShadowStoneMoves.Move.Flames);
             if(keys.digit5Key.wasPressedThisFrame)battle.ForceMove(ShadowStoneMoves.Move.Vines);
+            // Đòn đặc biệt: 6 ba đầu cùng đánh (giai đoạn 1).
+            if(keys.digit6Key.wasPressedThisFrame)battle.ForceTrio();
             if(keys.digit0Key.wasPressedThisFrame)battle.SkipFirstPhase();
         }
         void LateUpdate(){

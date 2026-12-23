@@ -18,12 +18,12 @@ namespace Woodcutter.Bosses
 
         /// <summary>Trả về true nếu người chơi thật sự mất máu.</summary>
         public Func<Vector2, DamageType, bool> Strike;
-        public Sprite dropSprite, shootSprite, motherSprite, glowSprite, flameSprite;
+        public Sprite dropSprite, shootSprite, motherSprite, glowSprite, flameSprite, spearSprite;
         public Material material;
         public int sortingLayer;
 
         sealed class Drop { public float x, age, warn; public bool done; public SpriteRenderer body, mark; }
-        sealed class Shoot { public float x, age, warn, hold; public bool done; public SpriteRenderer body, mark; public int step = -1; public float peak = 1; }
+        sealed class Shoot { public float x, age, warn, hold; public bool done; public SpriteRenderer body, mark; public int step = -1; public float peak = 1; public bool wall; }
         readonly List<Drop> drops = new List<Drop>();
         readonly List<Shoot> shoots = new List<Shoot>();
         readonly Dictionary<Sprite, Sprite[]> slices = new Dictionary<Sprite, Sprite[]>();
@@ -100,6 +100,7 @@ namespace Woodcutter.Bosses
             TickMother(dt, playerX, floor, cfg);
             TickShoots(dt, player, floor);
             TickFlames(dt, player, floor);
+            TickFlares(dt);
         }
 
         void TickDrops(float dt, Bounds player, float floor)
@@ -165,7 +166,7 @@ namespace Woodcutter.Bosses
                 if (t < 0 || up < .3f || s.done || !s.body.sprite) continue;
                 float h = s.body.sprite.rect.height / P - 4 / P;
                 var hit = new Bounds(new Vector3(s.x, floor + h * .5f, player.center.z), new Vector3(.6f, h, 1));
-                if (hit.Intersects(player)) s.done = Strike(new Vector2(s.x, floor), DamageType.Normal);
+                if (hit.Intersects(player)) s.done = Strike(new Vector2(s.x, floor), DamageType.Normal) && !s.wall;
             }
         }
 
@@ -178,12 +179,71 @@ namespace Woodcutter.Bosses
                 SpawnShoot(x + dir * i * cfg.spacing, floor, cfg.warn + i * cfg.spacing / cfg.speed, cfg.hold, .78f);
         }
 
+        /// <summary>Tường gai đứng yên tới khi gọi SinkWalls; chạm lúc nào trúng lúc đó.</summary>
+        public void SpawnWall(float x, float floor, float warn)
+        {
+            SpawnShoot(x, floor, warn, 1000);
+            shoots[shoots.Count - 1].wall = true;
+        }
+
+        public void SinkWalls()
+        {
+            foreach (var s in shoots)
+                if (s.wall) s.age = Mathf.Max(s.age, s.warn + ShootRise + s.hold);
+        }
+
+        /// <summary>Rễ mẹ tự héo, dùng khi boss bắt đầu đòn đặc biệt để không chồng quá nhiều thứ.</summary>
+        public void WitherMother()
+        {
+            if (mother) mother.Wither();
+        }
+
+        /// <summary>Giáo vàng treo trên không, chĩa theo người chơi rồi phóng thẳng.</summary>
+        public void SpawnSpear(Vector2 tip, float lockAt, float warn)
+        {
+            if (!glint) glint = Boss2SpearAim.BuildGlint();
+            var f = new Flame
+            {
+                spear = true, from = tip, hover = tip, lockAt = lockAt, warn = warn,
+                body = Make("Summoned spear", spearSprite, 60), flash = Make("Spear glint", glint, 120), streak = Make("Spear streak", glowSprite, 59)
+            };
+            f.reach = (spearSprite.rect.width - spearSprite.pivot.x) / spearSprite.pixelsPerUnit;
+            f.flash.enabled = f.streak.enabled = f.body.enabled = false;
+            flames.Add(f);
+        }
+
+        // Ánh lóe màu ở đầu/rìu để báo đòn đặc biệt.
+        sealed class Flare { public SpriteRenderer body; public float age, life; public Color color; }
+        readonly List<Flare> flares = new List<Flare>();
+
+        public void SpawnFlare(Vector3 at, Color color, float life, float size)
+        {
+            if (!glint) glint = Boss2SpearAim.BuildGlint();
+            var r = Make("Flare", glint, 121);
+            r.transform.position = at;
+            r.transform.localScale = Vector3.one * size;
+            r.color = color;
+            flares.Add(new Flare { body = r, life = life, color = color });
+        }
+
+        void TickFlares(float dt)
+        {
+            for (int i = flares.Count - 1; i >= 0; i--)
+            {
+                var f = flares[i];
+                f.age += dt;
+                if (f.age >= f.life) { Destroy(f.body.gameObject); flares.RemoveAt(i); continue; }
+                f.body.color = new Color(f.color.r, f.color.g, f.color.b, 1 - Mathf.SmoothStep(0, 1, f.age / f.life));
+            }
+        }
+
         // Hai ngọn lửa của giai đoạn 2: bay lên, treo trên cao nhắm theo người chơi, khóa mục tiêu, lóe sáng rồi bổ thẳng xuống.
         sealed class Flame
         {
             public Vector2 from, hover, target, dir;
             public float age, lockAt, warn, strike;
-            public bool locked, done;
+            public bool locked, done, spear;
+            public float reach;   // từ tâm hình tới mũi giáo
             public SpriteRenderer body, flash, streak;
         }
         readonly List<Flame> flames = new List<Flame>();
@@ -214,6 +274,18 @@ namespace Woodcutter.Bosses
             Destroy(f.streak.gameObject);
         }
 
+        const float SpearGrow = .9f, SpearStay = .9f;
+
+        // Kẹp độ cao mục tiêu để đòn luôn cắm xuống sàn, kể cả khi người chơi đang nhảy.
+        static Vector3 AimAt(Bounds player, float floor) => new Vector3(player.center.x, Mathf.Min(player.center.y, floor + 1.6f));
+
+        static void Point(Flame f, Vector2 head, float z)
+        {
+            var p = head - f.dir * f.reach;
+            f.body.transform.position = new Vector3(p.x, p.y, z);
+            f.body.transform.rotation = Quaternion.FromToRotation(Vector3.right, f.dir);
+        }
+
         void TickFlames(float dt, Bounds player, float floor)
         {
             float z = transform.position.z;
@@ -222,6 +294,15 @@ namespace Woodcutter.Bosses
                 var f = flames[i];
                 float before = f.age;
                 f.age += dt;
+                float spearIn = Mathf.Clamp01((f.age - f.lockAt + SpearGrow) / .3f);
+                if (f.spear && f.age < f.lockAt)
+                {
+                    f.body.enabled = spearIn > 0;
+                    f.dir = ((Vector2)AimAt(player, floor) - f.hover).normalized;
+                    f.body.transform.localScale = new Vector3(spearIn, Mathf.Sqrt(spearIn), 1);
+                    Point(f, f.hover, z);
+                    continue;
+                }
                 if (f.age < f.lockAt)
                 {
                     float u = Mathf.Clamp01(f.age / FlameRise);
@@ -235,22 +316,20 @@ namespace Woodcutter.Bosses
                 if (!f.locked)
                 {
                     f.locked = true;
-                    f.hover = f.body.transform.position;
-                    // Kẹp độ cao mục tiêu để ngọn lửa luôn bổ xuống, kể cả khi người chơi đang nhảy.
-                    var aim = new Vector2(player.center.x, Mathf.Min(player.center.y, floor + 1.6f));
-                    f.dir = (aim - f.hover).normalized;
+                    if (!f.spear) f.hover = f.body.transform.position;
+                    f.dir = ((Vector2)AimAt(player, floor) - f.hover).normalized;
                     f.target = f.hover + f.dir * ((floor + .15f - f.hover.y) / f.dir.y);
                     f.strike = Vector2.Distance(f.hover, f.target) / FlameSpeed;
-                    f.body.sprite = flameSprite;
+                    f.body.sprite = f.spear ? spearSprite : flameSprite;
                     f.body.flipX = false;
-                    f.body.transform.rotation = Quaternion.FromToRotation(Vector3.right, f.dir);
+                    f.body.transform.localScale = Vector3.one;
                 }
                 float t = f.age - f.lockAt;
                 if (t < f.warn)
                 {
                     // Lùi nhẹ lấy đà, lóe sáng ở đầu ngọn lửa.
                     var p = f.hover - f.dir * (.35f * Mathf.SmoothStep(0, 1, t / f.warn));
-                    f.body.transform.position = new Vector3(p.x, p.y, z);
+                    Point(f, p, z);
                     float v = t / f.warn, burst = Mathf.SmoothStep(0, 1, v / .16f) * (1 - Mathf.SmoothStep(0, 1, (v - .16f) / .84f));
                     f.flash.enabled = true;
                     f.flash.transform.position = new Vector3(p.x + f.dir.x * .3f, p.y + f.dir.y * .3f, z);
@@ -270,19 +349,22 @@ namespace Woodcutter.Bosses
                     var from = new Vector3(tail.x, tail.y, box.center.z);
                     float length = Vector2.Distance(tail, head);
                     if (box.Contains(from) || length > 0 && box.IntersectRay(new Ray(from, f.dir), out float hit) && hit <= length)
-                        f.done = Strike(head, DamageType.Fire);
+                        f.done = Strike(head, f.spear ? DamageType.Normal : DamageType.Fire);
                 }
-                f.body.transform.position = new Vector3(head.x, head.y, z);
+                Point(f, head, z);
                 float fade = Mathf.Clamp01((t - f.strike) / FlameFade);
-                f.body.enabled = t < f.strike;
+                // Giáo cắm lại trên sàn một lúc, lửa thì tắt ngay.
+                float gone = f.spear ? Mathf.Clamp01((t - f.strike) / SpearStay) : fade;
+                f.body.enabled = f.spear || t < f.strike;
+                if (f.spear) f.body.color = new Color(1, 1, 1, 1 - Mathf.Clamp01(gone * 2 - 1));
                 f.streak.enabled = true;
                 float trail = Vector2.Distance(f.hover, head);
                 var middle = (f.hover + head) * .5f;
                 f.streak.transform.position = new Vector3(middle.x, middle.y, z);
                 f.streak.transform.rotation = Quaternion.FromToRotation(Vector3.right, f.dir);
                 f.streak.transform.localScale = new Vector3(trail / (glowSprite.rect.width / P), 1.6f * (1 - fade), 1);
-                f.streak.color = new Color(1, .62f - .3f * fade, .18f, .85f * (1 - fade));
-                if (fade < 1) continue;
+                f.streak.color = f.spear ? new Color(1, .86f, .4f, .85f * (1 - fade)) : new Color(1, .62f - .3f * fade, .18f, .85f * (1 - fade));
+                if (gone < 1) continue;
                 DestroyFlame(f);
                 flames.RemoveAt(i);
             }
@@ -362,6 +444,8 @@ namespace Woodcutter.Bosses
             foreach (var s in shoots) { Destroy(s.body.gameObject); Destroy(s.mark.gameObject); }
             foreach (var f in flames) DestroyFlame(f);
             flames.Clear();
+            foreach (var f in flares) Destroy(f.body.gameObject);
+            flares.Clear();
             drops.Clear();
             shoots.Clear();
             if (!mother) return;

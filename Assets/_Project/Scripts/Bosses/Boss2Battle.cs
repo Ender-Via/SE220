@@ -23,6 +23,7 @@ namespace Woodcutter.Bosses
         public Material flashMaterial;
         [Header("Hiệu ứng nửa sau mỗi giai đoạn")]
         public Sprite fireballSprite;
+        public Sprite spearSprite;
         public Sprite fireDropSprite;
         public Sprite shootSprite;
         public Sprite motherRootSprite;
@@ -117,7 +118,7 @@ namespace Woodcutter.Bosses
             hazards=new GameObject("Hazards").AddComponent<Boss2Hazards>();
             hazards.transform.SetParent(transform,false);
             hazards.dropSprite=fireDropSprite;hazards.shootSprite=shootSprite;
-            hazards.flameSprite=fireballSprite;hazards.motherSprite=motherRootSprite;hazards.glowSprite=floorGlowSprite;
+            hazards.flameSprite=fireballSprite;hazards.spearSprite=spearSprite;hazards.motherSprite=motherRootSprite;hazards.glowSprite=floorGlowSprite;
             hazards.material=rootMaterial;hazards.sortingLayer=rootSorting;
             hazards.Strike=HazardHit;
             aim.FloorY=transform.position.y;
@@ -431,11 +432,12 @@ namespace Woodcutter.Bosses
                 rootClock+=dt*30f;
                 SpreadRoots(bounds);
             }
+            if(first.IsRallying){RunTrio(dt);return;}
             if(first.IsStruggling){
                 StruggleTime+=dt;struggling=true;ActionName=first.CoreOpen?"Core":"Struggle";
                 Tick=Mathf.FloorToInt(StruggleTime*30);return;
             }
-            if(struggling){struggling=false;StruggleTime=0;cycle++;used=0;chained=-1;movesBeforeStruggle=UnityEngine.Random.Range(S.minMovesBeforeStruggle,Mathf.Max(S.minMovesBeforeStruggle,S.maxMovesBeforeStruggle)+1);wait=Enraged ? S.afterStruggleRest.y:S.afterStruggleRest.x;busy=false;}
+            if(struggling){struggling=false;sinceTrio++;StruggleTime=0;cycle++;used=0;chained=-1;movesBeforeStruggle=UnityEngine.Random.Range(S.minMovesBeforeStruggle,Mathf.Max(S.minMovesBeforeStruggle,S.maxMovesBeforeStruggle)+1);wait=Enraged ? S.afterStruggleRest.y:S.afterStruggleRest.x;busy=false;}
             var state=animator.GetCurrentAnimatorStateInfo(0);
             if(!state.IsName("Idle")){
                 // Tính theo khung của clip (state.length đã chia cho animator.speed).
@@ -466,9 +468,10 @@ namespace Woodcutter.Bosses
                 wait=chained>=0?S.chainRest:Enraged?UnityEngine.Random.Range(S.enragedRestRange.x,S.enragedRestRange.y):UnityEngine.Random.Range(S.restRange.x,S.restRange.y);
             }
             // Chờ sóng rễ và lửa con hết rồi mới ra chiêu tiếp (rễ mẹ thì vẫn đứng đó).
-            if(spreading||hazards.Raining)return;
+            if(spreading||hazards.Raining||first.StruggleQueued)return;
             if((wait-=dt)>0 || animator.IsInTransition(0))return;
             if(skipFirst){skipFirst=false;first.SkipPhase();return;}
+            if(TrioDue()){BeginTrio();return;}
             if(forcedArt<0&&used>=movesBeforeStruggle){first.QueueStruggle();return;}
             int choice=chained>=0?chained:PickArt(Mathf.Abs(target.transform.position.x-RingX));
             chained=-1;
@@ -489,6 +492,61 @@ namespace Woodcutter.Bosses
             if(choice==SkyFire){skyClock=0;skyCount=0;lastDropX=RingX;launcher.BeginSkyCast(S.skyFireSeconds,transform.position.y);}
             if(choice==0)launcher.BeginCast(target.transform,arenaHalfWidth,transform.position.y);
             animator.Play(ActionName,0,0);
+        }
+
+        // ---- Đòn đặc biệt giai đoạn 1: ba đầu cùng đánh ----
+        // Gai bịt hai mép sân → lửa so le từng đợt → hai giáo → kiệt sức, lõi mở.
+        static readonly Color[] StoneFlare={new Color(1f,.4f,.3f),new Color(1f,.85f,.35f),new Color(.35f,1f,.55f)};
+        bool trioDone, forcedTrio; int sinceTrio, trioStep; float trioClock;
+        public void ForceTrio()=>forcedTrio=true;
+        bool TrioDue()=>forcedTrio||Enraged&&(!trioDone||sinceTrio>=S.trioEveryStruggles);
+
+        void BeginTrio(){
+            forcedTrio=false;trioDone=true;sinceTrio=0;trioStep=0;trioClock=0;
+            chained=-1;hitMask=0;
+            hazards.WitherMother();
+            first.BeginRally();
+        }
+
+        void RunTrio(float dt){
+            trioClock+=dt;ActionName="Trio";Tick=Mathf.FloorToInt(trioClock*30);
+            float floor=transform.position.y, inner=arenaHalfWidth-S.trioWallWidth;
+            float fire=S.trioCharge+.5f, spears=fire+S.trioFireWaves*S.trioFireInterval+.35f;
+            float end=spears+S.trioSpearGap+S.trioSpearWarn+.55f;
+            // Ba đầu lóe sáng lần lượt trong lúc nạp.
+            if(trioStep<3){
+                if(trioClock>=.3f+.22f*trioStep){hazards.SpawnFlare(first.HeadPosition(trioStep),StoneFlare[trioStep],.5f,.8f);trioStep++;}
+            }else if(trioStep==3){
+                if(trioClock>=S.trioCharge){
+                    for(float x=arenaHalfWidth-.4f;x>inner;x-=1.1f){
+                        hazards.SpawnWall(RingX+x,floor,.8f);hazards.SpawnWall(RingX-x,floor,.8f);
+                    }
+                    trioStep++;
+                }
+            }else if(trioStep<4+S.trioFireWaves){
+                int wave=trioStep-4;
+                if(trioClock>=fire+wave*S.trioFireInterval){
+                    // Cột lửa so le: đợt sau rơi đúng chỗ đứng an toàn của đợt trước.
+                    const float gap=2.1f;
+                    int half=Mathf.FloorToInt(inner/gap);
+                    for(int k=-half;k<=half;k++)
+                        if(((k+wave)&1)==0)hazards.SpawnDrop(RingX+k*gap,floor,S.skyFireWarn);
+                    trioStep++;
+                }
+            }else if(trioStep==4+S.trioFireWaves){
+                if(trioClock>=spears-.9f){
+                    bool left=target.transform.position.x>RingX;   // giáo đầu từ phía xa người chơi
+                    for(int i=0;i<2;i++){
+                        var hand=first.HandPosition(i==0?left:!left);
+                        hazards.SpawnSpear(new Vector2(hand.x,hand.y+.9f),.9f+i*S.trioSpearGap,S.trioSpearWarn);
+                    }
+                    trioStep++;
+                }
+            }else if(trioClock>=end){
+                hazards.SinkWalls();
+                first.EndRally();
+                first.QueueExhaustion(S.trioRewardSeconds,2);
+            }
         }
 
         // Nửa sau giai đoạn 2 (bóng tiều phu còn ≤ nửa máu).
@@ -587,22 +645,30 @@ namespace Woodcutter.Bosses
 
         // Phần tấn công rời khỏi thân của Vines và Flames, thả ra đúng khung animation.
         void Cast(Move move,int frame){
-            if(casted||frame<(move==Move.Vines?ShadowStoneMoves.VinesImpact:ShadowStoneMoves.FlamesRelease))return;
-            if(move!=Move.Vines&&move!=Move.Flames)return;
-            casted=true;
             var tr=Shadow.transform;
+            // Rìu lóe sáng báo cú bổ kết thúc đòn gọi lửa.
+            if(move==Move.Flames&&!slamWarned&&frame>=ShadowStoneMoves.FlamesSlamWarn){
+                slamWarned=true;
+                hazards.SpawnFlare(tr.TransformPoint(new Vector3(1.2f,3.2f,0)),StoneFlare[0],.4f,.75f);
+            }
+            bool slam=move==Move.Vines;
+            if(casted||frame<(slam?ShadowStoneMoves.VinesImpact:ShadowStoneMoves.FlamesRelease))return;
+            if(!slam&&move!=Move.Flames)return;
+            casted=true;
             float floor=transform.position.y;
-            if(move==Move.Vines)
-                hazards.SpawnVines(tr.TransformPoint(Vector3.left*2.6f).x,floor,-Mathf.Sign(tr.localScale.x),new Boss2VineSettings{
-                    warn=S.vineWarn,hold=S.vineHold,spacing=S.vineSpacing,speed=S.vineSpeed,halfWidth=arenaHalfWidth});
+            if(slam){
+                var vines=new Boss2VineSettings{warn=S.vineWarn,hold=S.vineHold,spacing=S.vineSpacing,speed=S.vineSpeed,halfWidth=arenaHalfWidth};
+                float facing=-Mathf.Sign(tr.localScale.x), x=tr.TransformPoint(Vector3.left*2.6f).x;
+                hazards.SpawnVines(x,floor,facing,vines);
+            }
             else
                 hazards.SpawnFlames(tr.TransformPoint(new Vector3(-.5f,3.1f,0)),BodyX,floor,new Boss2FlameSettings{
                     height=S.flameHeight,warn=S.flameWarn,gap=S.flameGap});
         }
-        bool casted;
+        bool casted, slamWarned;
 
         void BeginMove(Move move){
-            casted=false;
+            casted=slamWarned=false;
             repeats=Colour(move)==Colour(lastMove)?repeats+1:1;
             lastMove=move;ActionName=move.ToString();previousFrame=0;hitMask=0;busy=true;
             if(move==Move.Green)lastReaction=Time.time;
@@ -617,10 +683,12 @@ namespace Woodcutter.Bosses
             float half=b.extents.x*32;
             if(feet < -55)return;
             for(int f=previousFrame;f<=frame;f++){
-                if(m==Move.Red && f>=28&&f<=77){
+                // Flames kết thúc bằng đúng cú bổ rìu của Red.
+                int r=m==Move.Flames?f-ShadowStoneMoves.FlamesSlamOffset:f;
+                if((m==Move.Red||m==Move.Flames) && r>=28&&r<=77){
                     float range=Mathf.Abs(x+68);
-                    if((f<=31&&range<half+15&&feet<55)||
-                       (Mathf.Abs(range-(4+(f-28)*5.35f))<half+11&&feet<32))
+                    if((r<=31&&range<half+15&&feet<55)||
+                       (Mathf.Abs(range-(4+(r-28)*5.35f))<half+11&&feet<32))
                         Hurt(1,tr.TransformPoint(Vector3.left*2.125f),DamageType.Fire);
                 }
                 // Nhát nện của Vines trúng cả người đứng ngay dưới lưỡi rìu.

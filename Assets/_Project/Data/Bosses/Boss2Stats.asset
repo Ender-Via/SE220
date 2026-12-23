@@ -43,6 +43,14 @@ MonoBehaviour:
   shootSpacing: 1.1
   shootWarn: 0.5
   shootHold: 0.3
+  trioRewardSeconds: 3
+  trioCharge: 1.1
+  trioEveryStruggles: 3
+  trioWallWidth: 3
+  trioFireWaves: 4
+  trioFireInterval: 0.85
+  trioSpearWarn: 0.5
+  trioSpearGap: 0.8
   phase2Health: 20
   phase2Rest: 0.68
   repeatWeight: 0.35

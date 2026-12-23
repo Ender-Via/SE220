@@ -35,7 +35,7 @@ namespace Woodcutter.Bosses
         // Khung 114 và 144 gần như trùng tư thế, nên đoạn này lặp liền mạch để kéo dài lúc lõi mở.
         const int LoopStart = 114, LoopLength = 30, LoopEnd = LoopStart + LoopLength;
 
-        int ExtraFrames => Mathf.Max(0, Mathf.RoundToInt((coreOpenSeconds - 2f) * Fps / LoopLength)) * LoopLength;
+        int ExtraFrames => Mathf.Max(0, Mathf.RoundToInt(((rewardSeconds > 0 ? rewardSeconds : coreOpenSeconds) - 2f) * Fps / LoopLength)) * LoopLength;
 
         int PoseFrame(int raw, int extra)
         {
@@ -121,14 +121,70 @@ namespace Woodcutter.Bosses
             drivenByBattle = true;
         }
 
+        public bool StruggleQueued => queued;
         [ContextMenu("Queue struggle in Play Mode")]
         public void QueueStruggle()
         {
             if (Application.isPlaying && !IsStruggling && Health > 0) queued = true;
         }
 
+        // Sau đòn ba đầu: boss kiệt sức, hai tay sụp vào nhau nhanh hơn rồi lõi mở trong rewardSeconds.
+        float rewardSeconds, leadSpeed = 1;
+        public void QueueExhaustion(float coreSeconds, float speedUp)
+        {
+            rewardSeconds = Mathf.Max(2, coreSeconds);
+            leadSpeed = Mathf.Max(1, speedUp);
+            queued = true;
+        }
+
+        /// <summary>Đòn ba đầu: cả ba đầu và hai tay sáng rực, hai tay giơ cao, cho tới khi gọi EndRally.</summary>
+        public bool IsRallying { get; private set; }
+        const float RallyRaise = .5f, RallyLower = .4f;
+        float rallyTime, rallyEnd;
+        // Góc tay giơ cao của tay phải (bắp tay, cẳng tay, bàn tay), lấy theo tư thế cầm giáo; tay trái đối xứng.
+        static readonly float[] RaisedArm = { 73, -74, 36 };
+
+        public void BeginRally()
+        {
+            if (IsRallying || IsStruggling || Health <= 0) return;
+            IsRallying = true;
+            rallyTime = 0;
+            rallyEnd = float.MaxValue;
+            speed = animator.speed;
+            animator.speed = 0;
+        }
+
+        public void EndRally() => rallyEnd = Mathf.Min(rallyEnd, rallyTime + RallyLower);
+
+        public Vector3 HeadPosition(int head) => parts[head].bounds.center;
+        public Vector3 HandPosition(bool left) => parts[left ? 5 : 8].bounds.center;
+
+        void PoseRally()
+        {
+            rallyTime += Time.deltaTime;
+            if (rallyTime >= rallyEnd) { StopRally(); return; }
+            float lift = Mathf.SmoothStep(0, 1, rallyTime / RallyRaise) * Mathf.SmoothStep(0, 1, (rallyEnd - rallyTime) / RallyLower);
+            int level = Mathf.Clamp(Mathf.RoundToInt(lift * (7.2f + .8f * Mathf.Sin(rallyTime * 11))), 0, 8);
+            chest.localPosition = chestPosition + Vector3.up * (Mathf.Round(1.5f * lift * Mathf.Sin(rallyTime * 23)) / Ppu);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                parts[i].sprite = level == 0 ? idle[i] : sprites[8 * i + level - 1];
+                if (i < 3 || i > 8) continue;
+                float angle = RaisedArm[(i - 3) % 3] * (i < 6 ? -1 : 1);
+                parts[i].transform.localRotation = Quaternion.Slerp(rotations[i], Quaternion.Euler(0, 0, angle), lift);
+            }
+        }
+
+        void StopRally()
+        {
+            if (!IsRallying) return;
+            IsRallying = false;
+            RestorePose();
+        }
+
         void LateUpdate()
         {
+            if (IsRallying) { PoseRally(); return; }
             if (!IsStruggling)
             {
                 if (!animator.isActiveAndEnabled || Health <= 0) return;
@@ -154,7 +210,7 @@ namespace Woodcutter.Bosses
             int raw = Mathf.FloorToInt(elapsed * Fps + .0001f);
             int extra = ExtraFrames;
             int frame = PoseFrame(raw, extra);
-            elapsed += Time.deltaTime;
+            elapsed += Time.deltaTime * (raw < Open ? leadSpeed : 1);
             if (raw - extra >= poses.Length - 1) { Finish(); return; }
             // Animator can write Idle even at zero speed. Reapply the current pose
             // every render frame, including hit-stop and frames between 30 Hz samples.
@@ -199,13 +255,18 @@ namespace Woodcutter.Bosses
         public void SkipPhase()
         {
             if (Health <= 0) return;
+            StopRally();
             Finish();
             Health = 0;
             HealthChanged?.Invoke(0);
             PhaseCleared?.Invoke();
         }
 
-        void OnDisable() => Finish();
+        void OnDisable()
+        {
+            StopRally();
+            Finish();
+        }
 
         void Finish()
         {
@@ -213,6 +274,13 @@ namespace Woodcutter.Bosses
             IsStruggling = false;
             hitbox.enabled = false;
             core.sprite = sparks.sprite = null;
+            rewardSeconds = 0;
+            leadSpeed = 1;
+            RestorePose();
+        }
+
+        void RestorePose()
+        {
             chest.localPosition = chestPosition;
             for (int i = 0; i < parts.Length; i++)
             {

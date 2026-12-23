@@ -15,9 +15,14 @@ namespace Woodcutter.Bosses
         public bool TakeDamage(DamageData hit)
         {
             if (Cut || hit.Amount <= 0) return false;
+            Wither();
+            return true;
+        }
+
+        public void Wither()
+        {
             Cut = true;
             Box.enabled = false;
-            return true;
         }
     }
 }
