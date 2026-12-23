@@ -308,7 +308,7 @@ Một sinh vật băng khổng lồ ôm viên đá vàng. Kiểm tra: chiến đ
 
 ### 6.3 Boss cuối – Bóng của nhóm phiêu lưu
 
-Khối bóng đen quấn quanh gốc cây cội nguồn, sinh ra từ lòng tham của nhóm phiêu lưu ngày trước. Kiểm tra: tất cả năng lực. Máu: 20 mỗi giai đoạn (tổng 40). Tổng 12 chiêu, tái sử dụng code và VFX năng lực của người chơi.
+Khối bóng đen quấn quanh gốc cây cội nguồn, sinh ra từ lòng tham của nhóm phiêu lưu ngày trước. Kiểm tra: tất cả năng lực. Máu: 20 mỗi giai đoạn (tổng 40). Tổng 13 chiêu, tái sử dụng code và VFX năng lực của người chơi.
 
 **Giai đoạn 1 – Những người cầm đá.** Một khối bóng có 3 cánh tay, mỗi tay là bóng một người từng giữ một viên đá. Tay đổi màu tương ứng khi ra chiêu; các tay thỉnh thoảng giằng co nhau, tạo khoảng hở để người chơi tấn công.
 
@@ -327,6 +327,14 @@ Khối bóng đen quấn quanh gốc cây cội nguồn, sinh ra từ lòng tham
 | Tay vàng – hai giáo: truyền tay xong, tay trống mọc thêm cây thứ hai; hai tay đổi giáo ngẫu nhiên 1–3 lần rồi ném lần lượt, cây còn lại có 50% được truyền sang tay kia trước khi ném | Mũi giáo lóe sáng 0,45 giây trước mỗi cú ném | Nhìn mũi giáo lóe để biết tay nào ném, né hai lần | Chiêu ném giáo |
 | Tay xanh – rễ mẹ: một rễ to mọc ở phía xa người chơi, cứ 2,2 giây gọi 3 chồi đâm lên quanh chỗ người chơi đứng, kể cả khi boss đang ra chiêu khác | Sàn sáng xanh 0,6 giây (rễ mẹ), 0,5 giây (mỗi chồi) | Băng qua sân chém rễ mẹ 1 nhát là héo; không chém thì nó đứng mãi | Gai của bóng tiều phu |
 
+**Đòn đặc biệt giai đoạn 1 – Ba đầu cùng đánh.** Ra ngay khi boss xuống còn 50% máu, sau đó cứ 3 lần giằng co ra lại 1 lần. Rễ mẹ còn sống thì héo khi đòn bắt đầu.
+
+1. Báo hiệu: cả ba đầu sáng rực, hai tay giơ cao 1,1 giây (khác giằng co: hai tay không quay vào nhau).
+2. Đầu xanh: gai mọc bịt 3 ô ở mỗi mép sân, sàn sáng xanh 0,8 giây trước khi mọc; gai đứng tới hết đòn.
+3. Đầu đỏ: 4 đợt lửa rơi so le, cách nhau 0,85 giây; đợt sau rơi vào chỗ an toàn của đợt trước.
+4. Đầu vàng: hai giáo phóng lần lượt cách nhau 0,8 giây, mũi giáo lóe sáng 0,5 giây sau khi khóa mục tiêu.
+5. Phần thưởng: boss kiệt sức, hai tay sụp xuống, lõi mở 3 giây.
+
 **Giai đoạn 2 – Bóng người tiều phu.** Khối bóng tan ra, để lại một bóng người cầm đúng chiếc rìu có cán từ cây cội nguồn. Nó dùng bộ chiêu giống người chơi, mỗi chiêu mang thêm sức mạnh của một viên đá, tượng trưng cho sự thờ ơ và khúc cây ông đã mang đi.
 
 | Chiêu | Báo hiệu | Cách đối phó | Tái sử dụng |
@@ -342,7 +350,7 @@ Bóng chọn chiêu ngẫu nhiên; màu vừa dùng ít gặp lại hơn và kh�
 | Biến thể | Báo hiệu | Cách đối phó | Tái sử dụng |
 | --- | --- | --- | --- |
 | Đá xanh – hàng dây leo: nện rìu, dây leo mọc nối nhau dọc sàn về phía người chơi tới mép sân | Rìu ngả xanh 0,9 giây; sàn sáng xanh 0,45 giây ở từng chỗ mọc | Nhảy hoặc lăn xuyên qua hàng dây leo | Animation đòn nặng, gai của bóng tiều phu |
-| Đá đỏ – hai ngọn lửa: đứng im giơ rìu, hai ngọn lửa bay lên cao rồi lần lượt bổ thẳng xuống người chơi | Mỗi ngọn lóe sáng 0,45 giây sau khi khóa mục tiêu | Rời chỗ khi lửa lóe sáng; lúc này bóng đứng im nên chém được | Cách khóa mục tiêu của chiêu ném giáo |
+| Đá đỏ – hai ngọn lửa: đứng im giơ rìu, hai ngọn lửa bay lên cao rồi lần lượt bổ thẳng xuống người chơi; sau đó bổ rìu, hai ngọn lửa chạy dọc sàn sang hai bên như đòn nặng | Mỗi ngọn lóe sáng 0,45 giây sau khi khóa mục tiêu; rìu lóe đỏ 0,5 giây trước cú bổ | Rời chỗ khi lửa lóe sáng, bóng đứng im nên chém được; rìu lóe thì chuẩn bị nhảy qua sóng lửa | Cách khóa mục tiêu của chiêu ném giáo, sóng lửa của đòn nặng |
 
 Khi bóng tiều phu bị hạ, nó không chết mà quỳ xuống, đặt rìu xuống đất rồi tan biến, dẫn vào ending.
 
