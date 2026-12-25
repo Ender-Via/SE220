@@ -314,7 +314,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8691305802515848695, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: targetDoorId
-      value: Left
+      value: Down
       objectReference: {fileID: 0}
     - target: {fileID: 8691305802515848695, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: targetRoomId

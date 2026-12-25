@@ -377,7 +377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8691305802515848695, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: targetDoorId
-      value: Down
+      value: Left
       objectReference: {fileID: 0}
     - target: {fileID: 8691305802515848695, guid: 030c1afebca42ca46a646df56152b8db, type: 3}
       propertyPath: targetRoomId
@@ -48250,6 +48250,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1269664386}
     m_Modifications:
+    - target: {fileID: 959750721289423888, guid: dfc07e7617f74e3489772e418d14405f, type: 3}
+      propertyPath: localId
+      value: ice_01
+      objectReference: {fileID: 0}
     - target: {fileID: 2257177838470516543, guid: dfc07e7617f74e3489772e418d14405f, type: 3}
       propertyPath: m_LocalScale.x
       value: 5
@@ -48336,6 +48340,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1269664386}
     m_Modifications:
+    - target: {fileID: 959750721289423888, guid: dfc07e7617f74e3489772e418d14405f, type: 3}
+      propertyPath: localId
+      value: ice_03
+      objectReference: {fileID: 0}
     - target: {fileID: 2257177838470516543, guid: dfc07e7617f74e3489772e418d14405f, type: 3}
       propertyPath: m_LocalScale.x
       value: 5
@@ -49225,6 +49233,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1269664386}
     m_Modifications:
+    - target: {fileID: 959750721289423888, guid: dfc07e7617f74e3489772e418d14405f, type: 3}
+      propertyPath: localId
+      value: ice_02
+      objectReference: {fileID: 0}
     - target: {fileID: 2257177838470516543, guid: dfc07e7617f74e3489772e418d14405f, type: 3}
       propertyPath: m_LocalScale.x
       value: 5
