@@ -315,7 +315,7 @@ Khối bóng đen quấn quanh gốc cây cội nguồn, sinh ra từ lòng tham
 | Chiêu | Báo hiệu | Cách đối phó | Tái sử dụng |
 | --- | --- | --- | --- |
 | Tay đỏ: ném 3 cầu lửa theo vòng cung | Tay đỏ rực lên 0,6 giây | Lăn/dash qua khe giữa các cầu | VFX rìu lửa |
-| Tay vàng: lao dash xuyên màn hình | Vệt sáng vàng vẽ đường lao 0,5 giây | Nhảy hoặc lăn khỏi đường lao | Code dash |
+| Tay vàng: ném giáo vào chỗ người chơi đứng | Giơ giáo ngắm theo người chơi, khóa mục tiêu rồi mũi giáo lóe sáng 0,45 giây | Rời khỏi chỗ bị khóa khi mũi giáo lóe sáng | – |
 | Tay xanh: rễ đâm lên theo hàng | Đất nứt xanh 0,5 giây | Dash qua hoặc đứng trên bệ hạt | Hiệu ứng gieo hạt |
 | Giằng co: 2 tay khóa nhau 4 giây | Các tay quay vào nhau | Chém vào lõi (cửa sổ sát thương) | – |
 
