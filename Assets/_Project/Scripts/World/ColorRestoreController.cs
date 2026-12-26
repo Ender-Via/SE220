@@ -189,6 +189,21 @@ namespace Woodcutter.World
             return count;
         }
 
+        /// <summary>Ghi các vòng giữ màu (đống lửa đã thắp), trả về tổng số vùng đã ghi.</summary>
+        private int WriteAuras(int count)
+        {
+            foreach (StoneColorAura aura in StoneColorAura.Active)
+            {
+                if (count >= MaxZones - 2) break; // chừa chỗ cho vùng của phòng
+                if (aura == null || aura.CurrentRadius <= 0f) continue;
+                Vector2 hue = settings.HueOf(aura.Stone);
+                Vector2 c = aura.Center;
+                zoneColors[count] = new Vector4(1f, 1f, hue.x, hue.y);
+                zoneData[count++] = new Vector4(c.x, c.y, aura.CurrentRadius, 0f);
+            }
+            return count;
+        }
+
         /// <summary>Hồi màu toàn cảnh ở ending (FR-NAR-04). Trả về thời gian hiệu ứng.</summary>
         public float PlayGlobalRestore()
         {
@@ -226,7 +241,7 @@ namespace Woodcutter.World
         {
             TrySubscribe();
 
-            int count = WritePulses();
+            int count = WriteAuras(WritePulses());
             foreach (ColorRestoreZone z in ColorRestoreZone.ActiveZones)
             {
                 if (z == null || z.CurrentRadius <= 0f) continue;
