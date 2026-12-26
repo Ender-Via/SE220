@@ -20,6 +20,7 @@ File duy nhất ghi nguồn, giấy phép và ghi công cho mọi asset không d
 | [Tileset hầm băng](#34-tileset-hầm-băng) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Tileset khu 2 |
 | [Boss 1 – giáp giai đoạn 2](#35-boss-1--giáp-giai-đoạn-2) | AI (hình do nhóm cung cấp) | Nhóm sở hữu | Không cần | Boss 1 |
 | [Boss 1 – gai băng, sóng băng, thanh máu boss](#36-boss-1--gai-băng-sóng-băng-thanh-máu-boss) | Claude Code (AI, vẽ bằng script) | Nhóm sở hữu | Không cần | Boss 1, HUD |
+| [Boss cuối – Bóng của nhóm phiêu lưu](#37-boss-cuối--bóng-của-nhóm-phiêu-lưu) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Boss cuối (R3-05) |
 
 ## 2. Asset bên thứ ba
 
@@ -127,6 +128,18 @@ Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (m
 
 - **Ngày tạo:** 2026-12-06. Claude Code (Anthropic) vẽ bằng script Python (PIL), dựa trên bảng màu của sprite Boss 1. Nhóm sở hữu nội dung.
 - **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss1/SPR_Boss1_Icicle.png`, `SPR_Boss1_IceWave.png`; `Assets/_Project/Art/UI/HUD/SPR_UI_BossBar_Frame.png`, `_Fill.png`, `_Solid.png`.
+
+### 3.7. Boss cuối – Bóng của nhóm phiêu lưu
+
+- **Tạo bằng:** ChatGPT, theo prompt của LEAD. **Ngày tạo:** 2026-12.
+- **Bản gốc / prompt:** `fused-shadow-boss-prompt.txt`, `fused-shadow-boss-v2-prompt.txt`, `fused-shadow-boss-rig/` (ngoài repo, máy LEAD).
+- **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss2/`
+  - `Parts/`: thân khối bóng 3 đầu, tay, rễ sàn (giai đoạn 1).
+  - `Attacks/`: cầu lửa, giáo vàng, rễ/gai, hiệu ứng sáng xanh, giằng co.
+  - `Attacks/SPR_Boss2_MotherRoot`, `FireDrop`, `FloorGlow`: rễ mẹ, lửa con, vệt sáng dưới sàn, Claude (AI) vẽ bằng script.
+  - `Shadow25/`: bóng ông tiều phu cầm rìu (giai đoạn 2).
+  - `ShadowStones/`: hiệu ứng 3 viên đá của bóng.
+- **Nền sandbox:** `Assets/_Project/Scenes/Sandbox/BossDuelForest.png` chỉ dùng trong scene thử `Sandbox_Boss2_Duel`.
 
 ## 4. Dòng credits đề xuất trong game
 

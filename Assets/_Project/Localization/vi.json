@@ -44,6 +44,15 @@
     { "key": "intro.next.objective", "value": "Đi sâu vào rừng." },
 
     { "key": "boss.boss1.name", "value": "Người gác vách băng" },
+    { "key": "boss.boss2.name", "value": "Bóng của nhóm phiêu lưu" },
+    { "key": "boss.boss2.phase1", "value": "Ba linh hồn" },
+    { "key": "boss.boss2.phase2", "value": "Bóng tiều phu" },
+    { "key": "boss.boss2.shifting", "value": "Chuyển dạng" },
+    { "key": "boss.boss2.core_open", "value": "Lõi mở" },
+    { "key": "boss.boss2.staggered", "value": "Phá thế" },
+    { "key": "practice.player", "value": "Tiều phu" },
+    { "key": "practice.win", "value": "Chiến thắng" },
+    { "key": "practice.lose", "value": "Thất bại" },
 
     { "key": "ending.missing_stones", "value": "Phiến đá có ba hốc trống. Vẫn còn thiếu đá." },
     { "key": "ending.tree_silent", "value": "Ba viên đá đã về chỗ cũ. Nhưng cây vẫn im lìm." },
