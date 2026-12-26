@@ -19,6 +19,47 @@ namespace Woodcutter.Data
         [Tooltip("Thời gian hồi màu toàn cảnh ở ending (giây, FR-NAR-04).")]
         [Min(0.1f)] public float endingRestoreDuration = 4f;
 
+        [Header("Kiểu hồi màu khi nhận đá")]
+        [Tooltip("Bật: chỉ những thứ cùng màu viên đá hiện màu, giữ một lúc rồi phai về xám; màu chỉ trở lại hẳn ở ending.\n" +
+                 "Tắt: cả vùng của viên đá có đủ màu và giữ luôn (FR-NAR-02 bản SRS v1.1).")]
+        public bool temporaryStoneColor = true;
+
+        [Tooltip("Thời gian giữ màu sau khi loang xong, trước khi phai (giây).")]
+        [Min(0f)] public float holdDuration = 1.5f;
+
+        [Tooltip("Thời gian phai dần về xám (giây).")]
+        [Min(0.1f)] public float fadeOutDuration = 2.5f;
+
+        [Header("Khi dùng năng lực của đá (rìu lửa, dash, gieo hạt)")]
+        [Tooltip("Bán kính quanh nhân vật mà vật cùng màu đá hiện lại màu (ô). 0 = tắt.")]
+        [Min(0f)] public float abilityRadius = 7f;
+        [Tooltip("Thời gian loang ra (giây).")]
+        [Min(0.01f)] public float abilityGrowDuration = 0.12f;
+        [Tooltip("Thời gian giữ màu (giây).")]
+        [Min(0f)] public float abilityHoldDuration = 0.6f;
+        [Tooltip("Thời gian phai về xám (giây).")]
+        [Min(0.01f)] public float abilityFadeDuration = 1.2f;
+
+        // Shader tính hue trên màu tuyến tính (linear) nên lệch so với bảng chọn màu: vàng ≈ 0,11 chứ không phải 0,13
+        [Header("Thế nào là cùng màu viên đá")]
+        [Tooltip("Sắc độ tính là cùng màu đá đỏ: X = tâm hue (0–1), Y = bề rộng mỗi bên. Gồm cả cam để ngọn lửa đủ màu.")]
+        public Vector2 redHue = new Vector2(0.015f, 0.085f);
+        [Tooltip("Sắc độ tính là cùng màu đá vàng.")]
+        public Vector2 yellowHue = new Vector2(0.11f, 0.06f);
+        [Tooltip("Sắc độ tính là cùng màu đá xanh lá.")]
+        public Vector2 greenHue = new Vector2(0.32f, 0.13f);
+
+        /// <summary>Khoảng sắc độ của viên đá (x = tâm, y = bề rộng mỗi bên).</summary>
+        public Vector2 HueOf(Woodcutter.World.StoneType stone)
+        {
+            switch (stone)
+            {
+                case Woodcutter.World.StoneType.Yellow: return yellowHue;
+                case Woodcutter.World.StoneType.Green: return greenHue;
+                default: return redHue;
+            }
+        }
+
         [Header("Mép vòng màu (\"mực thấm giấy\")")]
         [Tooltip("Độ mềm của mép vòng màu (ô).")]
         [Min(0.01f)] public float edgeSoftness = 1.5f;

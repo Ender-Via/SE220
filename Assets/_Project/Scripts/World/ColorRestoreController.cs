@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Woodcutter.Data;
@@ -21,6 +22,9 @@ namespace Woodcutter.World
         /// <summary>Số vùng tối đa cùng lúc, khớp CR_MAX_ZONES trong ColorRestore.hlsl.</summary>
         public const int MaxZones = 16;
 
+        /// <summary>Thời gian vùng năng lực chạy theo nhân vật (giây), đủ cho một lần dash 0,2 s.</summary>
+        private const float PulseFollowTime = 0.25f;
+
         public static ColorRestoreController Instance { get; private set; }
 
         [SerializeField] private ColorRestoreSettingsSO settings;
@@ -31,12 +35,15 @@ namespace Woodcutter.World
         private static readonly int EnabledId = Shader.PropertyToID("_CR_Enabled");
         private static readonly int CameraRectId = Shader.PropertyToID("_CR_CameraRect");
         private static readonly int ZonesId = Shader.PropertyToID("_CR_Zones");
+        private static readonly int ZoneColorsId = Shader.PropertyToID("_CR_ZoneColors");
         private static readonly int ZoneCountId = Shader.PropertyToID("_CR_ZoneCount");
         private static readonly int ParamsId = Shader.PropertyToID("_CR_Params");
         private static readonly int GrayTintId = Shader.PropertyToID("_CR_GrayTint");
         private static readonly int IceKeepId = Shader.PropertyToID("_CR_IceKeep");
 
         private readonly Vector4[] zoneData = new Vector4[MaxZones];
+        private readonly Vector4[] zoneColors = new Vector4[MaxZones];
+        private readonly List<AbilityPulse> pulses = new List<AbilityPulse>();
         private GameProgress subscribedProgress;
         private Coroutine globalRoutine;
         private bool warnedTooManyZones;
@@ -119,10 +126,67 @@ namespace Woodcutter.World
         {
             foreach (ColorRestoreZone z in ColorRestoreZone.ActiveZones)
             {
-                if (z == null || z.StoneId != stoneId) continue;
+                if (z == null) continue;
+
+                // Kiểu tạm thời: phòng đang đứng hiện màu của viên đá vừa nhận, dù vùng đặt cho viên nào
+                if (settings.temporaryStoneColor)
+                {
+                    z.PlayTemporary(StoneTypeExtensions.FromId(stoneId), settings.restoreDuration, settings.restoreCurve,
+                        settings.holdDuration, settings.fadeOutDuration);
+                    continue;
+                }
+
+                if (z.StoneId != stoneId) continue;
                 z.PlayRestore(settings.restoreDuration, settings.restoreCurve);
             }
             return settings.restoreDuration;
+        }
+
+        /// <summary>Vùng màu ngắn quanh nhân vật khi dùng năng lực của viên đá.</summary>
+        private class AbilityPulse
+        {
+            public StoneType stone;
+            public Transform target;
+            public Vector2 offset, start, end;
+            public float age;
+        }
+
+        /// <summary>
+        /// Dùng năng lực: những thứ cùng màu <paramref name="stone"/> quanh <paramref name="target"/> hiện màu rồi phai.
+        /// Trong lúc loang và giữ, tâm vùng nằm giữa chỗ bắt đầu và chỗ đang đứng nên phủ được cả đường dash.
+        /// </summary>
+        public void PlayAbilityPulse(StoneType stone, Transform target, Vector2 offset)
+        {
+            if (!settings.temporaryStoneColor || settings.abilityRadius <= 0f || target == null) return;
+            Vector2 p = (Vector2)target.position + offset;
+            pulses.Add(new AbilityPulse { stone = stone, target = target, offset = offset, start = p, end = p });
+        }
+
+        /// <summary>Cập nhật các vùng năng lực và ghi vào mảng của shader, trả về số vùng đã ghi.</summary>
+        private int WritePulses()
+        {
+            float grow = settings.abilityGrowDuration, hold = settings.abilityHoldDuration, fade = settings.abilityFadeDuration;
+            int count = 0;
+            for (int i = pulses.Count - 1; i >= 0; i--)
+            {
+                AbilityPulse p = pulses[i];
+                p.age += Time.deltaTime;
+                if (p.age >= grow + hold + fade)
+                {
+                    pulses.RemoveAt(i);
+                    continue;
+                }
+                if (count >= MaxZones / 2) continue; // chừa chỗ cho vùng của phòng
+
+                // Chỉ theo nhân vật trong lúc ra chiêu, sau đó vùng màu đứng yên tại chỗ
+                if (p.target != null && p.age <= PulseFollowTime) p.end = (Vector2)p.target.position + p.offset;
+                Vector2 c = (p.start + p.end) * 0.5f;
+                float strength = 1f - Mathf.SmoothStep(0f, 1f, (p.age - grow - hold) / fade);
+                Vector2 hue = settings.HueOf(p.stone);
+                zoneColors[count] = new Vector4(strength, 1f, hue.x, hue.y);
+                zoneData[count++] = new Vector4(c.x, c.y, settings.abilityRadius * Mathf.Clamp01(p.age / grow), 0f);
+            }
+            return count;
         }
 
         /// <summary>Hồi màu toàn cảnh ở ending (FR-NAR-04). Trả về thời gian hiệu ứng.</summary>
@@ -162,7 +226,7 @@ namespace Woodcutter.World
         {
             TrySubscribe();
 
-            int count = 0;
+            int count = WritePulses();
             foreach (ColorRestoreZone z in ColorRestoreZone.ActiveZones)
             {
                 if (z == null || z.CurrentRadius <= 0f) continue;
@@ -176,12 +240,15 @@ namespace Woodcutter.World
                     break;
                 }
                 Vector2 c = z.Center;
+                Vector2 hue = settings.HueOf(z.PlayingStone);
+                zoneColors[count] = new Vector4(z.Strength, z.OnlyStoneColor ? 1f : 0f, hue.x, hue.y);
                 zoneData[count++] = new Vector4(c.x, c.y, z.CurrentRadius, 0f);
             }
-            for (int i = count; i < MaxZones; i++) zoneData[i] = Vector4.zero;
+            for (int i = count; i < MaxZones; i++) zoneData[i] = zoneColors[i] = Vector4.zero;
 
             Shader.SetGlobalFloat(EnabledId, effectEnabled ? 1f : 0f);
             Shader.SetGlobalVectorArray(ZonesId, zoneData);
+            Shader.SetGlobalVectorArray(ZoneColorsId, zoneColors);
             Shader.SetGlobalFloat(ZoneCountId, count);
             Shader.SetGlobalVector(ParamsId, new Vector4(
                 settings.edgeSoftness, settings.edgeNoiseAmount, settings.edgeNoiseScale, GlobalRestore));

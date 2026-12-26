@@ -10,6 +10,13 @@ namespace Woodcutter.World
 
     public static class StoneTypeExtensions
     {
+        /// <summary>Đổi mã trong file lưu sang viên đá (mã lạ coi như đá đỏ).</summary>
+        public static StoneType FromId(string id)
+        {
+            if (id == StoneId.Yellow) return StoneType.Yellow;
+            return id == StoneId.Green ? StoneType.Green : StoneType.Red;
+        }
+
         /// <summary>Mã viên đá dùng trong file lưu ("red", "yellow", "green").</summary>
         public static string ToId(this StoneType stone)
         {

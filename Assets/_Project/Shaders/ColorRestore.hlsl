@@ -11,6 +11,7 @@
 float  _CR_Enabled;              // 0 = tắt hiệu ứng (màn hình giữ màu gốc)
 float4 _CR_CameraRect;           // xy = góc dưới-trái khung nhìn (thế giới), zw = kích thước
 float4 _CR_Zones[CR_MAX_ZONES];  // xy = tâm, z = bán kính hiện tại
+float4 _CR_ZoneColors[CR_MAX_ZONES]; // x = độ đậm 0–1, y = 1: chỉ hiện màu viên đá, z = tâm hue, w = bề rộng hue
 float  _CR_ZoneCount;
 float4 _CR_Params;               // x = độ mềm mép, y = độ nhiễu mép, z = tần số nhiễu, w = hồi màu toàn cảnh 0–1
 float4 _CR_GrayTint;             // rgb = màu nhuộm phần xám
@@ -60,12 +61,22 @@ float2 CR_HueSat(float3 c)
     return float2(hue, sat);
 }
 
-// Mức có màu tại điểm thế giới: 0 = xám, 1 = màu gốc
-float CR_RestoreMask(float2 worldPos)
+// Màu này có cùng sắc với viên đá không: 0 = khác màu (hoặc gần như xám), 1 = cùng màu
+float CR_StoneMatch(float2 hueSat, float hueCenter, float hueRange)
+{
+    float d = abs(hueSat.x - hueCenter);
+    d = min(d, 1.0 - d); // hue là vòng tròn
+    float range = max(hueRange, 1e-3);
+    return (1.0 - smoothstep(range * 0.7, range, d)) * smoothstep(0.15, 0.35, hueSat.y);
+}
+
+// Mức có màu của điểm ảnh tại điểm thế giới: 0 = xám, 1 = màu gốc
+float CR_RestoreMask(float2 worldPos, float3 col)
 {
     float softness = max(_CR_Params.x, 1e-3);
     float noise = CR_EdgeNoise(worldPos * _CR_Params.z) * _CR_Params.y;
     float mask = 0.0;
+    float2 hs = CR_HueSat(col);
 
     int count = (int)min(_CR_ZoneCount, CR_MAX_ZONES);
     for (int i = 0; i < count; i++)
@@ -73,7 +84,9 @@ float CR_RestoreMask(float2 worldPos)
         float4 z = _CR_Zones[i];
         if (z.z <= 0.0) continue;
         float d = distance(worldPos, z.xy) + noise;
-        mask = max(mask, saturate((z.z - d) / softness));
+        float4 zc = _CR_ZoneColors[i];
+        float match = zc.y > 0.5 ? CR_StoneMatch(hs, zc.z, zc.w) : 1.0;
+        mask = max(mask, saturate((z.z - d) / softness) * zc.x * match);
     }
     return max(mask, saturate(_CR_Params.w));
 }
@@ -94,7 +107,7 @@ float3 CR_Desaturate(float3 col)
 float3 CR_Apply(float3 col, float2 worldPos)
 {
     if (_CR_Enabled < 0.5) return col;
-    float mask = CR_RestoreMask(worldPos);
+    float mask = CR_RestoreMask(worldPos, col);
     return lerp(CR_Desaturate(col), col, mask);
 }
 
