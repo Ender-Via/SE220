@@ -128,6 +128,11 @@ Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (m
 - **Ngày tạo:** 2026-12-06. Claude Code (Anthropic) vẽ bằng script Python (PIL), dựa trên bảng màu của sprite Boss 1. Nhóm sở hữu nội dung.
 - **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss1/SPR_Boss1_Icicle.png`, `SPR_Boss1_IceWave.png`; `Assets/_Project/Art/UI/HUD/SPR_UI_BossBar_Frame.png`, `_Fill.png`, `_Solid.png`.
 
+### 3.8. Rìu lửa – lửa bám lưỡi rìu
+
+- **Ngày tạo:** 2026-12-26. Claude Code (Anthropic) vẽ bằng script Python (PIL), khớp khung 80×80 của `SPR_AxePixel_*`. Nhóm sở hữu nội dung.
+- **Trong game:** `Assets/_Project/Art/VFX/Fire/SPR_VFX_AxeFire_0..6.png`, dùng trong `AN_WoodcutterV2_FireAxe`.
+
 ## 4. Dòng credits đề xuất trong game
 
 ```

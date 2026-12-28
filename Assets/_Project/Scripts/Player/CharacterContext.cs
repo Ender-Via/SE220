@@ -908,6 +908,7 @@ namespace Woodcutter.Player
             }
 
             TriggerPlantSeedVisualFeedback();
+            OnSeedPlanted?.Invoke();
             return true;
         }
 
@@ -924,6 +925,9 @@ namespace Woodcutter.Player
             }
             return null;
         }
+
+        /// <summary>Bắn ra khi gieo hạt thành công (VFX nghe sự kiện này).</summary>
+        public event Action OnSeedPlanted;
 
         private Coroutine plantSeedVisualRoutine;
 

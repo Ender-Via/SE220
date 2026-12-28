@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6825764604058574261}
   - component: {fileID: 510847207584494175}
   - component: {fileID: 4026119384670871620}
+  - component: {fileID: 1439210491000207152}
   m_Layer: 0
   m_Name: PF_SkullWolf
   m_TagString: Untagged
@@ -278,3 +279,16 @@ MonoBehaviour:
   contactDamageCooldown: 1
   chargeStats: {fileID: 11400000, guid: 44238ecb3929346408f815471df805f7, type: 2}
   isFlyingCharger: 0
+--- !u!114 &1439210491000207152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9146245050230048154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72e9659a8d1745443b1da22f5a176dcf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.VFX.EnemyDeathVFX
+  effectPrefab: {fileID: 6887522255408634389, guid: 1bf9869b4b5a985499b0862367b2f02a, type: 3}

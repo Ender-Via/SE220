@@ -6,7 +6,9 @@ namespace Woodcutter.World
 {
     /// <summary>
     /// Một vùng hồi màu trong phòng (SRS FR-NAR-02): vòng tròn tâm ở transform, bán kính <see cref="radius"/>.
-    /// Gắn với một viên đá: khi có đá thì vùng có màu. Không lưu riêng, suy ra từ <c>stones</c> (SRS mục 9).
+    /// Hai kiểu, chọn bằng <c>temporaryStoneColor</c> trong ColorRestoreSettings:
+    /// - Tạm thời: nhận đá thì những thứ cùng màu viên đá hiện màu rồi phai về xám; vào lại phòng vẫn xám.
+    /// - Giữ luôn: có đá của vùng thì vùng đủ màu, không lưu riêng, suy ra từ <c>stones</c> (SRS mục 9).
     /// Một khu có thể trải nhiều phòng: đặt một zone ở mỗi phòng thuộc khu đó.
     /// </summary>
     public class ColorRestoreZone : MonoBehaviour
@@ -31,8 +33,18 @@ namespace Woodcutter.World
         /// <summary>Bán kính đang hiển thị (0 = chưa có màu).</summary>
         public float CurrentRadius { get; private set; }
 
+        /// <summary>Độ đậm của màu 0–1 (giảm dần khi phai về xám).</summary>
+        public float Strength { get; private set; } = 1f;
+
+        /// <summary>Chỉ hiện những thứ cùng màu <see cref="PlayingStone"/>; false = hiện đủ màu.</summary>
+        public bool OnlyStoneColor { get; private set; }
+
+        /// <summary>Viên đá đang tô màu vùng này (kiểu tạm thời có thể khác <see cref="Stone"/>).</summary>
+        public StoneType PlayingStone { get; private set; }
+
         public bool IsRestored => CurrentRadius >= radius;
-        public bool IsAnimating => growRoutine != null;
+        /// <summary>Đang loang ra (không tính lúc giữ và phai màu, để không khóa điều khiển lâu).</summary>
+        public bool IsAnimating { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => activeZones.Clear();
@@ -49,23 +61,29 @@ namespace Woodcutter.World
 
         private void Start()
         {
+            // Kiểu tạm thời: vào phòng luôn xám, màu chỉ hiện lúc nhận đá
+            ColorRestoreController controller = ColorRestoreController.Instance;
+            if (controller != null && controller.Settings != null && controller.Settings.temporaryStoneColor) return;
+
             // Vào phòng / tải game: đã có đá thì có màu ngay
             GameProgress progress = GameProgress.Instance;
             if (progress != null && progress.HasStone(StoneId) && !IsAnimating)
-                CurrentRadius = radius;
+                SetRestored(true);
         }
 
         /// <summary>Đặt ngay trạng thái có màu / không màu.</summary>
         public void SetRestored(bool restored)
         {
             StopGrow();
+            ShowFullColor();
             CurrentRadius = restored ? radius : 0f;
         }
 
-        /// <summary>Loang màu từ tâm ra bán kính tối đa.</summary>
+        /// <summary>Loang đủ màu từ tâm ra bán kính tối đa rồi giữ luôn.</summary>
         public void PlayRestore(float duration, AnimationCurve curve)
         {
             StopGrow();
+            ShowFullColor();
             if (duration <= 0f || !isActiveAndEnabled)
             {
                 CurrentRadius = radius;
@@ -74,8 +92,51 @@ namespace Woodcutter.World
             growRoutine = StartCoroutine(GrowRoutine(duration, curve));
         }
 
+        /// <summary>Loang riêng màu của viên đá, giữ <paramref name="hold"/> giây rồi phai về xám trong <paramref name="fade"/> giây.</summary>
+        public void PlayTemporary(StoneType playing, float duration, AnimationCurve curve, float hold, float fade)
+        {
+            StopGrow();
+            CurrentRadius = 0f;
+            if (!isActiveAndEnabled) return;
+            PlayingStone = playing;
+            OnlyStoneColor = true;
+            Strength = 1f;
+            growRoutine = StartCoroutine(TemporaryRoutine(duration, curve, hold, fade));
+        }
+
+        private IEnumerator TemporaryRoutine(float duration, AnimationCurve curve, float hold, float fade)
+        {
+            yield return Grow(duration, curve);
+
+            // Giờ thực, vì lúc nhận đá game có thể đang dừng (timeScale = 0)
+            for (float t = 0f; t < hold; t += Mathf.Min(Time.unscaledDeltaTime, 0.1f)) yield return null;
+            for (float t = 0f; t < fade; t += Mathf.Min(Time.unscaledDeltaTime, 0.1f))
+            {
+                Strength = 1f - Mathf.SmoothStep(0f, 1f, t / fade);
+                yield return null;
+            }
+
+            CurrentRadius = 0f;
+            ShowFullColor();
+            growRoutine = null;
+        }
+
+        private void ShowFullColor()
+        {
+            PlayingStone = stone;
+            OnlyStoneColor = false;
+            Strength = 1f;
+        }
+
         private IEnumerator GrowRoutine(float duration, AnimationCurve curve)
         {
+            yield return Grow(duration, curve);
+            growRoutine = null;
+        }
+
+        private IEnumerator Grow(float duration, AnimationCurve curve)
+        {
+            IsAnimating = true;
             float t = 0f;
             while (t < duration)
             {
@@ -85,13 +146,14 @@ namespace Woodcutter.World
                 yield return null;
             }
             CurrentRadius = radius;
-            growRoutine = null;
+            IsAnimating = false;
         }
 
         private void StopGrow()
         {
             if (growRoutine != null) StopCoroutine(growRoutine);
             growRoutine = null;
+            IsAnimating = false;
         }
 
         private void OnDrawGizmos()
