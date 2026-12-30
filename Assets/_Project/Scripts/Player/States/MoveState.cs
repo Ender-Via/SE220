@@ -1,4 +1,5 @@
 using UnityEngine;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 
 namespace Woodcutter.Player.States
@@ -9,10 +10,14 @@ namespace Woodcutter.Player.States
     /// </summary>
     public class MoveState : CharacterBaseState
     {
+        private float footstepTimer;
+        private const float FootstepInterval = 0.32f; // Chỉnh nhanh/chậm cho khớp nhịp animation Run
+
         public MoveState(CharacterContext context, StateMachine stateMachine) : base(context, stateMachine) { }
 
         public override void Enter()
         {
+            footstepTimer = 0f;
             context.SetVisualState("Run", new Color(0.35f, 0.75f, 1f)); // Xanh dương nhạt
         }
 
@@ -33,6 +38,15 @@ namespace Woodcutter.Player.States
             if (Mathf.Abs(context.CurrentInputVector.x) <= 0.05f)
             {
                 stateMachine.ChangeState(context.IdleState);
+                return;
+            }
+
+            // Phát tiếng bước chân trên tuyết định kỳ khi đang chạy trên mặt đất
+            footstepTimer -= Time.deltaTime;
+            if (footstepTimer <= 0f)
+            {
+                GameAudioManager.Instance?.PlayFootstepSnow(true);
+                footstepTimer = FootstepInterval;
             }
         }
 

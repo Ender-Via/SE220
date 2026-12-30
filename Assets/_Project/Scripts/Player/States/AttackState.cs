@@ -1,4 +1,5 @@
 using UnityEngine;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 
 namespace Woodcutter.Player.States
@@ -47,6 +48,7 @@ namespace Woodcutter.Player.States
 
                 // Đánh trên không không sạc được -> Phát luôn dáng Combo 1
                 context.SetVisualState("Attack1", Color.white);
+                GameAudioManager.Instance?.PlayAxeSwing(0);
                 context.PerformAttackHitbox(context.CombatStats.combo1Damage, DamageType.Normal, 5f);
             }
             else
@@ -164,6 +166,7 @@ namespace Woodcutter.Player.States
             attackTimer = context.CombatStats.attackDuration;
 
             context.SetVisualState("Attack2", new Color(1f, 0f, 0f)); // Đỏ đậm cho Combo 2
+            GameAudioManager.Instance?.PlayAxeSwing(1);
 
             context.PerformAttackHitbox(context.CombatStats.combo2Damage, DamageType.Normal, 6f);
             Debug.Log("Tung đòn Combo 2!");
@@ -178,6 +181,7 @@ namespace Woodcutter.Player.States
             attackTimer = context.CombatStats.attackDuration * 1.5f;
 
             context.SetVisualState("HeavyAttack", new Color(0.5f, 0f, 0.5f)); // Tím cho đòn nặng
+            GameAudioManager.Instance?.PlayAxeHeavy();
 
             context.PerformAttackHitbox(context.CombatStats.heavyDamage, DamageType.Heavy, 9f);
             Debug.Log("Tung đòn Nặng (Phá khiên)!");
@@ -209,6 +213,7 @@ namespace Woodcutter.Player.States
                     context.SetVisualState("Attack1", new Color(1f, 0.5f, 0.5f));
                     // Cấp lại thời gian đánh vì lúc nãy bị đóng băng bởi isCharging
                     attackTimer = context.CombatStats.attackDuration;
+                    GameAudioManager.Instance?.PlayAxeSwing(0);
 
                     context.PerformAttackHitbox(context.CombatStats.combo1Damage, DamageType.Normal, 5f);
                     Debug.Log("Tung đòn Combo 1!");

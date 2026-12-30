@@ -7,6 +7,7 @@ using Woodcutter.Core;
 using Woodcutter.Data;
 using Woodcutter.Player.States;
 using Woodcutter.World;
+using Woodcutter.Audio;
 
 namespace Woodcutter.Player
 {
@@ -654,6 +655,16 @@ namespace Woodcutter.Player
 
             if (landedHit)
             {
+                // Phát âm thanh trúng đòn tương ứng (FR-AUD-02)
+                if (damageType == DamageType.Heavy)
+                {
+                    GameAudioManager.Instance?.PlayAxeHeavyHit();
+                }
+                else
+                {
+                    GameAudioManager.Instance?.PlayHit();
+                }
+
                 float hitStop = damageType == DamageType.Heavy
                     ? (combatStats != null ? combatStats.heavyHitStop : 0.1f)
                     : (combatStats != null ? combatStats.normalHitStop : 0.05f);
@@ -908,6 +919,7 @@ namespace Woodcutter.Player
             }
 
             TriggerPlantSeedVisualFeedback();
+            GameAudioManager.Instance?.PlaySeedPlatform();
             return true;
         }
 
