@@ -495,7 +495,12 @@ namespace Woodcutter.Player
             if (Time.time < hitVisualUntil && !overridesHit) return;
             if (overridesHit) hitVisualUntil = 0f;
 
-            if (!isAttack && Animator.GetCurrentAnimatorStateInfo(0).shortNameHash == stateHash) return;
+            // Đang trộn animation thì so với state sắp tới: state hiện tại vẫn là state cũ,
+            // nên đổi hướng nhanh (Run -> Idle -> Run) sẽ bị bỏ qua và kẹt ở Idle khi đang chạy
+            AnimatorStateInfo playing = Animator.IsInTransition(0)
+                ? Animator.GetNextAnimatorStateInfo(0)
+                : Animator.GetCurrentAnimatorStateInfo(0);
+            if (!isAttack && playing.shortNameHash == stateHash) return;
 
             if (isAttack) attackVisualStartTime = Time.time;
             Animator.CrossFadeInFixedTime(stateHash, isAttack ? attackCrossFade : visualCrossFade, 0, 0f);
