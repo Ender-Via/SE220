@@ -11,7 +11,6 @@ namespace Woodcutter.Player.States
     public class MoveState : CharacterBaseState
     {
         private float footstepTimer;
-        private const float FootstepInterval = 0.32f; // Chỉnh nhanh/chậm cho khớp nhịp animation Run
 
         public MoveState(CharacterContext context, StateMachine stateMachine) : base(context, stateMachine) { }
 
@@ -46,7 +45,7 @@ namespace Woodcutter.Player.States
             if (footstepTimer <= 0f)
             {
                 GameAudioManager.Instance?.PlayFootstepSnow(true);
-                footstepTimer = FootstepInterval;
+                footstepTimer = context.Stats != null ? context.Stats.footstepInterval : 0.32f;
             }
         }
 

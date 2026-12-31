@@ -66,5 +66,9 @@ namespace Woodcutter.Data
 
         [Tooltip("Lượng máu tăng thêm khi nhặt mỗi viên đá")]
         public int healthPerStone = 1;
+
+        [Header("Audio")]
+        [Tooltip("Khoảng thời gian giữa 2 tiếng bước chân khi chạy (giây)")]
+        public float footstepInterval = 0.32f;
     }
 }

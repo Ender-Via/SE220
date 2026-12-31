@@ -191,6 +191,10 @@ namespace Woodcutter.Player.States
         {
             if (context.CheckGrounded())
             {
+                if (isAirAttack)
+                {
+                    GameAudioManager.Instance?.PlayLandSnow();
+                }
                 context.HandleLandingTransition();
             }
             else
