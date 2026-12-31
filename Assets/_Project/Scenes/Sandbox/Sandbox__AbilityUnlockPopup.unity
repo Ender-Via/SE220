@@ -645,7 +645,7 @@ MonoBehaviour:
   settings: {fileID: 0}
   playerHealth: {fileID: 0}
   loadExistingSaveOnStart: 0
-  persistToDisk: 1
+  persistToDisk: 0
 --- !u!4 &1641759940
 Transform:
   m_ObjectHideFlags: 0
