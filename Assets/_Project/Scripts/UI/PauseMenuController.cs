@@ -24,6 +24,7 @@ namespace Woodcutter.UI
         [SerializeField] private Button optionsButton;
         [SerializeField] private Button mainMenuButton;
         [SerializeField] private ConfirmDialog dialog;
+        [SerializeField] private OptionsPanel optionsPanel;
 
         [Header("Scene")]
         [SerializeField] private string mainMenuSceneName = "MainMenu";
@@ -64,8 +65,11 @@ namespace Woodcutter.UI
             if (notesButton != null)
                 notesButton.onClick.AddListener(() => NotePanelController.Instance?.OpenCollection());
 
-            // Tùy chọn chưa được triển khai.
-            if (optionsButton != null) optionsButton.interactable = false;
+            if (optionsButton != null)
+            {
+                optionsButton.interactable = optionsPanel != null;
+                optionsButton.onClick.AddListener(OpenOptions);
+            }
 
             if (root != null) root.SetActive(false);
         }
@@ -104,6 +108,13 @@ namespace Woodcutter.UI
             if (NotePanelController.IsShowing)
             {
                 NotePanelController.Instance.Close();
+                return;
+            }
+
+            // Esc / Start trong Tùy chọn: quay lại menu tạm dừng
+            if (optionsPanel != null && optionsPanel.IsOpen)
+            {
+                optionsPanel.Close();
                 return;
             }
 
@@ -160,9 +171,20 @@ namespace Woodcutter.UI
             if (!IsOpen) return;
             NotePanelController.Instance?.Hide();
             if (dialog != null && dialog.IsOpen) dialog.Cancel();
+            if (optionsPanel != null) optionsPanel.Close();
             if (root != null) root.SetActive(false);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             RestoreGameState();
+        }
+
+        private void OpenOptions()
+        {
+            if (!IsOpen || optionsPanel == null) return;
+            optionsPanel.Open(() =>
+            {
+                if (IsOpen && EventSystem.current != null && optionsButton != null)
+                    EventSystem.current.SetSelectedGameObject(optionsButton.gameObject);
+            });
         }
 
         internal void SetNotesOverlay(bool showing)
