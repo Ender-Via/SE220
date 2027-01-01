@@ -131,8 +131,8 @@ Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (m
 
 ### 3.7. Nhạc nền, nhạc Boss và SFX
 
-- **Ngày đưa vào:** 2026-12-31. *(Bạn có thể đổi lại đúng ngày commit nếu khác)*
-- **Nguồn:** Tạo bằng AI (do ARTE phụ trách âm thanh cung cấp).
+- **Ngày đưa vào:** 2026-12-31.
+- **Nguồn:** Tạo bằng ChatGPT (do ARTE phụ trách âm thanh cung cấp).
 - **Bản quyền / Điều khoản:** Nhóm sở hữu nội dung theo điều khoản sử dụng của công cụ AI; ghi lại để minh bạch (SRS NFR-16).
 - **Nội dung (29 file WAV):**
   - **Nhạc nền (3 lớp):** Hơi ấm (`MUS_Warmth`), Ánh sáng (`MUS_Light`), Nảy mầm (`MUS_Bloom`).
