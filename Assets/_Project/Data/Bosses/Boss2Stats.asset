@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007011ee606283d4ca7204a7468cec3d, type: 3}
+  m_Name: Boss2Stats
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Data.Boss2StatsSO
+  damage: 1
+  enrageFlashSeconds: 0.32
+  hitFlashSeconds: 0.16
+  hitFlashStrength: 0.95
+  phase1Health: 20
+  coreOpenSeconds: 4
+  minMovesBeforeStruggle: 2
+  maxMovesBeforeStruggle: 4
+  restRange: {x: 0.3, y: 0.8}
+  enragedRestRange: {x: 0.12, y: 0.4}
+  chainRest: 0.12
+  afterStruggleRest: {x: 0.65, y: 0.32}
+  enragedAnimSpeed: 1.32
+  rootSpacing: 1.82
+  rootWavePeriod: 1.15
+  upgradedArtChance: 0.6
+  enragedDoubleWave: 0
+  skyFireSeconds: 4
+  skyFireInterval: 0.26
+  skyFireWarn: 0.85
+  skyFireAimEvery: 3
+  minSpearSwaps: 1
+  maxSpearSwaps: 3
+  secondSpearPassChance: 0.5
+  motherRootOffset: 5.5
+  motherRootWarn: 0.6
+  shootInterval: 2.2
+  shootCount: 3
+  shootSpacing: 1.1
+  shootWarn: 0.5
+  shootHold: 0.3
+  trioRewardSeconds: 3
+  trioCharge: 1.1
+  trioEveryStruggles: 3
+  trioWallWidth: 3
+  trioFireWaves: 4
+  trioFireInterval: 0.85
+  trioSpearWarn: 0.5
+  trioSpearGap: 0.8
+  phase2Health: 20
+  phase2Rest: 0.68
+  repeatWeight: 0.35
+  yellowChargeHold: 0.5
+  afterParryRest: 0.65
+  counterChance: 0.3
+  counterCooldown: 4
+  stunSeconds: 1.5
+  counterGap: 1.1
+  enragedPhase2Rest: 0.45
+  phase2UpgradedChance: 0.6
+  vineDistance: 6
+  vineWarn: 0.45
+  vineHold: 0.06
+  vineSpacing: 1
+  vineSpeed: 14
+  flameHeight: 5.2
+  flameWarn: 0.45
+  flameGap: 0.8
+  enragedCounterChance: 0.45
+  enragedCounterCooldown: 3
+  chainRedRest: 0.1
+  chainRedChance: 0.5
