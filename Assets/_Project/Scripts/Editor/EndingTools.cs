@@ -120,7 +120,7 @@ namespace Woodcutter.EditorTools
             Debug.Log($"[EndingTools] Đã dựng {path}. Bấm Play, chọn Woodcutter > Ending > Give All Stones, đi tới phiến đá bấm E.");
         }
 
-        private static EndingUI BuildUI()
+        internal static EndingUI BuildUI()
         {
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 

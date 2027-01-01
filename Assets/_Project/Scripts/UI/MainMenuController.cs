@@ -34,6 +34,9 @@ namespace Woodcutter.UI
         [Header("Hộp thoại")]
         [SerializeField] private ConfirmDialog dialog;
 
+        [Header("Tùy chọn")]
+        [SerializeField] private OptionsPanel optionsPanel;
+
         private bool isStarting;
 
         private void Awake()
@@ -41,8 +44,11 @@ namespace Woodcutter.UI
             if (newGameButton != null) newGameButton.onClick.AddListener(OnNewGame);
             if (continueButton != null) continueButton.onClick.AddListener(OnContinue);
             if (quitButton != null) quitButton.onClick.AddListener(OnQuit);
-            // Tùy chọn (FR-SYS-04) là P2: nút khóa cho đến khi có màn hình tùy chọn
-            if (optionsButton != null) optionsButton.interactable = false;
+            if (optionsButton != null)
+            {
+                optionsButton.interactable = optionsPanel != null;
+                optionsButton.onClick.AddListener(OnOptions);
+            }
         }
 
         private void Start()
@@ -65,8 +71,13 @@ namespace Woodcutter.UI
         private void SelectDefault()
         {
             Button first = continueButton != null && continueButton.interactable ? continueButton : newGameButton;
-            if (EventSystem.current != null && first != null)
-                EventSystem.current.SetSelectedGameObject(first.gameObject);
+            Select(first);
+        }
+
+        private static void Select(Button button)
+        {
+            if (EventSystem.current != null && button != null)
+                EventSystem.current.SetSelectedGameObject(button.gameObject);
         }
 
         private void OnNewGame()
@@ -101,6 +112,12 @@ namespace Woodcutter.UI
             }
         }
 
+        private void OnOptions()
+        {
+            if (isStarting || optionsPanel == null) return;
+            optionsPanel.Open(() => Select(optionsButton));
+        }
+
         private void StartGame(GameStartMode mode)
         {
             if (!Application.CanStreamedLevelBeLoaded(gameSceneName))
@@ -119,6 +136,7 @@ namespace Woodcutter.UI
         {
             if (newGameButton != null) newGameButton.interactable = value;
             if (continueButton != null) continueButton.interactable = value;
+            if (optionsButton != null) optionsButton.interactable = value && optionsPanel != null;
             if (quitButton != null) quitButton.interactable = value;
         }
 

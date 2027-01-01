@@ -82,6 +82,9 @@ namespace Woodcutter.UI
             yield return Wait(settings.creditsHoldAtEnd);
         }
 
+        /// <summary>Ẩn credits ngay (xem từ menu chính rồi bỏ qua hoặc xem hết).</summary>
+        public void HideCredits() => SetGroup(creditsGroup, 0f);
+
         public IEnumerator FadeToBlack(float duration)
         {
             yield return Fade(blackOverlay, 1f, duration);
