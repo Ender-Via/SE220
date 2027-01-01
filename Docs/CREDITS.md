@@ -20,6 +20,7 @@ File duy nhất ghi nguồn, giấy phép và ghi công cho mọi asset không d
 | [Tileset hầm băng](#34-tileset-hầm-băng) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Tileset khu 2 |
 | [Boss 1 – giáp giai đoạn 2](#35-boss-1--giáp-giai-đoạn-2) | AI (hình do nhóm cung cấp) | Nhóm sở hữu | Không cần | Boss 1 |
 | [Boss 1 – gai băng, sóng băng, thanh máu boss](#36-boss-1--gai-băng-sóng-băng-thanh-máu-boss) | Claude Code (AI, vẽ bằng script) | Nhóm sở hữu | Không cần | Boss 1, HUD |
+| [Nhạc nền, nhạc Boss và SFX](#37-nhạc-nền-nhạc-boss-và-sfx) | AI (công cụ do nhóm cung cấp) | Nhóm sở hữu | Không cần | BGM, Boss, Môi trường, SFX |
 
 ## 2. Asset bên thứ ba
 
@@ -91,7 +92,7 @@ Quy tắc chung: không sửa file gốc trong `Assets/ThirdParty/`. Mọi chỉ
   - [ ] (Tùy chọn) Ghi tên vào credits trong game.
   - [ ] (Tùy chọn) Chụp lại bình luận xác nhận của tác giả để lưu, phòng khi trang thay đổi.
 
-## 3. Hình tạo bằng AI (ChatGPT, OpenAI)
+## 3. Asset tạo bằng AI (hình ảnh và âm thanh)
 
 Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (mục 3.1–3.3: LEAD; mục 3.4: ARTE), nhóm sở hữu nội dung theo điều khoản của OpenAI. Ghi lại để minh bạch.
 
@@ -128,6 +129,17 @@ Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (m
 - **Ngày tạo:** 2026-12-06. Claude Code (Anthropic) vẽ bằng script Python (PIL), dựa trên bảng màu của sprite Boss 1. Nhóm sở hữu nội dung.
 - **Trong game:** `Assets/_Project/Art/Characters/Bosses/Boss1/SPR_Boss1_Icicle.png`, `SPR_Boss1_IceWave.png`; `Assets/_Project/Art/UI/HUD/SPR_UI_BossBar_Frame.png`, `_Fill.png`, `_Solid.png`.
 
+### 3.7. Nhạc nền, nhạc Boss và SFX
+
+- **Ngày đưa vào:** 2026-12-31.
+- **Nguồn:** Tạo bằng ChatGPT (do ARTE phụ trách âm thanh cung cấp).
+- **Bản quyền / Điều khoản:** Nhóm sở hữu nội dung theo điều khoản sử dụng của công cụ AI; ghi lại để minh bạch (SRS NFR-16).
+- **Nội dung (29 file WAV):**
+  - **Nhạc nền (3 lớp):** Hơi ấm (`MUS_Warmth`), Ánh sáng (`MUS_Light`), Nảy mầm (`MUS_Bloom`).
+  - **Nhạc Boss (2 file):** Boss 1 (`MUS_Boss1`), Boss cuối (`MUS_BossFinal`).
+  - **Môi trường & SFX (24 file):** vòng lặp gió (`Wind_Loop`), SFX di chuyển, chiến đấu, kỹ năng, nhặt đá (`Gem_Red`, `Gem_Yellow`, `Gem_Green`) và SFX Boss (`Boss1_IceSlam`, `BossFinal_ShadowDash`).
+- **Trong game:** Gắn và quản lý tập trung tại `Assets/_Project/Prefabs/Audio/PF_AudioSystem.prefab`.
+
 ## 4. Dòng credits đề xuất trong game
 
 ```
@@ -142,4 +154,4 @@ Asset bên ngoài
 ## 5. Việc còn mở
 
 - [ ] **Winter Forest:** ủng hộ tác giả nếu phát hành có thu tiền (mục 2.1).
-- [ ] **Nhạc và SFX:** chưa có, thêm vào đây khi ARTE chọn nguồn (câu hỏi mở trong SRS).
+- [x] **Nhạc và SFX:** đã bổ sung 29 file WAV do AI tạo (mục 3.7). 

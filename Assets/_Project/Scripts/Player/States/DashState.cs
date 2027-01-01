@@ -1,13 +1,14 @@
 ﻿using UnityEngine;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 
 namespace Woodcutter.Player.States
 {
     /// <summary>
-    /// Tr?ng thái Dash c?a ?á Vàng (SRS FR-ABL-02):
-    /// - L??t ngang ?úng quãng ???ng AbilitiesStatsSO.dashDistance trong dashDuration.
-    /// - Khóa tr?ng l?c trong lúc l??t, có I-frame và v?t bóng m?.
-    /// - Trên không ch? dùng 1 l?n m?i l?n r?i ??t, t? n?p l?i khi ch?m ??t.
+    /// Trạng thái Dash của Đá Vàng (SRS FR-ABL-02):
+    /// - Lướt ngang đúng quãng đường AbilitiesStatsSO.dashDistance trong dashDuration.
+    /// - Khóa trọng lực trong lúc lướt, có I-frame và vết bóng mờ.
+    /// - Trên không chỉ dùng 1 lần mỗi lần rời đất, tự nạp lại khi chạm đất.
     /// </summary>
     public class DashState : CharacterBaseState
     {
@@ -43,7 +44,7 @@ namespace Woodcutter.Player.States
                 context.MarkRollUsed();
             }
 
-            // H??ng dash: theo phím di chuy?n ngang n?u ?ang gi?, ng??c l?i theo h??ng nhân v?t ?ang nhìn
+            // Hướng dash: theo phím di chuyển ngang nếu đang giữ, ngược lại theo hướng nhân vật đang nhìn
             float inputX = context.CurrentInputVector.x;
             if (Mathf.Abs(inputX) > 0.05f)
             {
@@ -55,14 +56,17 @@ namespace Woodcutter.Player.States
                 dashDir = context.IsFacingRight ? 1f : -1f;
             }
 
-            // B?t I-frame trong su?t th?i gian l??t
+            // Bật I-frame trong suốt thời gian lướt
             context.EnableIFrames();
 
-            // Fallback sang animation "Dodge" cho ??n khi AC_WoodcutterV2 có state "Dash"
+            // Fallback sang animation "Dodge" cho đến khi AC_WoodcutterV2 có state "Dash"
             string visualState = context.HasAnimatorState("Dash") ? "Dash" : "Dodge";
             context.SetVisualState(visualState, new Color(1f, 0.9f, 0.35f));
 
-            // Khóa tr?ng l?c và áp v?n t?c ngang t?c thì
+            // Phát âm thanh Dash (FR-AUD-02)
+            GameAudioManager.Instance?.PlayDash();
+
+            // Khóa trọng lực và áp vận tốc ngang tức thì
             context.Rigidbody.gravityScale = 0f;
             context.Rigidbody.linearVelocity = new Vector2(dashDir * dashSpeed, 0f);
         }
@@ -82,13 +86,13 @@ namespace Woodcutter.Player.States
         {
             base.PhysicsUpdate();
 
-            // Gi? ?n ??nh v?n t?c ngang và không r?i trong su?t th?i gian dash
+            // Giữ ổn định vận tốc ngang và không rơi trong suốt thời gian dash
             context.Rigidbody.linearVelocity = new Vector2(dashDir * dashSpeed, 0f);
         }
 
         public override void HandleJumpPressed()
         {
-            // H? tr? Jump Buffer n?u ng??i ch?i b?m nh?y ngay tr??c khi k?t thúc dash trên ??t
+            // Hỗ trợ Jump Buffer nếu người chơi bấm nhảy ngay trước khi kết thúc dash trên đất
             context.RegisterJumpBuffer();
         }
 
@@ -105,10 +109,10 @@ namespace Woodcutter.Player.States
             }
             else
             {
-                // Ng?n l?i d?ng dash t? mép b? ra không trung r?i air-dash thêm l?n n?a
+                // Ngăn lợi dụng dash từ mép bệ ra không trung rồi air-dash thêm lần nữa
                 context.CanAirDash = false;
 
-                // Gi? ?à di chuy?n t?i ?a b?ng maxRunSpeed n?u ?ang gi? h??ng ?? ?áp qua khe m??t mà
+                // Giữ đà di chuyển tối đa bằng maxRunSpeed nếu đang giữ hướng để đáp qua khe mượt mà
                 float inputX = context.CurrentInputVector.x;
                 float exitVelX = Mathf.Abs(inputX) > 0.05f
                     ? Mathf.Sign(inputX) * context.Stats.maxRunSpeed
@@ -124,11 +128,11 @@ namespace Woodcutter.Player.States
         {
             base.Exit();
 
-            // Fail-safe: luôn t?t I-frame và khôi ph?c tr?ng l?c dù b? ng?t ??t ng?t (ch?t, chuy?n phòng...)
+            // Fail-safe: luôn tắt I-frame và khôi phục trọng lực dù bị ngắt đột ngột (chết, chuyển phòng...)
             context.DisableIFrames();
             context.Rigidbody.gravityScale = context.Stats.fallingGravity;
 
-            // ??ng b? l?i h??ng nhìn n?u ng??i ch?i ?ã ??o phím h??ng trong lúc l??t
+            // Đồng bộ lại hướng nhìn nếu người chơi đã đảo phím hướng trong lúc lướt
             context.SyncFacingWithInput();
         }
     }
