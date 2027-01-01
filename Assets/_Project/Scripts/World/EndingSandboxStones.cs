@@ -5,13 +5,14 @@ using Woodcutter.UI;
 namespace Woodcutter.World
 {
     /// <summary>
-    /// Chỉ dùng để thử cảnh kết trong Sandbox_Ending: tự cho người chơi đủ 3 viên đá khi vào,
+    /// Chỉ dùng để thử cảnh kết trong Sandbox_Ending và Sandbox_FinalBoss: tự cho người chơi đủ 3 viên đá khi vào,
     /// kèm nút trên màn hình để nhét lại đủ đá hoặc xóa hết đá (thử trường hợp thiếu đá).
-    /// Không ghi file lưu. Tự tạo khi scene Sandbox_Ending đang mở, không cần đặt vào scene.
+    /// Cả phiên dùng tiến trình mới trong bộ nhớ, không đọc và không ghi file lưu. Tự tạo khi một trong hai scene đó đang mở, không cần đặt vào scene.
     /// </summary>
     public class EndingSandboxStones : MonoBehaviour
     {
         private const string SandboxSceneName = "Sandbox_Ending";
+        public const string FinalBossSceneName = "Sandbox_FinalBoss";
         private static readonly string[] AllStones = { StoneId.Red, StoneId.Yellow, StoneId.Green };
 
         [Tooltip("Tự cho đủ 3 viên đá ngay khi GameProgress sẵn sàng.")]
@@ -25,7 +26,9 @@ namespace Woodcutter.World
         {
             for (int i = 0; i < SceneManager.sceneCount; i++)
             {
-                if (SceneManager.GetSceneAt(i).name != SandboxSceneName) continue;
+                string sceneName = SceneManager.GetSceneAt(i).name;
+                if (sceneName != SandboxSceneName && sceneName != FinalBossSceneName) continue;
+                GameProgress.StartSandboxSession();
                 if (FindAnyObjectByType<EndingSandboxStones>() == null)
                     new GameObject(nameof(EndingSandboxStones)).AddComponent<EndingSandboxStones>();
                 return;
@@ -36,6 +39,8 @@ namespace Woodcutter.World
         {
             if (!giveAllOnStart || gaveOnStart || GameProgress.Instance == null) return;
             gaveOnStart = true;
+            // Chuyển sang scene nền để không mất khi chết và phòng được nạp lại
+            SceneManager.MoveGameObjectToScene(gameObject, GameProgress.Instance.gameObject.scene);
             GiveAll();
         }
 
