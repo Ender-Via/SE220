@@ -21,16 +21,16 @@ namespace Woodcutter.EditorTools
     /// </summary>
     public static class MenuSceneBuilder
     {
-        private const string MainMenuScenePath = "Assets/_Project/Scenes/MainMenu.unity";
-        private const string PauseMenuPrefabPath = "Assets/_Project/Prefabs/UI/PF_PauseMenu.prefab";
+        internal const string MainMenuScenePath = "Assets/_Project/Scenes/MainMenu.unity";
+        internal const string PauseMenuPrefabPath = "Assets/_Project/Prefabs/UI/PF_PauseMenu.prefab";
         private const string PersistentScenePath = "Assets/_Project/Scenes/Sandbox/Sandbox_RoomTransition.unity";
         private const string LanguageFilePath = "Assets/_Project/Localization/vi.json";
         private const string SaveSettingsPath = "Assets/_Project/Data/SaveRespawnSettings.asset";
 
         private static readonly Color BackgroundColor = new Color(0.08f, 0.09f, 0.1f);
-        private static readonly Color PanelColor = new Color(0.12f, 0.13f, 0.15f, 0.95f);
+        internal static readonly Color PanelColor = new Color(0.12f, 0.13f, 0.15f, 0.95f);
         private static readonly Color ButtonColor = new Color(0.22f, 0.24f, 0.27f);
-        private static readonly Color TextColor = new Color(0.95f, 0.95f, 0.95f);
+        internal static readonly Color TextColor = new Color(0.95f, 0.95f, 0.95f);
 
         private static Font font;
         private static TextAsset languageFile;
@@ -48,19 +48,24 @@ namespace Woodcutter.EditorTools
         /// <summary>Dòng lệnh: -executeMethod Woodcutter.EditorTools.MenuSceneBuilder.BuildAllBatch</summary>
         public static void BuildAllBatch()
         {
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            languageFile = AssetDatabase.LoadAssetAtPath<TextAsset>(LanguageFilePath);
-            if (languageFile == null)
-            {
-                Debug.LogError($"[MenuSceneBuilder] Không tìm thấy {LanguageFilePath}.");
-                return;
-            }
+            if (!LoadSharedAssets()) return;
 
             BuildMainMenuScene();
             GameObject pausePrefab = BuildPauseMenuPrefab();
             AddPauseMenuToPersistentScene(pausePrefab);
             UpdateBuildScenes();
+            OptionsMenuTools.AddAllBatch(); // màn hình Tùy chọn (FR-SYS-04)
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Nạp font và file ngôn ngữ cho các hàm dựng UI bên dưới.</summary>
+        internal static bool LoadSharedAssets()
+        {
+            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            languageFile = AssetDatabase.LoadAssetAtPath<TextAsset>(LanguageFilePath);
+            if (languageFile != null) return true;
+            Debug.LogError($"[MenuSceneBuilder] Không tìm thấy {LanguageFilePath}.");
+            return false;
         }
 
         // ================================================================
@@ -193,7 +198,7 @@ namespace Woodcutter.EditorTools
             return canvas;
         }
 
-        private static RectTransform CreateRect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax,
+        internal static RectTransform CreateRect(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax,
             Vector2 anchoredPos, Vector2 size)
         {
             var go = new GameObject(name, typeof(RectTransform));
@@ -207,7 +212,7 @@ namespace Woodcutter.EditorTools
             return rect;
         }
 
-        private static void SetAnchored(RectTransform rect, Vector2 anchor, Vector2 pos, Vector2 size)
+        internal static void SetAnchored(RectTransform rect, Vector2 anchor, Vector2 pos, Vector2 size)
         {
             rect.anchorMin = anchor;
             rect.anchorMax = anchor;
@@ -216,7 +221,7 @@ namespace Woodcutter.EditorTools
             rect.sizeDelta = size;
         }
 
-        private static RectTransform CreateText(string name, Transform parent, string key, int fontSize, FontStyle style)
+        internal static RectTransform CreateText(string name, Transform parent, string key, int fontSize, FontStyle style)
         {
             RectTransform rect = CreateRect(name, parent, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             var text = rect.gameObject.AddComponent<Text>();
@@ -238,7 +243,7 @@ namespace Woodcutter.EditorTools
             return rect;
         }
 
-        private static RectTransform CreateVerticalColumn(string name, Transform parent, Vector2 pos, Vector2 size)
+        internal static RectTransform CreateVerticalColumn(string name, Transform parent, Vector2 pos, Vector2 size)
         {
             RectTransform rect = CreateRect(name, parent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), pos, size);
             var layout = rect.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -251,7 +256,7 @@ namespace Woodcutter.EditorTools
             return rect;
         }
 
-        private static Button CreateButton(string name, Transform parent, string key)
+        internal static Button CreateButton(string name, Transform parent, string key)
         {
             RectTransform rect = CreateRect(name, parent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(320f, 54f));
             var image = rect.gameObject.AddComponent<Image>();
@@ -304,7 +309,7 @@ namespace Woodcutter.EditorTools
             return dialog;
         }
 
-        private static void SetRefs(Object target, params (string field, Object value)[] refs)
+        internal static void SetRefs(Object target, params (string field, Object value)[] refs)
         {
             var so = new SerializedObject(target);
             foreach (var (field, value) in refs)

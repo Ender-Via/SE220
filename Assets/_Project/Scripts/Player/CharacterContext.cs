@@ -7,6 +7,7 @@ using Woodcutter.Core;
 using Woodcutter.Data;
 using Woodcutter.Player.States;
 using Woodcutter.World;
+using Woodcutter.Audio;
 
 namespace Woodcutter.Player
 {
@@ -36,6 +37,10 @@ namespace Woodcutter.Player
         [Header("Game Feel (FR-CMB-04)")]
         [Tooltip("Component tạo lực rung cho Cinemachine")]
         public CinemachineImpulseSource ImpulseSource;
+
+        [Header("Seed Plant Feedback")]
+        [SerializeField] private Color plantSeedFlashColor = new Color(0.25f, 0.9f, 0.5f);
+        [SerializeField] private float plantSeedFlashDuration = 0.15f;
 
         // Dữ liệu thời gian thực
         public PlayerStatsSO Stats => stats;
@@ -654,6 +659,16 @@ namespace Woodcutter.Player
 
             if (landedHit)
             {
+                // Phát âm thanh trúng đòn tương ứng (FR-AUD-02)
+                if (damageType == DamageType.Heavy)
+                {
+                    GameAudioManager.Instance?.PlayAxeHeavyHit();
+                }
+                else
+                {
+                    GameAudioManager.Instance?.PlayHit();
+                }
+
                 float hitStop = damageType == DamageType.Heavy
                     ? (combatStats != null ? combatStats.heavyHitStop : 0.1f)
                     : (combatStats != null ? combatStats.normalHitStop : 0.05f);
@@ -908,6 +923,7 @@ namespace Woodcutter.Player
             }
 
             TriggerPlantSeedVisualFeedback();
+            GameAudioManager.Instance?.PlaySeedPlatform();
             return true;
         }
 
@@ -930,7 +946,7 @@ namespace Woodcutter.Player
         private void TriggerPlantSeedVisualFeedback()
         {
             Color previousColor = SpriteRenderer != null ? SpriteRenderer.color : Color.white;
-            SetVisualState("PlantSeed", new Color(0.25f, 0.9f, 0.5f));
+            SetVisualState("PlantSeed", plantSeedFlashColor);
 
             if (plantSeedVisualRoutine != null)
                 StopCoroutine(plantSeedVisualRoutine);
@@ -940,7 +956,14 @@ namespace Woodcutter.Player
 
         private System.Collections.IEnumerator RestoreVisualAfterPlantSeed(Color fallbackColor)
         {
-            yield return new WaitForSeconds(0.15f);
+            yield return new WaitForSeconds(plantSeedFlashDuration);
+
+            // Nếu trong lúc chờ 0.15s, màu đã bị hệ thống khác (như trúng đòn) đổi sang màu khác thì KHÔNG ghi đè lại
+            if (SpriteRenderer != null && SpriteRenderer.color != plantSeedFlashColor)
+            {
+                plantSeedVisualRoutine = null;
+                yield break;
+            }
 
             if (SpriteRenderer != null)
             {

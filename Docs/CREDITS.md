@@ -92,7 +92,7 @@ Quy tắc chung: không sửa file gốc trong `Assets/ThirdParty/`. Mọi chỉ
   - [ ] (Tùy chọn) Ghi tên vào credits trong game.
   - [ ] (Tùy chọn) Chụp lại bình luận xác nhận của tác giả để lưu, phòng khi trang thay đổi.
 
-## 3. Hình tạo bằng AI (ChatGPT, OpenAI)
+## 3. Asset tạo bằng AI (hình ảnh và âm thanh)
 
 Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (mục 3.1–3.3: LEAD; mục 3.4: ARTE), nhóm sở hữu nội dung theo điều khoản của OpenAI. Ghi lại để minh bạch.
 
@@ -155,4 +155,4 @@ Asset bên ngoài
 ## 5. Việc còn mở
 
 - [ ] **Winter Forest:** ủng hộ tác giả nếu phát hành có thu tiền (mục 2.1).
-- [ ] **Nhạc và SFX:** chưa có, thêm vào đây khi ARTE chọn nguồn (câu hỏi mở trong SRS).
+- [x] **Nhạc và SFX:** đã bổ sung 29 file WAV do AI tạo (mục 3.7). 
