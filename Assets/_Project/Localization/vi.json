@@ -13,6 +13,13 @@
     { "key": "menu.confirm_overwrite", "value": "Đã có tiến trình được lưu. Chơi mới sẽ xóa tiến trình cũ. Vẫn chơi mới?" },
     { "key": "menu.save_corrupt", "value": "Không đọc được file lưu (file bị hỏng). Bắt đầu chơi mới?" },
 
+    { "key": "options.title", "value": "Tùy chọn" },
+    { "key": "options.music", "value": "Âm lượng nhạc" },
+    { "key": "options.sfx", "value": "Âm lượng hiệu ứng" },
+    { "key": "options.fullscreen", "value": "Toàn màn hình" },
+    { "key": "options.credits", "value": "Credits" },
+    { "key": "options.back", "value": "Quay lại" },
+
     { "key": "pause.title", "value": "Tạm dừng" },
     { "key": "pause.resume", "value": "Tiếp tục" },
     { "key": "pause.notes", "value": "Mẩu giấy" },
@@ -64,6 +71,6 @@
     { "key": "debug.give_all_stones", "value": "Nhét đủ 3 đá" },
     { "key": "debug.remove_all_stones", "value": "Xóa hết đá" },
 
-    { "key": "credits.body", "value": "TIỀU PHU VÀ NHỮNG VIÊN ĐÁ MÀU\n\n\nTRƯỞNG NHÓM, HỌA SĨ NHÂN VẬT\n[Tên LEAD]\n\nLẬP TRÌNH GAMEPLAY\n[Tên GAME]\n\nLẬP TRÌNH HỆ THỐNG, AI\n[Tên SYS]\n\nTHIẾT KẾ MÀN CHƠI, CỐT TRUYỆN\n[Tên LVL]\n\nHỌA SĨ MÔI TRƯỜNG, ÂM THANH\n[Tên ARTE]\n\n\nASSET BÊN NGOÀI\n\nPixel Valley – Winter Forest\nKauzz\n\nSkull Wolf Pixel Art\natari-boy\n\n2D Pixel Art Spider Sprites\nElthen\n\nCrow Sprite\nSmithy Games (CC0)\n\nBat Pixel art\nQuimeraGames (CC0)\n\nÂM NHẠC\n[Nguồn nhạc]\n\n\nCảm ơn bạn đã chơi." }
+    { "key": "credits.body", "value": "TIỀU PHU VÀ NHỮNG VIÊN ĐÁ MÀU\n\n\nTRƯỞNG NHÓM, HỌA SĨ NHÂN VẬT\nKim\n\nLẬP TRÌNH GAMEPLAY\nTrần Anh Kiệt\n\nLẬP TRÌNH HỆ THỐNG, AI\nNguyễn Trí Kiệt\n\nTHIẾT KẾ MÀN CHƠI, CỐT TRUYỆN\nNguyễn Anh Kiệt\n\nHỌA SĨ MÔI TRƯỜNG, ÂM THANH\nKiên\n\n\nASSET BÊN NGOÀI\n\nPixel Valley – Winter Forest\nKauzz\n\nSkull Wolf Pixel Art\natari-boy\n\n2D Pixel Art Spider Sprites\nElthen\n\nCrow Sprite\nSmithy Games (CC0)\n\nBat Pixel art\nQuimeraGames (CC0)\n\nÂM NHẠC\n[Nguồn nhạc]\n\n\nCảm ơn bạn đã chơi." }
   ]
 }

@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 
 namespace Woodcutter.Player.States
@@ -39,6 +40,9 @@ namespace Woodcutter.Player.States
             // Ưu tiên animation FireAxe nếu Art đã thêm vào AC_Woodcutter, nếu chưa thì dùng tạm Attack1
             string animState = context.HasAnimatorState(FireAxeAnimState) ? FireAxeAnimState : FallbackAnimState;
             context.SetVisualState(animState, Color.white);
+
+            // Phát âm thanh Rìu Lửa (FR-AUD-02)
+            GameAudioManager.Instance?.PlayFireAxe();
 
             int damage = context.AbilitiesStats != null ? context.AbilitiesStats.fireAxeDamage : 2;
             context.PerformAttackHitbox(damage, DamageType.Fire, FireAxeKnockback);
@@ -109,6 +113,10 @@ namespace Woodcutter.Player.States
         {
             if (context.CheckGrounded())
             {
+                if (isAirCast)
+                {
+                    GameAudioManager.Instance?.PlayLandSnow();
+                }
                 context.HandleLandingTransition();
             }
             else

@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4683006913273454723
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3815142599075076793}
+  - component: {fileID: 5948655615951267049}
+  - component: {fileID: 5467826406387701170}
+  - component: {fileID: 3097063054972099818}
+  m_Layer: 0
+  m_Name: PF_AudioSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3815142599075076793
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4683006913273454723}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.40179, y: 0.22512, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5948655615951267049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4683006913273454723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b307de9c4a560ca4995fc79029f4d43f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RootMusic
+  red: {fileID: 8300000, guid: 1b2684165056405449a6d5acff520b61, type: 3}
+  yellow: {fileID: 8300000, guid: a5e7e2331eac9824182b67672b95f491, type: 3}
+  green: {fileID: 8300000, guid: e1820ee652bff9642a0d2faff4f0264d, type: 3}
+  stones: 0
+  volume: 0.65
+  fadeSeconds: 2
+--- !u!114 &5467826406387701170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4683006913273454723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe6ad8a93c3f61d49b05608b37b9309a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Audio.RootMusicBridge
+  rootMusic: {fileID: 5948655615951267049}
+--- !u!114 &3097063054972099818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4683006913273454723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c66cc1ecfcbcf2b4cae0b98c013fcf42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Audio.GameAudioManager
+  rootMusic: {fileID: 5948655615951267049}
+  boss1Clip: {fileID: 8300000, guid: fd069f43a241c424cb4e2caa23d38f42, type: 3}
+  bossFinalClip: {fileID: 8300000, guid: b175d71a5beda414abd779f9cdaceed9, type: 3}
+  bossVolume: 0.7
+  bossFadeSeconds: 1
+  windLoopClip: {fileID: 8300000, guid: 7c9cd345139e40b42bb42503ba8fa71d, type: 3}
+  outdoorWindVolume: 0.3
+  indoorWindVolume: 0.05
+  windFadeSeconds: 1.2
+  snowOddClips:
+  - {fileID: 8300000, guid: ea07eb01fc6e86548b412f223dcbba96, type: 3}
+  - {fileID: 8300000, guid: 8e3ea19e01899c6409c175f3157eed83, type: 3}
+  - {fileID: 8300000, guid: 8561d7061864dbc4ba6bfad37c7b7d5e, type: 3}
+  snowEvenClips:
+  - {fileID: 8300000, guid: 68c4fd4bd2d7c024fbac26335f43d087, type: 3}
+  - {fileID: 8300000, guid: 29aa8b7492a2085459b85d0714281a01, type: 3}
+  - {fileID: 8300000, guid: 3f5a61aa608975047a3ab500069becd7, type: 3}
+  landSnowClip: {fileID: 8300000, guid: ef7e8b3b59c484547ad043b13a49bbd7, type: 3}
+  axeSwing01: {fileID: 8300000, guid: 8e545b6d3410ca5489aa50f08220c19f, type: 3}
+  axeSwing02: {fileID: 8300000, guid: e20cd0f8682c4144184d57c439650800, type: 3}
+  axeHeavy: {fileID: 8300000, guid: 575fc643bcd420f49b13148877c348c3, type: 3}
+  hit01: {fileID: 8300000, guid: 018db57d25f4fcc4da28aeac0eb29331, type: 3}
+  hit02: {fileID: 8300000, guid: fe5d76e339cc3964494f33c0cd118451, type: 3}
+  axeHeavyHit: {fileID: 8300000, guid: 4df9aa5320dc4684bb6c8930e944a5c8, type: 3}
+  axeWood: {fileID: 8300000, guid: 68444057eaf3cbf4894c411dfca963b8, type: 3}
+  gemRed: {fileID: 8300000, guid: 97d4c280431867f42a070b9daa158770, type: 3}
+  gemYellow: {fileID: 8300000, guid: 091862252569a854c91fbbac82f6c29b, type: 3}
+  gemGreen: {fileID: 8300000, guid: 481a4e2223cc15045a54522ccf059462, type: 3}
+  fireAxe: {fileID: 8300000, guid: ffb2b4667ca6cf948be581fc4c89c8b0, type: 3}
+  dash: {fileID: 8300000, guid: 6bdff29934ec2d7498dfda00ef9d5013, type: 3}
+  seedPlatform: {fileID: 8300000, guid: fe24f3a0b78d4584ba57faee0b3c8c11, type: 3}
+  iceBreak: {fileID: 8300000, guid: 4f532ba007a08eb42aaecd8cc3a21168, type: 3}
+  boss1IceSlam: {fileID: 8300000, guid: 851e649e78884f346b25f4330a03818a, type: 3}
+  bossFinalShadowDash: {fileID: 8300000, guid: dcc45e222345c1b4da1826ea2503f4f1, type: 3}
+  sfxVolume: 1

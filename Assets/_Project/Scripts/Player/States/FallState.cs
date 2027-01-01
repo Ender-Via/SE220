@@ -1,4 +1,5 @@
 using UnityEngine;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 
 namespace Woodcutter.Player.States
@@ -41,9 +42,10 @@ namespace Woodcutter.Player.States
                 if (coyoteTimer <= 0f) canCoyoteJump = false;
             }
 
-            // Khi chạm đất: Kiểm tra Jump Buffer (SRS FR-MOV-03)
+            // Khi chạm đất: Phát âm tiếp đất trên tuyết rồi kiểm tra Jump Buffer (SRS FR-MOV-03)
             if (context.CheckGrounded())
             {
+                GameAudioManager.Instance?.PlayLandSnow();
                 context.HandleLandingTransition();
             }
         }

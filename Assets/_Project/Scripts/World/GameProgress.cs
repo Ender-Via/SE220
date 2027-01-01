@@ -251,7 +251,10 @@ namespace Woodcutter.World
             return true;
         }
 
-        /// <summary>Cấp đá phục vụ test trong phiên hiện tại mà không ghi đè file lưu thật.</summary>
+        /// <summary>
+        /// Chỉ bỏ qua 1 lần SaveGame() ngay trong AddStone. Data.stones vẫn giữ Đá Xanh,
+        /// nên nếu dùng trong phòng thật có checkpoint thì lần lưu tiếp theo vẫn ghi vào file.
+        /// </summary>
         public bool GrantStoneWithoutSaving(string stoneId)
         {
             bool previousPersist = persistToDisk;
