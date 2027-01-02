@@ -1,7 +1,8 @@
-using UnityEngine;
-using Woodcutter.Player;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+using Woodcutter.Audio;
+using Woodcutter.Player;
 
 namespace Woodcutter.Bosses
 {
@@ -338,8 +339,12 @@ namespace Woodcutter.Bosses
         }
         public bool TryMove(Move move){
             if(IsStunned||Current!=Move.Idle||move==Move.Idle)return false;
-            if(move==Move.Yellow&&!counterPlayer)counterPlayer=FindAnyObjectByType<CharacterContext>();
-            if(move==Move.Green){
+            if (move == Move.Yellow)
+            {
+                if (!counterPlayer) counterPlayer = FindAnyObjectByType<CharacterContext>();
+                dashSfxPlayed = false; // Luôn reset mỗi lần bắt đầu chiêu vàng
+            }
+            if (move==Move.Green){
                 if(Time.time<available)return false;
                 available=Time.time+counterCooldown;
             }
@@ -353,6 +358,7 @@ namespace Woodcutter.Bosses
         [ContextMenu("Yellow • Twin slash")] void Yellow(){if(Application.isPlaying)TryMove(Move.Yellow);}
         [ContextMenu("Green • Thorn backstep")] void Green(){if(Application.isPlaying)TryMove(Move.Green);}
         const int ChargeFrame=11;   // khung cuối trước khi lướt đi
+        bool dashSfxPlayed;  // chống phát lặp tiếng lướt trong cùng 1 chiêu
         void Update(){
             if(IsStunned){
                 recovery+=Time.deltaTime;
@@ -371,7 +377,19 @@ namespace Woodcutter.Bosses
             if(Current==Move.Yellow&&frame>ChargeFrame){
                 // Dừng ở tư thế nạp, đổi qua lại hai khung cuối để ánh rìu vẫn lấp lánh.
                 int resumed=Mathf.FloorToInt((clock-yellowChargeHold)*30+.0001f);
-                frame=resumed>ChargeFrame?resumed:ChargeFrame-frame/3%2;
+                if (resumed > ChargeFrame)
+                {
+                    if (!dashSfxPlayed)
+                    {
+                        dashSfxPlayed = true;
+                        GameAudioManager.Instance?.PlayBossFinalShadowDash(); // Phát đúng lúc bắt đầu lướt
+                    }
+                    frame = resumed;
+                }
+                else
+                {
+                    frame = ChargeFrame - frame / 3 % 2;
+                }
             }
             int n=LastFrame(Current);
             if(Current==Move.Idle){
@@ -392,7 +410,14 @@ namespace Woodcutter.Bosses
                 turnInPreview=previewLoop&&Current==Move.Green;
                 clock=0;Sample(Move.Idle,0);return;
             }
-            if(frame!=Frame)Sample(Current,frame);
+            if (frame != Frame)
+            {
+                Sample(Current, frame);
+                if (Current == Move.Yellow && frame == 32)
+                {
+                    GameAudioManager.Instance?.PlayBossFinalShadowDash();
+                }
+            }
             CheckDashCounter();
         }
     }

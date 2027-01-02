@@ -4,6 +4,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 using Woodcutter.Data;
 using Woodcutter.Player;
@@ -248,6 +249,7 @@ namespace Woodcutter.Bosses
         private void Start()
         {
             if (showHealthBar) BossHealthBarUI.Create(this, healthBar);
+            GameAudioManager.Instance?.PlayBossMusic(BossTrack.IceGolem);
         }
 
         private void Update()
@@ -348,6 +350,7 @@ namespace Woodcutter.Bosses
             SetHitboxes(false);
             handsStuck = true;
             Shake(stats.slamShakeForce, stats.slamShakeDuration); // tay nện xuống sàn
+            GameAudioManager.Instance?.PlayBoss1IceSlam(); //phát SFX đập đất băng
 
             if (phase2 && stats.phase2DoubleSlam)
             {
@@ -858,6 +861,7 @@ namespace Woodcutter.Bosses
             busy = true;
             if (animator != null) { animator.speed = 1f; animator.Play(StDeath, 0, 0f); }
             StartCoroutine(CrumbleRoutine());
+            GameAudioManager.Instance?.StopBossMusic();
         }
 
         /// <summary>
