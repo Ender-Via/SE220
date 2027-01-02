@@ -21,6 +21,7 @@ File duy nhất ghi nguồn, giấy phép và ghi công cho mọi asset không d
 | [Boss 1 – giáp giai đoạn 2](#35-boss-1--giáp-giai-đoạn-2) | AI (hình do nhóm cung cấp) | Nhóm sở hữu | Không cần | Boss 1 |
 | [Boss 1 – gai băng, sóng băng, thanh máu boss](#36-boss-1--gai-băng-sóng-băng-thanh-máu-boss) | Claude Code (AI, vẽ bằng script) | Nhóm sở hữu | Không cần | Boss 1, HUD |
 | [Boss cuối – Bóng của nhóm phiêu lưu](#37-boss-cuối--bóng-của-nhóm-phiêu-lưu) | ChatGPT (AI) | Nhóm sở hữu | Không cần | Boss cuối (R3-05) |
+| [Nhạc nền, nhạc Boss và SFX](#38-nhạc-nền-nhạc-boss-và-sfx) | AI (công cụ do nhóm cung cấp) | Nhóm sở hữu | Không cần | BGM, Boss, Môi trường, SFX |
 
 ## 2. Asset bên thứ ba
 
@@ -119,6 +120,7 @@ Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (m
 - **Bản gốc:** 3 ảnh PNG/WebP do ChatGPT xuất (ô nền 1536×1024, vật trang trí 1536×1024, nền 1672×941), **giữ ngoài repo** (máy ARTE) để không làm nặng LFS.
 - **Xử lý:** tách nền magenta, thu về lưới pixel chuẩn (ô 16×16, vật trang trí cùng mật độ, nền 320×180 phóng ×2 lên 640×360), giữ màu gốc (chưa ép bảng màu khu 1). Mép trái/phải và 4 góc ngoài của khối được tạo bằng cách xoay mép tuyết phía trên.
 - **Trong game:** `Assets/_Project/Art/Environment/IceCave/` gồm `TS_IceCave_Terrain.png` (25 sprite), `Props/` (18 vật trang trí, có đống củi tắt/cháy đen không có ngọn lửa), `Backgrounds/BG_IceCave_Near.png`, palette `PAL_IceCave`.
+
 ### 3.5. Boss 1 – giáp giai đoạn 2
 
 - **Ngày đưa vào:** 2026-12-06. Hình gốc tạo bằng AI, do nhóm cung cấp (một ảnh gồm 4 mảnh giáp).
@@ -141,6 +143,17 @@ Không phải asset bên thứ ba: tạo theo prompt của thành viên nhóm (m
   - `ShadowStones/`: hiệu ứng 3 viên đá của bóng.
 - **Nền sandbox:** `Assets/_Project/Scenes/Sandbox/BossDuelForest.png` chỉ dùng trong scene thử `Sandbox_Boss2_Duel`.
 
+### 3.8. Nhạc nền, nhạc Boss và SFX
+
+- **Ngày đưa vào:** 2026-12-31.
+- **Nguồn:** Tạo bằng ChatGPT (do ARTE phụ trách âm thanh cung cấp).
+- **Bản quyền / Điều khoản:** Nhóm sở hữu nội dung theo điều khoản sử dụng của công cụ AI; ghi lại để minh bạch (SRS NFR-16).
+- **Nội dung (29 file WAV):**
+  - **Nhạc nền (3 lớp):** Hơi ấm (`MUS_Warmth`), Ánh sáng (`MUS_Light`), Nảy mầm (`MUS_Bloom`).
+  - **Nhạc Boss (2 file):** Boss 1 (`MUS_Boss1`), Boss cuối (`MUS_BossFinal`).
+  - **Môi trường & SFX (24 file):** vòng lặp gió (`Wind_Loop`), SFX di chuyển, chiến đấu, kỹ năng, nhặt đá (`Gem_Red`, `Gem_Yellow`, `Gem_Green`) và SFX Boss (`Boss1_IceSlam`, `BossFinal_ShadowDash`).
+- **Trong game:** Gắn và quản lý tập trung tại `Assets/_Project/Prefabs/Audio/PF_AudioSystem.prefab`.
+
 ## 4. Dòng credits đề xuất trong game
 
 ```
@@ -155,4 +168,4 @@ Asset bên ngoài
 ## 5. Việc còn mở
 
 - [ ] **Winter Forest:** ủng hộ tác giả nếu phát hành có thu tiền (mục 2.1).
-- [x] **Nhạc và SFX:** đã bổ sung 29 file WAV do AI tạo (mục 3.7). 
+- [x] **Nhạc và SFX:** đã bổ sung 29 file WAV do AI tạo (mục 3.8).

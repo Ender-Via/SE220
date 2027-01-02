@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 using Woodcutter.Data;
 using Woodcutter.Player;
@@ -82,6 +83,7 @@ namespace Woodcutter.Bosses
         private void OnDestroy()
         {
             if (battle != null) battle.Defeated -= HandleDefeated;
+            GameAudioManager.Instance?.StopBossMusic();
         }
 
         private void Update()
@@ -104,11 +106,13 @@ namespace Woodcutter.Bosses
             SetCameraBounds(cameraBounds);
             battle.target = player.GetComponent<CharacterContext>();
             battle.enabled = true;
+            GameAudioManager.Instance?.PlayBossMusic(BossTrack.FinalShadow); // Bật nhạc Boss cuối
             onEngaged?.Invoke();
         }
 
         private void HandleDefeated()
         {
+            GameAudioManager.Instance?.StopBossMusic();
             SetGates(false);
             Room room = RoomManager.Instance != null ? RoomManager.Instance.CurrentRoom : null;
             if (room != null) SetCameraBounds(room.CameraBounds);

@@ -4,6 +4,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 using Woodcutter.Data;
 using Woodcutter.Player;
@@ -133,6 +134,8 @@ namespace Woodcutter.Bosses
         public float PhaseMarker => phase2 || stats == null ? 0f : stats.phase2Threshold;
 
         private float Speed => phase2 && stats != null ? stats.phase2SpeedMultiplier : 1f;
+
+        bool bossMusicStarted;
 
         private void Awake()
         {
@@ -279,6 +282,11 @@ namespace Woodcutter.Bosses
                 case Attack.Roar: StartCoroutine(RoarRoutine()); break;
                 default: StartCoroutine(SlamRoutine()); break;
             }
+            if (IsEngaged && !bossMusicStarted)
+            {
+                bossMusicStarted = true;
+                GameAudioManager.Instance?.PlayBossMusic(BossTrack.IceGolem);
+            }
         }
 
         // ---------- Chọn chiêu (Utility AI + chọn ngẫu nhiên có trọng số) ----------
@@ -348,6 +356,7 @@ namespace Woodcutter.Bosses
             SetHitboxes(false);
             handsStuck = true;
             Shake(stats.slamShakeForce, stats.slamShakeDuration); // tay nện xuống sàn
+            GameAudioManager.Instance?.PlayBoss1IceSlam(); //phát SFX đập đất băng
 
             if (phase2 && stats.phase2DoubleSlam)
             {
@@ -366,6 +375,7 @@ namespace Woodcutter.Bosses
                 ScaleAttackBoxes(1f);
                 handsStuck = true;
                 Shake(stats.slamShakeForce * stats.phase2SecondSlamShakeMultiplier, stats.slamShakeDuration * 1.5f);
+                GameAudioManager.Instance?.PlayBoss1IceSlam();
             }
 
             yield return PlayState(StSlamStuck, stats.slamStuck);
@@ -858,6 +868,8 @@ namespace Woodcutter.Bosses
             busy = true;
             if (animator != null) { animator.speed = 1f; animator.Play(StDeath, 0, 0f); }
             StartCoroutine(CrumbleRoutine());
+            bossMusicStarted = false;
+            GameAudioManager.Instance?.StopBossMusic();
         }
 
         /// <summary>
@@ -1100,6 +1112,14 @@ namespace Woodcutter.Bosses
             busy = false;
             SetHitboxes(false);
             handsStuck = false;
+        }
+
+        private void OnDestroy()
+        {
+            if (bossMusicStarted)
+            {
+                GameAudioManager.Instance?.StopBossMusic();
+            }
         }
     }
 }

@@ -263,5 +263,13 @@ namespace Woodcutter.Audio
 
         public void PlayBoss1IceSlam() => PlayOneShot(boss1IceSlam);
         public void PlayBossFinalShadowDash() => PlayOneShot(bossFinalShadowDash);
+        
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
     }
 }
