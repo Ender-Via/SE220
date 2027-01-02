@@ -20,6 +20,9 @@ namespace Woodcutter.World
         [Tooltip("Ghi đè scene nền nếu cần (để trống = dùng hằng số mặc định RoomManager.DefaultPersistentSceneName).")]
         [SerializeField] private string persistentSceneOverride;
 
+        [Tooltip("Tích nếu là phòng ngoài trời (bật âm thanh gió/môi trường ngoài trời). Bỏ tích nếu là trong hầm/hang động.")]
+        [SerializeField] private bool isOutdoor = true;
+
         private static readonly List<Room> loadedRooms = new List<Room>();
         private readonly Dictionary<string, RoomDoor> doorLookup = new Dictionary<string, RoomDoor>();
         private Checkpoint checkpoint;
@@ -35,6 +38,7 @@ namespace Woodcutter.World
 
         public Collider2D CameraBounds => cameraBounds;
         public Scene Scene => gameObject.scene;
+        public bool IsOutdoor => isOutdoor;
         public string PersistentSceneName => !string.IsNullOrEmpty(persistentSceneOverride)
             ? persistentSceneOverride
             : RoomManager.DefaultPersistentSceneName;

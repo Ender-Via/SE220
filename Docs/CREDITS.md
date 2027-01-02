@@ -168,4 +168,4 @@ Asset bên ngoài
 ## 5. Việc còn mở
 
 - [ ] **Winter Forest:** ủng hộ tác giả nếu phát hành có thu tiền (mục 2.1).
-- [x] **Nhạc và SFX:** đã bổ sung 29 file WAV do AI tạo (mục 3.8).
+- [x] **Nhạc và SFX:** đã bổ sung 29 file WAV do AI tạo (mục 3.8).

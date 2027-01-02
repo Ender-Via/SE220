@@ -5,6 +5,7 @@ using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using Woodcutter.Audio;
 using Woodcutter.Data;
 using Woodcutter.UI;
 using Debug = UnityEngine.Debug;
@@ -356,6 +357,7 @@ namespace Woodcutter.World
             }
 
             CurrentRoom = room;
+            GameAudioManager.Instance?.SetOutdoor(room.IsOutdoor);
             OnRoomEntered?.Invoke(room);
         }
 

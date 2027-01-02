@@ -135,6 +135,8 @@ namespace Woodcutter.Bosses
 
         private float Speed => phase2 && stats != null ? stats.phase2SpeedMultiplier : 1f;
 
+        bool bossMusicStarted;
+
         private void Awake()
         {
             if (animator == null) animator = GetComponent<Animator>();
@@ -249,7 +251,6 @@ namespace Woodcutter.Bosses
         private void Start()
         {
             if (showHealthBar) BossHealthBarUI.Create(this, healthBar);
-            GameAudioManager.Instance?.PlayBossMusic(BossTrack.IceGolem);
         }
 
         private void Update()
@@ -280,6 +281,11 @@ namespace Woodcutter.Bosses
                 case Attack.Sweep: StartCoroutine(SweepRoutine()); break;
                 case Attack.Roar: StartCoroutine(RoarRoutine()); break;
                 default: StartCoroutine(SlamRoutine()); break;
+            }
+            if (IsEngaged && !bossMusicStarted)
+            {
+                bossMusicStarted = true;
+                GameAudioManager.Instance?.PlayBossMusic(BossTrack.IceGolem);
             }
         }
 
@@ -369,6 +375,7 @@ namespace Woodcutter.Bosses
                 ScaleAttackBoxes(1f);
                 handsStuck = true;
                 Shake(stats.slamShakeForce * stats.phase2SecondSlamShakeMultiplier, stats.slamShakeDuration * 1.5f);
+                GameAudioManager.Instance?.PlayBoss1IceSlam();
             }
 
             yield return PlayState(StSlamStuck, stats.slamStuck);
@@ -861,6 +868,7 @@ namespace Woodcutter.Bosses
             busy = true;
             if (animator != null) { animator.speed = 1f; animator.Play(StDeath, 0, 0f); }
             StartCoroutine(CrumbleRoutine());
+            bossMusicStarted = false;
             GameAudioManager.Instance?.StopBossMusic();
         }
 
@@ -1104,6 +1112,14 @@ namespace Woodcutter.Bosses
             busy = false;
             SetHitboxes(false);
             handsStuck = false;
+        }
+
+        private void OnDestroy()
+        {
+            if (bossMusicStarted)
+            {
+                GameAudioManager.Instance?.StopBossMusic();
+            }
         }
     }
 }

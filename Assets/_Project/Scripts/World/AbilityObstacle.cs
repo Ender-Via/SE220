@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Woodcutter.Audio;
 using Woodcutter.Core;
 using Woodcutter.Data;
 
@@ -128,6 +129,7 @@ namespace Woodcutter.World
 
             if (settings.disableCollidersImmediately) SetCollidersEnabled(false);
             SetActiveAll(showWhenOpened, true);
+            GameAudioManager.Instance?.PlayIceBreak();
             onOpened?.Invoke();
 
             if (settings.openDuration > 0f && isActiveAndEnabled)
@@ -141,6 +143,7 @@ namespace Woodcutter.World
             if (Time.time - lastWrongHitTime < settings.wrongHitCooldown) return;
             lastWrongHitTime = Time.time;
 
+            GameAudioManager.Instance?.PlayAxeWood();
             onWrongHit?.Invoke();
             if (settings.wrongHitShakeDuration > 0f && settings.wrongHitShakeAmplitude > 0f)
             {
