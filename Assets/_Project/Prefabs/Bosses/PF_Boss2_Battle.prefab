@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6494225026266691472
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3094964892696223803, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857213677820099881, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8684241683882283999, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      propertyPath: m_Name
+      value: PF_Boss2_Battle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8684241683882283999, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 597883703190613505}
+  m_SourcePrefab: {fileID: 100100000, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+--- !u!1 &2496261432277099599 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8684241683882283999, guid: d63cb82e89544464e9ce6da8707bf8c1, type: 3}
+  m_PrefabInstance: {fileID: 6494225026266691472}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &597883703190613505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2496261432277099599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17f37a7c9e03c634889dabb4074a4b81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Bosses.Boss2Battle
+  mobilePrefab: {fileID: 444546015577636068, guid: 08766a5dc9e74b342ae5ba57a66ee144, type: 3}
+  target: {fileID: 0}
+  stats: {fileID: 11400000, guid: 151e5d43a3535bc4fab4643588fdcbec, type: 2}
+  arenaHalfWidth: 9
+  rootSpikeFrames:
+  - {fileID: 21350000, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350001, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350002, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350003, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350004, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350005, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350006, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350007, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350008, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350009, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350010, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350011, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  - {fileID: 21350012, guid: bba6d7de97354923a4a47c585fd07d16, type: 3}
+  flashMaterial: {fileID: 2100000, guid: 5fe899a8151e4d2ea69d34d310da94cb, type: 2}
+  fireballSprite: {fileID: 21300000, guid: 621081bf4144ef9bf533399154736846, type: 3}
+  spearSprite: {fileID: 21300000, guid: 29f599ec89cb4498960138624cdf0753, type: 3}
+  fireDropSprite: {fileID: 21300000, guid: 9f21c3dbecd351a1b227a0e82d3027f8, type: 3}
+  shootSprite: {fileID: 21300000, guid: ca471db1871f4085248b66bf86cc5dff, type: 3}
+  motherRootSprite: {fileID: 21300000, guid: 86f93fd6db565ef59544ba879391c319, type: 3}
+  floorGlowSprite: {fileID: 21300000, guid: ef86b8d4083c5c6e91e940b838a09a62, type: 3}

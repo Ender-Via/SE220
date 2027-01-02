@@ -1,0 +1,198 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8684241683882283999
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4857213677820099881}
+  - component: {fileID: 2631271026847168298}
+  m_Layer: 0
+  m_Name: PF_Boss2_Phases
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4857213677820099881
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8684241683882283999}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3094964892696223803}
+  - {fileID: 3347884920665587938}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2631271026847168298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8684241683882283999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde551c75779f7f439a9eb475b8da612, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Bosses.Boss2PhaseShift
+  first: {fileID: 7773807823542294185}
+  second: {fileID: 8877195390398852518}
+  landing: {fileID: 7400000, guid: ad22a790223f74647b530132c6d63ff9, type: 2}
+  axe: {fileID: 21300000, guid: cc71e60b3700d0416f0e771f6b85df28, type: 3}
+  fist: {fileID: 21300000, guid: c26d772035fcc9f6c531f49c9d3d2d7e, type: 3}
+  ash: {fileID: 2100000, guid: 21778ca3479f7e849a96759d9c4c64df, type: 2}
+--- !u!1001 &377994319029870242
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4857213677820099881}
+    m_Modifications:
+    - target: {fileID: 1336052791969014449, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_Name
+      value: PF_Boss2_ShadowPhase1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+--- !u!4 &3094964892696223803 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3444517010297503385, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+  m_PrefabInstance: {fileID: 377994319029870242}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7773807823542294185 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7988535626053978123, guid: 3a49d54b005244949838b76ccb8b150b, type: 3}
+  m_PrefabInstance: {fileID: 377994319029870242}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67e832a0eecfabf38e0441bf0cfafdc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Woodcutter.Bosses.Boss2Struggle
+--- !u!1001 &4024814961031322741
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4857213677820099881}
+    m_Modifications:
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3439633154083897865, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_Name
+      value: PF_Shadow25_Demo
+      objectReference: {fileID: 0}
+    - target: {fileID: 3439633154083897865, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+--- !u!4 &3347884920665587938 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1850153133860969623, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+  m_PrefabInstance: {fileID: 4024814961031322741}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8877195390398852518 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5541997982427541971, guid: 4157b94e6fea8b44795026b88d7897b4, type: 3}
+  m_PrefabInstance: {fileID: 4024814961031322741}
+  m_PrefabAsset: {fileID: 0}

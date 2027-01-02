@@ -23,7 +23,9 @@ namespace Woodcutter.World
         /// <summary>Chơi mới: tạo file lưu mới.</summary>
         NewGame,
         /// <summary>Tiếp tục: đọc file lưu, vào checkpoint cuối.</summary>
-        Continue
+        Continue,
+        /// <summary>Scene thử: tiến trình mới trong bộ nhớ, không đọc và không ghi file lưu.</summary>
+        Sandbox
     }
 
     /// <summary>
@@ -85,6 +87,16 @@ namespace Woodcutter.World
             pendingStartMode = mode;
         }
 
+        /// <summary>
+        /// Scene thử gọi khi vào Play: cả phiên dùng tiến trình mới trong bộ nhớ, không đụng file lưu thật.
+        /// Gọi được cả trước lẫn sau khi scene nền nạp xong.
+        /// </summary>
+        public static void StartSandboxSession()
+        {
+            if (Instance != null) Instance.InitializeData(GameStartMode.Sandbox);
+            else RequestStart(GameStartMode.Sandbox);
+        }
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -122,6 +134,14 @@ namespace Woodcutter.World
 
         private void InitializeData(GameStartMode mode)
         {
+            if (mode == GameStartMode.Sandbox)
+            {
+                persistToDisk = false;
+                Data = new SaveData();
+                LastLoadResult = SaveLoadResult.NoSave;
+                return;
+            }
+
             if (mode == GameStartMode.NewGame)
             {
                 // UC-01: chơi mới tạo file lưu mới (menu đã hỏi xác nhận ghi đè)

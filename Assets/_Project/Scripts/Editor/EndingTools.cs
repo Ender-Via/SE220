@@ -19,9 +19,9 @@ namespace Woodcutter.EditorTools
     {
         private const string SceneFolder = "Assets/_Project/Scenes/Sandbox";
         private const string SceneName = "Sandbox_Ending";
-        private const string SettingsPath = "Assets/_Project/Data/EndingSettings.asset";
-        private const string SquareSpritePath = "Assets/_Project/Art/Characters/Square.png";
-        private const string LanguagePath = "Assets/_Project/Localization/vi.json";
+        internal const string SettingsPath = "Assets/_Project/Data/EndingSettings.asset";
+        internal const string SquareSpritePath = "Assets/_Project/Art/Characters/Square.png";
+        internal const string LanguagePath = "Assets/_Project/Localization/vi.json";
 
         private static readonly Color WallColor = new Color(0.22f, 0.25f, 0.3f);
         private static readonly Color AltarColor = new Color(0.45f, 0.45f, 0.48f);
@@ -120,7 +120,7 @@ namespace Woodcutter.EditorTools
             Debug.Log($"[EndingTools] Đã dựng {path}. Bấm Play, chọn Woodcutter > Ending > Give All Stones, đi tới phiến đá bấm E.");
         }
 
-        private static EndingUI BuildUI()
+        internal static EndingUI BuildUI()
         {
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
@@ -239,7 +239,7 @@ namespace Woodcutter.EditorTools
             return created;
         }
 
-        private static EndingInteractPoint InteractPoint(Transform parent, Sprite sq, Vector3 localPos, float width)
+        internal static EndingInteractPoint InteractPoint(Transform parent, Sprite sq, Vector3 localPos, float width)
         {
             var go = new GameObject("InteractPoint");
             go.transform.SetParent(parent, false);
@@ -260,7 +260,7 @@ namespace Woodcutter.EditorTools
             return point;
         }
 
-        private static void Block(Transform parent, Sprite sq, string name, float xMin, float yMin, float xMax, float yMax,
+        internal static void Block(Transform parent, Sprite sq, string name, float xMin, float yMin, float xMax, float yMax,
             Color color, bool solid)
         {
             GameObject go = MakeSprite(parent, sq, name, new Vector3((xMin + xMax) * 0.5f, (yMin + yMax) * 0.5f, 0f),
@@ -271,7 +271,7 @@ namespace Woodcutter.EditorTools
             go.AddComponent<BoxCollider2D>().size = Vector2.one;
         }
 
-        private static GameObject MakeSprite(Transform parent, Sprite sq, string name, Vector3 localPos, Vector3 scale,
+        internal static GameObject MakeSprite(Transform parent, Sprite sq, string name, Vector3 localPos, Vector3 scale,
             Color color, int order)
         {
             var go = new GameObject(name);
@@ -322,7 +322,7 @@ namespace Woodcutter.EditorTools
             rt.offsetMax = new Vector2(-padding, 0f);
         }
 
-        private static void SetRef(Object target, string field, Object value)
+        internal static void SetRef(Object target, string field, Object value)
         {
             var so = new SerializedObject(target);
             so.FindProperty(field).objectReferenceValue = value;
